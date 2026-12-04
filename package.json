@@ -1,0 +1,45 @@
+{
+  "name": "techquest",
+  "version": "0.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "tools/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "build:desktop": "turbo run build --filter=@techquest/desktop",
+    "build:web": "turbo run build --filter=@techquest/web",
+    "build:mobile": "turbo run build --filter=@techquest/mobile",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,json,md,yml,yaml,rs,toml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,json,md,yml,yaml,rs,toml}\"",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:unit": "turbo run test:unit",
+    "test:e2e": "turbo run test:e2e",
+    "db:push": "turbo run db:push",
+    "db:studio": "turbo run db:studio",
+    "content:validate": "turbo run content:validate --filter=@techquest/content-cli",
+    "content:bundle": "turbo run content:bundle --filter=@techquest/content-cli",
+    "release": "turbo run release --filter=@techquest/release",
+    "prepare": "husky install",
+    "postinstall": "turbo run postinstall"
+  },
+  "devDependencies": {
+    "@turbo/gen": "^1.13.0",
+    "eslint": "^8.57.0",
+    "husky": "^9.0.11",
+    "prettier": "^3.2.5",
+    "turbo": "^1.13.0",
+    "typescript": "^5.4.2",
+    "vitest": "^1.3.1"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  }
+}

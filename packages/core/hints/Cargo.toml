@@ -1,0 +1,19 @@
+[package]
+name = "techquest-hints"
+version = "0.1.0"
+edition = "2021"
+description = "Hints system for game challenges"
+license = "MIT"
+repository = "https://github.com/works-praneel/TechQuest"
+categories = ["game-engine", "wasm"]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+name = "techquest_hints"
+
+[dependencies]
+wasm-bindgen = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+chrono = { workspace = true }

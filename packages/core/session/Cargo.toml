@@ -1,0 +1,20 @@
+[package]
+name = "techquest-session"
+version = "0.1.0"
+edition = "2021"
+description = "Game session management and auto-save"
+license = "MIT"
+repository = "https://github.com/works-praneel/TechQuest"
+categories = ["game-engine", "wasm"]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+name = "techquest_session"
+
+[dependencies]
+wasm-bindgen = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }

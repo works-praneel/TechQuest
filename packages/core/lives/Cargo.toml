@@ -1,0 +1,19 @@
+[package]
+name = "techquest-lives"
+version = "0.1.0"
+edition = "2021"
+description = "Lives system for game sessions"
+license = "MIT"
+repository = "https://github.com/works-praneel/TechQuest"
+categories = ["game-engine", "wasm"]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+name = "techquest_lives"
+
+[dependencies]
+wasm-bindgen = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+chrono = { workspace = true }

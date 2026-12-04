@@ -1,0 +1,30 @@
+[package]
+name = "techquest-progression"
+version = "0.1.0"
+edition = "2021"
+description = "Progression system: XP, levels, skill trees, currencies"
+license = "MIT"
+repository = "https://github.com/works-praneel/TechQuest"
+categories = ["game-engine", "wasm"]
+keywords = ["progression", "xp", "skill-tree", "gamification"]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+name = "techquest_progression"
+
+[dependencies]
+wasm-bindgen = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_wasm_bindgen = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+indexmap = { workspace = true }
+bincode = { workspace = true }
+rmp-serde = { workspace = true }
+
+[dev-dependencies]
+wasm-bindgen-test = "0.3"
+proptest = { workspace = true }
