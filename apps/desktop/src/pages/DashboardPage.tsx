@@ -1,16 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/Button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
-
-const subjects = [
-  { id: 'blockchain', name: 'Blockchain', icon: '⛓️', color: 'from-orange-500 to-amber-600', progress: 35, nodesCompleted: 15, totalNodes: 45 },
-  { id: 'iot', name: 'Internet of Things', icon: '📡', color: 'from-blue-500 to-cyan-600', progress: 60, nodesCompleted: 22, totalNodes: 38 },
-  { id: 'cybersecurity', name: 'Cyber Security', icon: '🔒', color: 'from-red-500 to-rose-600', progress: 20, nodesCompleted: 10, totalNodes: 52 },
-  { id: 'devops', name: 'DevOps', icon: '🚀', color: 'from-green-500 to-emerald-600', progress: 45, nodesCompleted: 18, totalNodes: 40 },
-  { id: 'ai', name: 'AI & Machine Learning', icon: '🤖', color: 'from-purple-500 to-violet-600', progress: 10, nodesCompleted: 5, totalNodes: 60 },
-];
+import { Card, CardContent } from '@/components/ui/Card';
 
 export const DashboardPage: React.FC = () => {
   return (

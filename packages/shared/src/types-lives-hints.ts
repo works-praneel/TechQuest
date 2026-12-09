@@ -1,6 +1,4 @@
 // Shared TypeScript types for TechQuest - Part 2: Lives & Hints
-import { z } from 'zod';
-import { CurrencyType } from './types';
 
 // ============================================================================
 // Lives Types

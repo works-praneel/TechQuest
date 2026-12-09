@@ -1,0 +1,25 @@
+{
+  "agentic-ai": {
+    "modules": {
+      "production": {
+        "title": "Production Agents",
+        "lessons": [
+          { "id": "agentic-ai-401", "title": "AgentOps & Observability", "topics": ["tracing", "metrics", "debugging", "replay", "LangSmith", "Langfuse", "Weights & Biases"] },
+          { "id": "agentic-ai-402", "title": "Deployment Patterns", "topics": ["serverless", "containers", "streaming", "async execution", "webhooks", "event-driven"] },
+          { "id": "agentic-ai-403", "title": "Cost & Latency Optimization", "topics": ["model routing", "caching", "parallel execution", "speculative execution", "model distillation"] },
+          { "id": "agentic-ai-404", "title": "Enterprise Integration", "topics": ["RAG integration", "SSO/RBAC", "audit logging", "data governance", "compliance", "air-gapped"] }
+        ]
+      },
+      "capstone": {
+        "title": "Capstone Projects",
+        "lessons": [
+          { "id": "agentic-ai-501", "title": "Boss Battle: Autonomous Research Agent", "type": "boss", "description": "Agent that reads papers, writes code, runs experiments, produces report" },
+          { "id": "agentic-ai-502", "title": "Boss Battle: Software Engineering Agent", "type": "boss", "description": "Agent that solves GitHub issues end-to-end with tests" },
+          { "id": "agentic-ai-503", "title": "Boss Battle: Multi-Agent Simulation", "type": "boss", "description": "Society of agents with economy, governance, emergent institutions" },
+          { "id": "agentic-ai-601", "title": "Project: Personal Assistant Agent", "type": "project", "description": "Email, calendar, tasks, web research with long-term memory" },
+          { "id": "agentic-ai-602", "title": "Project: Data Analysis Agent", "type": "project", "description": "Natural language to SQL/Python with visualization and insights" }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "genai": {
+    "name": "Generative AI & LLMs",
+    "modules": {
+      "foundation": {
+        "title": "Foundations of Generative AI",
+        "lessons": [
+          { "id": "genai-101", "title": "Deep Learning Refresher", "topics": ["neural networks", "backpropagation", "CNNs", "RNNs", "attention", "transformers"] },
+          { "id": "genai-102", "title": "Transformer Architecture", "topics": ["self-attention", "multi-head", "positional encoding", "encoder-decoder", "scaling laws"] },
+          { "id": "genai-103", "title": "LLM Training Pipeline", "topics": ["pretraining", "tokenization", "data curation", "scaling laws", "compute optimal", "checkpointing"] },
+          { "id": "genai-104", "title": "Model Architectures", "topics": ["GPT", "BERT", "T5", "LLaMA", "Mixture of Experts", "Retrieval-Augmented", "State Space Models"] },
+          { "id": "genai-105", "title": "Inference & Serving", "topics": ["KV cache", "speculative decoding", "continuous batching", "PagedAttention", "vLLM", "TensorRT-LLM"] },
+          { "id": "genai-106", "title": "Evaluation & Benchmarks", "topics": ["MMLU", "HELM", "HumanEval", "MT-Bench", "LMSYS Chatbot Arena", "custom evals"] }
+        ]
+      },
+      "prompt-engineering": {
+        "title": "Prompt Engineering & Applications",
+        "lessons": [
+          { "id": "genai-201", "title": "Prompt Engineering Fundamentals", "topics": ["zero-shot", "few-shot", "chain-of-thought", "tree-of-thought", "self-consistency", "ReAct"] },
+          { "id": "genai-202", "title": "Advanced Prompting", "topics": ["meta-prompting", "prompt optimization", "DSPy", "soft prompts", "prefix tuning", "prompt templates"] },
+          { "id": "genai-203", "title": "RAG (Retrieval-Augmented Generation)", "topics": ["embeddings", "vector databases", "chunking", "hybrid search", "reranking", "long-context RAG", "GraphRAG"] },
+          { "id": "genai-204", "title": "Tool Use & Function Calling", "topics": ["OpenAI functions", "LangChain tools", "agents", "planning", "code execution", "web search"] },
+          { "id": "genai-205", "title": "Structured Output & Constraints", "topics": ["JSON mode", "grammar-constrained", "Outlines", "guidance", "instructor", "Pydantic validation"] },
+          { "id": "genai-206", "title": "Multimodal Models", "topics": ["CLIP", "GPT-4V", "Gemini", "LLaVA", "image generation", "video understanding", "audio"] }
+        ]
+      },
+      "fine-tuning": {
+        "title": "Fine-Tuning & Customization",
+        "lessons": [
+          { "id": "genai-301", "title": "Supervised Fine-Tuning (SFT)", "topics": ["instruction tuning", "chat templates", "data formatting", "LoRA/QLoRA", "full fine-tuning", "FSDP"] },
+          { "id": "genai-302", "title": "Preference Alignment", "topics": ["RLHF", "DPO", "KTO", "PPO", "reward modeling", "constitutional AI", "RLAIF"] },
+          { "id": "genai-303", "title": "Parameter-Efficient Fine-Tuning", "topics": ["LoRA", "QLoRA", "AdaLoRA", "prefix tuning", "prompt tuning", "IA³", "vera"] },
+          { "id": "genai-304", "title": "Continual Learning", "topics": ["catastrophic forgetting", "replay", "regularization", "parameter isolation", "task arithmetic"] },
+          { "id": "genai-305", "title": "Distillation & Quantization", "topics": ["knowledge distillation", "GPTQ", "AWQ", "GGUF", "EXL2", "bitsandbytes", "calibration"] }
+        ]
+      }
+    }
+  }
+}

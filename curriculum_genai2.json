@@ -1,0 +1,26 @@
+{
+  "genai": {
+    "modules": {
+      "production": {
+        "title": "Production LLMs",
+        "lessons": [
+          { "id": "genai-401", "title": "LLM Operations (LLMOps)", "topics": ["model registry", "experiment tracking", "CI/CD for LLMs", "canary deployment", "A/B testing", "monitoring"] },
+          { "id": "genai-402", "title": "Guardrails & Safety", "topics": ["content filtering", "PII detection", "prompt injection defense", "jailbreak prevention", "NeMo Guardrails"] },
+          { "id": "genai-403", "title": "Cost Optimization", "topics": ["model selection", "caching", "request batching", "smaller models", "distillation", "routing"] },
+          { "id": "genai-404", "title": "Privacy & Compliance", "topics": ["data privacy", "federated learning", "differential privacy", "on-device inference", "regulations"] }
+        ]
+      },
+      "capstone": {
+        "title": "Capstone Projects",
+        "lessons": [
+          { "id": "genai-501", "title": "Boss Battle: Train a 7B Model", "type": "boss", "description": "End-to-end pretraining + SFT + DPO on custom dataset" },
+          { "id": "genai-502", "title": "Boss Battle: Production RAG System", "type": "boss", "description": "Enterprise RAG with hybrid search, reranking, evaluation pipeline" },
+          { "id": "genai-503", "title": "Boss Battle: Multimodal Assistant", "type": "boss", "description": "Vision-language model with tool use and memory" },
+          { "id": "genai-601", "title": "Project: LLM Evaluation Framework", "type": "project", "description": "Automated eval with custom benchmarks and human alignment" },
+          { "id": "genai-602", "title": "Project: Fine-Tuning Pipeline", "type": "project", "description": "Configurable LoRA/QLoRA training with experiment tracking" },
+          { "id": "genai-603", "title": "Project: LLM Gateway", "type": "project", "description": "Unified API with routing, caching, guardrails, cost tracking" }
+        ]
+      }
+    }
+  }
+}

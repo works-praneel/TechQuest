@@ -1,0 +1,38 @@
+{
+  "networks": {
+    "name": "Computer Networks",
+    "modules": {
+      "foundation": {
+        "title": "Network Foundations",
+        "lessons": [
+          { "id": "networks-101", "title": "OSI & TCP/IP Models", "topics": ["7 layers", "4 layers", "encapsulation", "PDU", "layer responsibilities", "cross-layer"] },
+          { "id": "networks-102", "title": "Physical Layer & Media", "topics": ["copper", "fiber", "wireless", "encoding", "modulation", "multiplexing", "standards"] },
+          { "id": "networks-103", "title": "Data Link Layer", "topics": ["framing", "error detection", "flow control", "MAC", "Ethernet", "WiFi", "PPP", "VLANs"] },
+          { "id": "networks-104", "title": "Network Layer - IP", "topics": ["IPv4/IPv6", "addressing", "subnetting", "CIDR", "routing", "ICMP", "ARP/NDP"] },
+          { "id": "networks-105", "title": "Transport Layer", "topics": ["TCP", "UDP", "ports", "connection management", "flow control", "congestion control", "QUIC"] },
+          { "id": "networks-106", "title": "Application Layer Protocols", "topics": ["DNS", "HTTP/1.1/2/3", "TLS", "SMTP", "FTP", "SSH", "DHCP", "NTP", "SNMP"] }
+        ]
+      },
+      "routing": {
+        "title": "Routing & Switching",
+        "lessons": [
+          { "id": "networks-201", "title": "Routing Fundamentals", "topics": ["static routing", "dynamic routing", "distance vector", "link state", "path vector"] },
+          { "id": "networks-202", "title": "OSPF & IS-IS", "topics": ["areas", "LSA types", "SPF", "designated router", "authentication", "fast convergence"] },
+          { "id": "networks-203", "title": "BGP & Internet Routing", "topics": ["eBGP/iBGP", "path attributes", "policy", "communities", "route reflectors", "RPKI"] },
+          { "id": "networks-204", "title": "Advanced Switching", "topics": ["STP/RSTP/MSTP", "VLANs", "trunking", "etherchannel", "stacking", "fabric"] },
+          { "id": "networks-205", "title": "MPLS & Traffic Engineering", "topics": ["labels", "LDP/RSVP-TE", "L3VPN", "L2VPN", "segment routing", "SR-TE"] },
+          { "id": "networks-206", "title": "Data Center Networking", "topics": ["spine-leaf", "VXLAN", "EVPN", "overlay", "underlay", "RoCE", "congestion control"] }
+        ]
+      },
+      "wireless": {
+        "title": "Wireless & Mobile Networks",
+        "lessons": [
+          { "id": "networks-301", "title": "WiFi (802.11)", "topics": ["PHY/MAC", "CSMA/CA", "channels", "MIMO", "OFDMA", "802.11ax/be", "roaming"] },
+          { "id": "networks-302", "title": "Cellular Networks (4G/5G)", "topics": ["LTE", "NR", "core network", "RAN", "handover", "QoS", "network slicing"] },
+          { "id": "networks-303", "title": "IoT Wireless", "topics": ["LoRaWAN", "Sigfox", "NB-IoT", "LTE-M", "Zigbee", "Thread", "Matter", "BLE"] },
+          { "id": "networks-304", "title": "Satellite & Emerging", "topics": ["LEO constellations", "Starlink", "OneWeb", "optical inter-satellite links", "6G research"] }
+        ]
+      }
+    }
+  }
+}

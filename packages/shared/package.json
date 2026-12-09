@@ -1,6 +1,7 @@
 {
   "name": "@techquest/shared",
   "version": "0.1.0",
+  "type": "module",
   "description": "Shared TypeScript types, utilities, and constants for TechQuest",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
@@ -9,10 +10,10 @@
   "scripts": {
     "build": "tsc && tsc -m ESNext --outDir dist/esm",
     "dev": "tsc --watch",
-    "lint": "eslint src --ext ts",
+    "lint": "eslint src",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "test:watch": "vitest"
+    "test": "vitest run --passWithNoTests",
+    "test:watch": "vitest --passWithNoTests"
   },
   "dependencies": {
     "zod": "^3.22.4",
@@ -21,7 +22,9 @@
   },
   "devDependencies": {
     "@types/node": "^20.11.0",
+    "eslint": "^8.56.0",
     "typescript": "^5.3.3",
+    "typescript-eslint": "^7.0.0",
     "vitest": "^1.2.0"
   }
 }

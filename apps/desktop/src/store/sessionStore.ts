@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import type { GameSession, AutoSaveConfig, SaveReason } from '@techquest/shared';
+import type { GameSession, AutoSaveConfig } from '@techquest/shared';
 
 interface SessionState {
   currentSession: GameSession | null;

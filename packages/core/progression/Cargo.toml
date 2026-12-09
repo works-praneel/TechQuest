@@ -14,16 +14,12 @@ name = "techquest_progression"
 
 [dependencies]
 wasm-bindgen = { workspace = true }
+wasm-bindgen-futures = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
-serde_wasm_bindgen = { workspace = true }
 thiserror = { workspace = true }
-anyhow = { workspace = true }
-uuid = { workspace = true }
 chrono = { workspace = true }
-indexmap = { workspace = true }
-bincode = { workspace = true }
-rmp-serde = { workspace = true }
+console_error_panic_hook = { workspace = true }
 
 [dev-dependencies]
 wasm-bindgen-test = "0.3"

@@ -18,6 +18,18 @@ pub enum SessionError {
     VersionMismatch { expected: u32, actual: u32 },
 }
 
+impl From<SessionError> for JsValue {
+    fn from(err: SessionError) -> Self {
+        JsValue::from_str(&err.to_string())
+    }
+}
+
+impl From<serde_json::Error> for SessionError {
+    fn from(err: serde_json::Error) -> Self {
+        SessionError::SerializationError(err.to_string())
+    }
+}
+
 pub type Result<T> = std::result::Result<T, SessionError>;
 
 /// Game session state combining all systems
@@ -209,115 +221,180 @@ impl SessionManager {
             .collect()
     }
 }
-// WASM bindings
+// WASM bindings - Use standalone functions instead of impl SessionManager
+// because HashMap doesn't implement wasm_bindgen traits
+
 #[wasm_bindgen]
-impl SessionManager {
-    #[wasm_bindgen(constructor)]
-    pub fn new_wasm() -> SessionManager {
-        SessionManager::new(AutoSaveConfig::default())
-    }
+pub fn session_manager_new() -> *mut SessionManager {
+    Box::into_raw(Box::new(SessionManager::new(AutoSaveConfig::default())))
+}
 
-    #[wasm_bindgen(js_name = "createSession")]
-    pub fn create_session_wasm(
-        &mut self,
-        user_id: &str,
-        subject_id: &str,
-        progression_state: &str,
-    ) -> Result<String, JsValue> {
-        let session = self.create_session(user_id.to_string(), subject_id.to_string(), progression_state.to_string());
-        serde_json::to_string(&session)
+#[wasm_bindgen]
+pub fn session_manager_free(ptr: *mut SessionManager) {
+    if !ptr.is_null() {
+        unsafe { let _ = Box::from_raw(ptr); }
+    }
+}
+
+#[wasm_bindgen]
+pub fn session_manager_create_session(
+    ptr: *mut SessionManager,
+    user_id: &str,
+    subject_id: &str,
+    progression_state: &str,
+) -> std::result::Result<String, JsValue> {
+    if ptr.is_null() {
+        return Err(JsValue::from_str("Null pointer"));
+    }
+    let manager = unsafe { &mut *ptr };
+    let session = manager.create_session(user_id.to_string(), subject_id.to_string(), progression_state.to_string());
+    serde_json::to_string(&session)
+        .map_err(|e| JsValue::from_str(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn session_manager_get_session(
+    ptr: *mut SessionManager,
+    session_id: &str,
+) -> std::result::Result<String, JsValue> {
+    if ptr.is_null() {
+        return Err(JsValue::from_str("Null pointer"));
+    }
+    let manager = unsafe { &mut *ptr };
+    if let Some(session) = manager.get_session(session_id) {
+        serde_json::to_string(session)
             .map_err(|e| JsValue::from_str(&e.to_string()))
+    } else {
+        Err(JsValue::from_str("Session not found"))
     }
+}
 
-    #[wasm_bindgen(js_name = "getSession")]
-    pub fn get_session_wasm(&self, session_id: &str) -> Result<String, JsValue> {
-        if let Some(session) = self.get_session(session_id) {
-            serde_json::to_string(session)
-                .map_err(|e| JsValue::from_str(&e.to_string()))
-        } else {
-            Err(JsValue::from_str("Session not found"))
-        }
+#[wasm_bindgen]
+pub fn session_manager_get_latest_session(
+    ptr: *mut SessionManager,
+    user_id: &str,
+    subject_id: &str,
+) -> std::result::Result<String, JsValue> {
+    if ptr.is_null() {
+        return Err(JsValue::from_str("Null pointer"));
     }
-
-    #[wasm_bindgen(js_name = "getLatestSession")]
-    pub fn get_latest_session_wasm(&self, user_id: &str, subject_id: &str) -> Result<String, JsValue> {
-        if let Some(session) = self.get_latest_session(user_id, subject_id) {
-            serde_json::to_string(session)
-                .map_err(|e| JsValue::from_str(&e.to_string()))
-        } else {
-            Err(JsValue::from_str("No session found"))
-        }
-    }
-
-    #[wasm_bindgen(js_name = "updateSession")]
-    pub fn update_session_wasm(
-        &mut self,
-        session_id: &str,
-        progression_state: Option<String>,
-        lives_state: Option<String>,
-        hints_state: Option<String>,
-        current_node_id: Option<String>,
-        time_delta_seconds: u64,
-        reason: u8,
-    ) -> Result<String, JsValue> {
-        let reason = match reason {
-            0 => SaveReason::AutoSave,
-            1 => SaveReason::ManualSave,
-            2 => SaveReason::NodeComplete,
-            3 => SaveReason::LevelUp,
-            4 => SaveReason::GameOver,
-            5 => SaveReason::AppBackground,
-            6 => SaveReason::AppClose,
-            _ => SaveReason::AutoSave,
-        };
-
-        self.update_session(
-            session_id,
-            progression_state,
-            lives_state,
-            hints_state,
-            current_node_id,
-            time_delta_seconds,
-            reason,
-        ).map_err(|e| JsValue::from_str(&e.to_string()))?;
-
-        if let Some(session) = self.get_session(session_id) {
-            serde_json::to_string(session)
-                .map_err(|e| JsValue::from_str(&e.to_string()))
-        } else {
-            Err(JsValue::from_str("Session not found after update"))
-        }
-    }
-
-    #[wasm_bindgen(js_name = "shouldAutoSave")]
-    pub fn should_auto_save_wasm(&self, session_id: &str) -> bool {
-        self.should_auto_save(session_id)
-    }
-
-    #[wasm_bindgen(js_name = "markAutoSaved")]
-    pub fn mark_auto_saved_wasm(&mut self, session_id: &str) {
-        self.mark_auto_saved(session_id);
-    }
-
-    #[wasm_bindgen(js_name = "deleteSession")]
-    pub fn delete_session_wasm(&mut self, session_id: &str) -> Result<(), JsValue> {
-        self.delete_session(session_id)
+    let manager = unsafe { &mut *ptr };
+    if let Some(session) = manager.get_latest_session(user_id, subject_id) {
+        serde_json::to_string(session)
             .map_err(|e| JsValue::from_str(&e.to_string()))
+    } else {
+        Err(JsValue::from_str("No session found"))
     }
+}
 
-    #[wasm_bindgen(js_name = "listUserSessions")]
-    pub fn list_user_sessions_wasm(&self, user_id: &str) -> Result<String, JsValue> {
-        let sessions = self.list_user_sessions(user_id);
-        serde_json::to_string(&sessions)
-            .map_err(|e| JsValue::from_str(&e.to_string()))
+#[wasm_bindgen]
+pub fn session_manager_update_session(
+    ptr: *mut SessionManager,
+    session_id: &str,
+    progression_state: Option<String>,
+    lives_state: Option<String>,
+    hints_state: Option<String>,
+    current_node_id: Option<String>,
+    time_delta_seconds: u64,
+    reason: u8,
+) -> std::result::Result<String, JsValue> {
+    if ptr.is_null() {
+        return Err(JsValue::from_str("Null pointer"));
     }
+    let manager = unsafe { &mut *ptr };
+    let reason = match reason {
+        0 => SaveReason::AutoSave,
+        1 => SaveReason::ManualSave,
+        2 => SaveReason::NodeComplete,
+        3 => SaveReason::LevelUp,
+        4 => SaveReason::GameOver,
+        5 => SaveReason::AppBackground,
+        6 => SaveReason::AppClose,
+        _ => SaveReason::AutoSave,
+    };
 
-    #[wasm_bindgen(js_name = "listSubjectSessions")]
-    pub fn list_subject_sessions_wasm(&self, user_id: &str, subject_id: &str) -> Result<String, JsValue> {
-        let sessions = self.list_subject_sessions(user_id, subject_id);
-        serde_json::to_string(&sessions)
+    manager.update_session(
+        session_id,
+        progression_state,
+        lives_state,
+        hints_state,
+        current_node_id,
+        time_delta_seconds,
+        reason,
+    ).map_err(|e| JsValue::from_str(&e.to_string()))?;
+
+    if let Some(session) = manager.get_session(session_id) {
+        serde_json::to_string(session)
             .map_err(|e| JsValue::from_str(&e.to_string()))
+    } else {
+        Err(JsValue::from_str("Session not found after update"))
     }
+}
+
+#[wasm_bindgen]
+pub fn session_manager_should_auto_save(
+    ptr: *mut SessionManager,
+    session_id: &str,
+) -> bool {
+    if ptr.is_null() {
+        return false;
+    }
+    let manager = unsafe { &mut *ptr };
+    manager.should_auto_save(session_id)
+}
+
+#[wasm_bindgen]
+pub fn session_manager_mark_auto_saved(
+    ptr: *mut SessionManager,
+    session_id: &str,
+) {
+    if ptr.is_null() {
+        return;
+    }
+    let manager = unsafe { &mut *ptr };
+    manager.mark_auto_saved(session_id);
+}
+
+#[wasm_bindgen]
+pub fn session_manager_delete_session(
+    ptr: *mut SessionManager,
+    session_id: &str,
+) -> std::result::Result<(), JsValue> {
+    if ptr.is_null() {
+        return Err(JsValue::from_str("Null pointer"));
+    }
+    let manager = unsafe { &mut *ptr };
+    manager.delete_session(session_id)
+        .map_err(|e| JsValue::from_str(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn session_manager_list_user_sessions(
+    ptr: *mut SessionManager,
+    user_id: &str,
+) -> std::result::Result<String, JsValue> {
+    if ptr.is_null() {
+        return Err(JsValue::from_str("Null pointer"));
+    }
+    let manager = unsafe { &mut *ptr };
+    let sessions = manager.list_user_sessions(user_id);
+    serde_json::to_string(&sessions)
+        .map_err(|e| JsValue::from_str(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn session_manager_list_subject_sessions(
+    ptr: *mut SessionManager,
+    user_id: &str,
+    subject_id: &str,
+) -> std::result::Result<String, JsValue> {
+    if ptr.is_null() {
+        return Err(JsValue::from_str("Null pointer"));
+    }
+    let manager = unsafe { &mut *ptr };
+    let sessions = manager.list_subject_sessions(user_id, subject_id);
+    serde_json::to_string(&sessions)
+        .map_err(|e| JsValue::from_str(&e.to_string()))
 }
 
 #[wasm_bindgen(start)]

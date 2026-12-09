@@ -18,6 +18,12 @@ export * from './types-content';
 // User & Auth types
 export * from './types-user-auth';
 
+// Database types (generated from Supabase)
+export * from './types-database';
+
+// Re-export Database type explicitly
+export type { Database } from './types-database';
+
 // ============================================================================
 // Validation
 // ============================================================================

@@ -1,0 +1,1369 @@
+{
+  "id": "blockchain",
+  "name": "Blockchain Fundamentals",
+  "version": "1.0.0",
+  "description": "Master blockchain technology from fundamentals to advanced smart contract development",
+  "icon": "⛓️",
+  "color": "from-orange-500 to-amber-600",
+  "estimated_hours": 80,
+  "difficulty": "Intermediate",
+  "tags": [
+    "web3",
+    "smart-contracts",
+    "defi",
+    "nft",
+    "ethereum",
+    "solidity"
+  ],
+  "prerequisites": [],
+  "nodes": [
+    {
+      "id": "blockchain-101",
+      "title": "Foundation - Module 101",
+      "type": "lesson",
+      "description": "Learn foundation concepts and techniques",
+      "xp_reward": 141,
+      "currency_rewards": {
+        "xp": 141,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 56,
+      "difficulty": 1,
+      "prerequisites": [],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/blockchain-101.md"
+      },
+      "tags": [
+        "foundation"
+      ],
+      "position": {
+        "x": 250,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "blockchain-102",
+      "title": "Foundation - Module 102",
+      "type": "lesson",
+      "description": "Learn foundation concepts and techniques",
+      "xp_reward": 115,
+      "currency_rewards": {
+        "xp": 115,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 47,
+      "difficulty": 1,
+      "prerequisites": [
+        "blockchain-101"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/blockchain-102.md"
+      },
+      "tags": [
+        "foundation"
+      ],
+      "position": {
+        "x": 400,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "blockchain-103",
+      "title": "Foundation - Module 103",
+      "type": "lesson",
+      "description": "Learn foundation concepts and techniques",
+      "xp_reward": 106,
+      "currency_rewards": {
+        "xp": 106,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 36,
+      "difficulty": 1,
+      "prerequisites": [
+        "blockchain-102"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/blockchain-103.md"
+      },
+      "tags": [
+        "foundation"
+      ],
+      "position": {
+        "x": 550,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "blockchain-104",
+      "title": "Foundation - Module 104",
+      "type": "lesson",
+      "description": "Learn foundation concepts and techniques",
+      "xp_reward": 142,
+      "currency_rewards": {
+        "xp": 142,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 57,
+      "difficulty": 1,
+      "prerequisites": [
+        "blockchain-103"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/blockchain-104.md"
+      },
+      "tags": [
+        "foundation"
+      ],
+      "position": {
+        "x": 700,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "blockchain-105",
+      "title": "Foundation - Module 105",
+      "type": "lesson",
+      "description": "Learn foundation concepts and techniques",
+      "xp_reward": 147,
+      "currency_rewards": {
+        "xp": 147,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 45,
+      "difficulty": 1,
+      "prerequisites": [
+        "blockchain-104"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/blockchain-105.md"
+      },
+      "tags": [
+        "foundation"
+      ],
+      "position": {
+        "x": 850,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "blockchain-106",
+      "title": "Foundation - Module 106",
+      "type": "lesson",
+      "description": "Learn foundation concepts and techniques",
+      "xp_reward": 129,
+      "currency_rewards": {
+        "xp": 129,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 50,
+      "difficulty": 1,
+      "prerequisites": [
+        "blockchain-105"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/blockchain-106.md"
+      },
+      "tags": [
+        "foundation"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "eth-201",
+      "title": "Ethereum & Smart Contracts - Module 201",
+      "type": "lesson",
+      "description": "Learn ethereum & smart contracts concepts and techniques",
+      "xp_reward": 140,
+      "currency_rewards": {
+        "xp": 140,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 55,
+      "difficulty": 1,
+      "prerequisites": [
+        "blockchain-106"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/eth-201.md"
+      },
+      "tags": [
+        "ethereum-&-smart-contracts"
+      ],
+      "position": {
+        "x": 250,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "eth-202",
+      "title": "Ethereum & Smart Contracts - Module 202",
+      "type": "lesson",
+      "description": "Learn ethereum & smart contracts concepts and techniques",
+      "xp_reward": 104,
+      "currency_rewards": {
+        "xp": 104,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 49,
+      "difficulty": 1,
+      "prerequisites": [
+        "eth-201"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/eth-202.md"
+      },
+      "tags": [
+        "ethereum-&-smart-contracts"
+      ],
+      "position": {
+        "x": 400,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "eth-203",
+      "title": "Ethereum & Smart Contracts - Module 203",
+      "type": "lesson",
+      "description": "Learn ethereum & smart contracts concepts and techniques",
+      "xp_reward": 134,
+      "currency_rewards": {
+        "xp": 134,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 54,
+      "difficulty": 1,
+      "prerequisites": [
+        "eth-202"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/eth-203.md"
+      },
+      "tags": [
+        "ethereum-&-smart-contracts"
+      ],
+      "position": {
+        "x": 550,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "eth-204",
+      "title": "Ethereum & Smart Contracts - Module 204",
+      "type": "lesson",
+      "description": "Learn ethereum & smart contracts concepts and techniques",
+      "xp_reward": 126,
+      "currency_rewards": {
+        "xp": 126,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 31,
+      "difficulty": 1,
+      "prerequisites": [
+        "eth-203"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/eth-204.md"
+      },
+      "tags": [
+        "ethereum-&-smart-contracts"
+      ],
+      "position": {
+        "x": 700,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "eth-205",
+      "title": "Ethereum & Smart Contracts - Module 205",
+      "type": "lesson",
+      "description": "Learn ethereum & smart contracts concepts and techniques",
+      "xp_reward": 108,
+      "currency_rewards": {
+        "xp": 108,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 56,
+      "difficulty": 1,
+      "prerequisites": [
+        "eth-204"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/eth-205.md"
+      },
+      "tags": [
+        "ethereum-&-smart-contracts"
+      ],
+      "position": {
+        "x": 850,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "eth-206",
+      "title": "Ethereum & Smart Contracts - Module 206",
+      "type": "lesson",
+      "description": "Learn ethereum & smart contracts concepts and techniques",
+      "xp_reward": 146,
+      "currency_rewards": {
+        "xp": 146,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 37,
+      "difficulty": 1,
+      "prerequisites": [
+        "eth-205"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/eth-206.md"
+      },
+      "tags": [
+        "ethereum-&-smart-contracts"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "eth-207",
+      "title": "Ethereum & Smart Contracts - Module 207",
+      "type": "lesson",
+      "description": "Learn ethereum & smart contracts concepts and techniques",
+      "xp_reward": 122,
+      "currency_rewards": {
+        "xp": 122,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 41,
+      "difficulty": 1,
+      "prerequisites": [
+        "eth-206"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/eth-207.md"
+      },
+      "tags": [
+        "ethereum-&-smart-contracts"
+      ],
+      "position": {
+        "x": 1150,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "eth-208",
+      "title": "Ethereum & Smart Contracts - Module 208",
+      "type": "lesson",
+      "description": "Learn ethereum & smart contracts concepts and techniques",
+      "xp_reward": 131,
+      "currency_rewards": {
+        "xp": 131,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 33,
+      "difficulty": 1,
+      "prerequisites": [
+        "eth-207"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/eth-208.md"
+      },
+      "tags": [
+        "ethereum-&-smart-contracts"
+      ],
+      "position": {
+        "x": 1300,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "eth-209",
+      "title": "Ethereum & Smart Contracts - Module 209",
+      "type": "lesson",
+      "description": "Learn ethereum & smart contracts concepts and techniques",
+      "xp_reward": 138,
+      "currency_rewards": {
+        "xp": 138,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 46,
+      "difficulty": 1,
+      "prerequisites": [
+        "eth-208"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/eth-209.md"
+      },
+      "tags": [
+        "ethereum-&-smart-contracts"
+      ],
+      "position": {
+        "x": 1450,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "eth-210",
+      "title": "Ethereum & Smart Contracts - Module 210",
+      "type": "lesson",
+      "description": "Learn ethereum & smart contracts concepts and techniques",
+      "xp_reward": 105,
+      "currency_rewards": {
+        "xp": 105,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 45,
+      "difficulty": 1,
+      "prerequisites": [
+        "eth-209"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/eth-210.md"
+      },
+      "tags": [
+        "ethereum-&-smart-contracts"
+      ],
+      "position": {
+        "x": 100,
+        "y": 3250
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "eth-211",
+      "title": "Ethereum & Smart Contracts - Module 211",
+      "type": "lesson",
+      "description": "Learn ethereum & smart contracts concepts and techniques",
+      "xp_reward": 131,
+      "currency_rewards": {
+        "xp": 131,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 43,
+      "difficulty": 1,
+      "prerequisites": [
+        "eth-210"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/eth-211.md"
+      },
+      "tags": [
+        "ethereum-&-smart-contracts"
+      ],
+      "position": {
+        "x": 250,
+        "y": 3250
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "eth-212",
+      "title": "Ethereum & Smart Contracts - Module 212",
+      "type": "lesson",
+      "description": "Learn ethereum & smart contracts concepts and techniques",
+      "xp_reward": 138,
+      "currency_rewards": {
+        "xp": 138,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 45,
+      "difficulty": 1,
+      "prerequisites": [
+        "eth-211"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/eth-212.md"
+      },
+      "tags": [
+        "ethereum-&-smart-contracts"
+      ],
+      "position": {
+        "x": 400,
+        "y": 3250
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "defi-301",
+      "title": "DeFi & Web3 - Module 301",
+      "type": "lesson",
+      "description": "Learn defi & web3 concepts and techniques",
+      "xp_reward": 131,
+      "currency_rewards": {
+        "xp": 131,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 44,
+      "difficulty": 1,
+      "prerequisites": [
+        "eth-212"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/defi-301.md"
+      },
+      "tags": [
+        "defi-&-web3"
+      ],
+      "position": {
+        "x": 250,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "defi-302",
+      "title": "DeFi & Web3 - Module 302",
+      "type": "lesson",
+      "description": "Learn defi & web3 concepts and techniques",
+      "xp_reward": 133,
+      "currency_rewards": {
+        "xp": 133,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 55,
+      "difficulty": 1,
+      "prerequisites": [
+        "defi-301"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/defi-302.md"
+      },
+      "tags": [
+        "defi-&-web3"
+      ],
+      "position": {
+        "x": 400,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "defi-303",
+      "title": "DeFi & Web3 - Module 303",
+      "type": "lesson",
+      "description": "Learn defi & web3 concepts and techniques",
+      "xp_reward": 118,
+      "currency_rewards": {
+        "xp": 118,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 54,
+      "difficulty": 1,
+      "prerequisites": [
+        "defi-302"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/defi-303.md"
+      },
+      "tags": [
+        "defi-&-web3"
+      ],
+      "position": {
+        "x": 550,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "defi-304",
+      "title": "DeFi & Web3 - Module 304",
+      "type": "lesson",
+      "description": "Learn defi & web3 concepts and techniques",
+      "xp_reward": 114,
+      "currency_rewards": {
+        "xp": 114,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 40,
+      "difficulty": 1,
+      "prerequisites": [
+        "defi-303"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/defi-304.md"
+      },
+      "tags": [
+        "defi-&-web3"
+      ],
+      "position": {
+        "x": 700,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "defi-305",
+      "title": "DeFi & Web3 - Module 305",
+      "type": "lesson",
+      "description": "Learn defi & web3 concepts and techniques",
+      "xp_reward": 132,
+      "currency_rewards": {
+        "xp": 132,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 52,
+      "difficulty": 1,
+      "prerequisites": [
+        "defi-304"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/defi-305.md"
+      },
+      "tags": [
+        "defi-&-web3"
+      ],
+      "position": {
+        "x": 850,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "defi-306",
+      "title": "DeFi & Web3 - Module 306",
+      "type": "lesson",
+      "description": "Learn defi & web3 concepts and techniques",
+      "xp_reward": 122,
+      "currency_rewards": {
+        "xp": 122,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 37,
+      "difficulty": 1,
+      "prerequisites": [
+        "defi-305"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/defi-306.md"
+      },
+      "tags": [
+        "defi-&-web3"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "defi-307",
+      "title": "DeFi & Web3 - Module 307",
+      "type": "lesson",
+      "description": "Learn defi & web3 concepts and techniques",
+      "xp_reward": 131,
+      "currency_rewards": {
+        "xp": 131,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 44,
+      "difficulty": 1,
+      "prerequisites": [
+        "defi-306"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/defi-307.md"
+      },
+      "tags": [
+        "defi-&-web3"
+      ],
+      "position": {
+        "x": 1150,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "defi-308",
+      "title": "DeFi & Web3 - Module 308",
+      "type": "lesson",
+      "description": "Learn defi & web3 concepts and techniques",
+      "xp_reward": 130,
+      "currency_rewards": {
+        "xp": 130,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 53,
+      "difficulty": 1,
+      "prerequisites": [
+        "defi-307"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/defi-308.md"
+      },
+      "tags": [
+        "defi-&-web3"
+      ],
+      "position": {
+        "x": 1300,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "defi-309",
+      "title": "DeFi & Web3 - Module 309",
+      "type": "lesson",
+      "description": "Learn defi & web3 concepts and techniques",
+      "xp_reward": 129,
+      "currency_rewards": {
+        "xp": 129,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 37,
+      "difficulty": 1,
+      "prerequisites": [
+        "defi-308"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/defi-309.md"
+      },
+      "tags": [
+        "defi-&-web3"
+      ],
+      "position": {
+        "x": 1450,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "defi-310",
+      "title": "DeFi & Web3 - Module 310",
+      "type": "lesson",
+      "description": "Learn defi & web3 concepts and techniques",
+      "xp_reward": 135,
+      "currency_rewards": {
+        "xp": 135,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 30,
+      "difficulty": 1,
+      "prerequisites": [
+        "defi-309"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/defi-310.md"
+      },
+      "tags": [
+        "defi-&-web3"
+      ],
+      "position": {
+        "x": 100,
+        "y": 4750
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "adv-401",
+      "title": "Advanced Topics - Module 401",
+      "type": "lesson",
+      "description": "Learn advanced topics concepts and techniques",
+      "xp_reward": 103,
+      "currency_rewards": {
+        "xp": 103,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 36,
+      "difficulty": 1,
+      "prerequisites": [
+        "defi-310"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/adv-401.md"
+      },
+      "tags": [
+        "advanced-topics"
+      ],
+      "position": {
+        "x": 250,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "adv-402",
+      "title": "Advanced Topics - Module 402",
+      "type": "lesson",
+      "description": "Learn advanced topics concepts and techniques",
+      "xp_reward": 106,
+      "currency_rewards": {
+        "xp": 106,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 38,
+      "difficulty": 1,
+      "prerequisites": [
+        "adv-401"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/adv-402.md"
+      },
+      "tags": [
+        "advanced-topics"
+      ],
+      "position": {
+        "x": 400,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "adv-403",
+      "title": "Advanced Topics - Module 403",
+      "type": "lesson",
+      "description": "Learn advanced topics concepts and techniques",
+      "xp_reward": 144,
+      "currency_rewards": {
+        "xp": 144,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 58,
+      "difficulty": 1,
+      "prerequisites": [
+        "adv-402"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/adv-403.md"
+      },
+      "tags": [
+        "advanced-topics"
+      ],
+      "position": {
+        "x": 550,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "adv-404",
+      "title": "Advanced Topics - Module 404",
+      "type": "lesson",
+      "description": "Learn advanced topics concepts and techniques",
+      "xp_reward": 113,
+      "currency_rewards": {
+        "xp": 113,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 57,
+      "difficulty": 1,
+      "prerequisites": [
+        "adv-403"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/adv-404.md"
+      },
+      "tags": [
+        "advanced-topics"
+      ],
+      "position": {
+        "x": 700,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "adv-405",
+      "title": "Advanced Topics - Module 405",
+      "type": "lesson",
+      "description": "Learn advanced topics concepts and techniques",
+      "xp_reward": 131,
+      "currency_rewards": {
+        "xp": 131,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 34,
+      "difficulty": 1,
+      "prerequisites": [
+        "adv-404"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/adv-405.md"
+      },
+      "tags": [
+        "advanced-topics"
+      ],
+      "position": {
+        "x": 850,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "adv-406",
+      "title": "Advanced Topics - Module 406",
+      "type": "lesson",
+      "description": "Learn advanced topics concepts and techniques",
+      "xp_reward": 100,
+      "currency_rewards": {
+        "xp": 100,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 48,
+      "difficulty": 1,
+      "prerequisites": [
+        "adv-405"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/adv-406.md"
+      },
+      "tags": [
+        "advanced-topics"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "adv-407",
+      "title": "Advanced Topics - Module 407",
+      "type": "lesson",
+      "description": "Learn advanced topics concepts and techniques",
+      "xp_reward": 121,
+      "currency_rewards": {
+        "xp": 121,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 56,
+      "difficulty": 1,
+      "prerequisites": [
+        "adv-406"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/adv-407.md"
+      },
+      "tags": [
+        "advanced-topics"
+      ],
+      "position": {
+        "x": 1150,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "boss-501",
+      "title": "Module - Boss Battle",
+      "type": "boss",
+      "description": "Prove your mastery of module in this comprehensive challenge",
+      "xp_reward": 532,
+      "currency_rewards": {
+        "xp": 532,
+        "hint_tokens": 10,
+        "continue_tokens": 1
+      },
+      "estimated_minutes": 140,
+      "difficulty": 4,
+      "prerequisites": [
+        "adv-407"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/boss-501.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 250,
+        "y": 7600
+      },
+      "is_boss": true,
+      "is_checkpoint": true
+    },
+    {
+      "id": "boss-502",
+      "title": "Module - Boss Battle",
+      "type": "boss",
+      "description": "Prove your mastery of module in this comprehensive challenge",
+      "xp_reward": 522,
+      "currency_rewards": {
+        "xp": 522,
+        "hint_tokens": 10,
+        "continue_tokens": 1
+      },
+      "estimated_minutes": 137,
+      "difficulty": 4,
+      "prerequisites": [
+        "boss-501"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/boss-502.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 400,
+        "y": 7600
+      },
+      "is_boss": true,
+      "is_checkpoint": true
+    },
+    {
+      "id": "boss-503",
+      "title": "Module - Boss Battle",
+      "type": "boss",
+      "description": "Prove your mastery of module in this comprehensive challenge",
+      "xp_reward": 541,
+      "currency_rewards": {
+        "xp": 541,
+        "hint_tokens": 10,
+        "continue_tokens": 1
+      },
+      "estimated_minutes": 140,
+      "difficulty": 4,
+      "prerequisites": [
+        "boss-502"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/boss-503.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 550,
+        "y": 7600
+      },
+      "is_boss": true,
+      "is_checkpoint": true
+    },
+    {
+      "id": "boss-504",
+      "title": "Module - Boss Battle",
+      "type": "boss",
+      "description": "Prove your mastery of module in this comprehensive challenge",
+      "xp_reward": 540,
+      "currency_rewards": {
+        "xp": 540,
+        "hint_tokens": 10,
+        "continue_tokens": 1
+      },
+      "estimated_minutes": 125,
+      "difficulty": 4,
+      "prerequisites": [
+        "boss-503"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/boss-504.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 700,
+        "y": 7600
+      },
+      "is_boss": true,
+      "is_checkpoint": true
+    },
+    {
+      "id": "project-601",
+      "title": "Module - Capstone Project",
+      "type": "project",
+      "description": "Apply module knowledge to build a real-world project",
+      "xp_reward": 1019,
+      "currency_rewards": {
+        "xp": 1019,
+        "hint_tokens": 20,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 266,
+      "difficulty": 5,
+      "prerequisites": [
+        "boss-504"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/project-601.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 250,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "project-602",
+      "title": "Module - Capstone Project",
+      "type": "project",
+      "description": "Apply module knowledge to build a real-world project",
+      "xp_reward": 1001,
+      "currency_rewards": {
+        "xp": 1001,
+        "hint_tokens": 20,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 248,
+      "difficulty": 5,
+      "prerequisites": [
+        "project-601"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/project-602.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 400,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "project-603",
+      "title": "Module - Capstone Project",
+      "type": "project",
+      "description": "Apply module knowledge to build a real-world project",
+      "xp_reward": 1007,
+      "currency_rewards": {
+        "xp": 1007,
+        "hint_tokens": 20,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 257,
+      "difficulty": 5,
+      "prerequisites": [
+        "project-602"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/project-603.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 550,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "project-604",
+      "title": "Module - Capstone Project",
+      "type": "project",
+      "description": "Apply module knowledge to build a real-world project",
+      "xp_reward": 1045,
+      "currency_rewards": {
+        "xp": 1045,
+        "hint_tokens": 20,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 245,
+      "difficulty": 5,
+      "prerequisites": [
+        "project-603"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/project-604.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 700,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "project-605",
+      "title": "Module - Capstone Project",
+      "type": "project",
+      "description": "Apply module knowledge to build a real-world project",
+      "xp_reward": 1026,
+      "currency_rewards": {
+        "xp": 1026,
+        "hint_tokens": 20,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 268,
+      "difficulty": 5,
+      "prerequisites": [
+        "project-604"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/project-605.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 850,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "project-606",
+      "title": "Module - Capstone Project",
+      "type": "project",
+      "description": "Apply module knowledge to build a real-world project",
+      "xp_reward": 1007,
+      "currency_rewards": {
+        "xp": 1007,
+        "hint_tokens": 20,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 265,
+      "difficulty": 5,
+      "prerequisites": [
+        "project-605"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/project-606.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    }
+  ]
+}

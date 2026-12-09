@@ -1,0 +1,26 @@
+{
+  "debugging": {
+    "modules": {
+      "performance": {
+        "title": "Performance Engineering",
+        "lessons": [
+          { "id": "debugging-401", "title": "Profiling & Benchmarking", "topics": ["CPU profilers", "sampling vs instrumentation", "flame graphs", "benchmark methodology", "statistical analysis"] },
+          { "id": "debugging-402", "title": "Algorithm Optimization", "topics": ["complexity reduction", "caching", "memoization", "SIMD", "branch prediction", "cache-friendly"] },
+          { "id": "debugging-403", "title": "I/O & Network Optimization", "topics": ["async I/O", "io_uring", "epoll/kqueue", "zero-copy", "connection pooling", "protocol optimization"] },
+          { "id": "debugging-404", "title": "Database Performance", "topics": ["query plans", "indexing", "connection pooling", "N+1 queries", "read replicas", "sharding"] },
+          { "id": "debugging-405", "title": "Frontend Performance", "topics": ["Core Web Vitals", "bundle analysis", "code splitting", "lazy loading", "service workers", "rendering optimization"] }
+        ]
+      },
+      "capstone": {
+        "title": "Capstone Projects",
+        "lessons": [
+          { "id": "debugging-501", "title": "Boss Battle: Production Incident", "type": "boss", "description": "Debug memory leak in production Kubernetes cluster under load" },
+          { "id": "debugging-502", "title": "Boss Battle: Race Condition Hunt", "type": "boss", "description": "Find and fix subtle race condition in high-throughput payment system" },
+          { "id": "debugging-503", "title": "Boss Battle: Performance Regression", "type": "boss", "description": "Bisect and fix 50% latency regression across microservices" },
+          { "id": "debugging-601", "title": "Project: Custom Profiler", "type": "project", "description": "eBPF-based continuous profiler with flame graph UI" },
+          { "id": "debugging-602", "title": "Project: Debugging Assistant", "type": "project", "description": "AI-powered root cause analysis from logs and traces" }
+        ]
+      }
+    }
+  }
+}

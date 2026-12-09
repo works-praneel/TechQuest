@@ -1,0 +1,1279 @@
+{
+  "id": "iot",
+  "name": "Internet of Things",
+  "version": "1.0.0",
+  "description": "Build connected devices, master IoT protocols, and deploy scalable device fleets",
+  "icon": "📡",
+  "color": "from-blue-500 to-cyan-600",
+  "estimated_hours": 70,
+  "difficulty": "Intermediate",
+  "tags": [
+    "embedded",
+    "mqtt",
+    "coap",
+    "sensors",
+    "edge-computing",
+    "device-management"
+  ],
+  "prerequisites": [],
+  "nodes": [
+    {
+      "id": "iot-101",
+      "title": "IoT Fundamentals - Module 101",
+      "type": "lesson",
+      "description": "Learn iot fundamentals concepts and techniques",
+      "xp_reward": 115,
+      "currency_rewards": {
+        "xp": 115,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 48,
+      "difficulty": 1,
+      "prerequisites": [],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/iot-101.md"
+      },
+      "tags": [
+        "iot-fundamentals"
+      ],
+      "position": {
+        "x": 250,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "iot-102",
+      "title": "IoT Fundamentals - Module 102",
+      "type": "lesson",
+      "description": "Learn iot fundamentals concepts and techniques",
+      "xp_reward": 100,
+      "currency_rewards": {
+        "xp": 100,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 57,
+      "difficulty": 1,
+      "prerequisites": [
+        "iot-101"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/iot-102.md"
+      },
+      "tags": [
+        "iot-fundamentals"
+      ],
+      "position": {
+        "x": 400,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "iot-103",
+      "title": "IoT Fundamentals - Module 103",
+      "type": "lesson",
+      "description": "Learn iot fundamentals concepts and techniques",
+      "xp_reward": 120,
+      "currency_rewards": {
+        "xp": 120,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 52,
+      "difficulty": 1,
+      "prerequisites": [
+        "iot-102"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/iot-103.md"
+      },
+      "tags": [
+        "iot-fundamentals"
+      ],
+      "position": {
+        "x": 550,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "iot-104",
+      "title": "IoT Fundamentals - Module 104",
+      "type": "lesson",
+      "description": "Learn iot fundamentals concepts and techniques",
+      "xp_reward": 124,
+      "currency_rewards": {
+        "xp": 124,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 51,
+      "difficulty": 1,
+      "prerequisites": [
+        "iot-103"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/iot-104.md"
+      },
+      "tags": [
+        "iot-fundamentals"
+      ],
+      "position": {
+        "x": 700,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "iot-105",
+      "title": "IoT Fundamentals - Module 105",
+      "type": "lesson",
+      "description": "Learn iot fundamentals concepts and techniques",
+      "xp_reward": 121,
+      "currency_rewards": {
+        "xp": 121,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 34,
+      "difficulty": 1,
+      "prerequisites": [
+        "iot-104"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/iot-105.md"
+      },
+      "tags": [
+        "iot-fundamentals"
+      ],
+      "position": {
+        "x": 850,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "iot-106",
+      "title": "IoT Fundamentals - Module 106",
+      "type": "lesson",
+      "description": "Learn iot fundamentals concepts and techniques",
+      "xp_reward": 134,
+      "currency_rewards": {
+        "xp": 134,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 55,
+      "difficulty": 1,
+      "prerequisites": [
+        "iot-105"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/iot-106.md"
+      },
+      "tags": [
+        "iot-fundamentals"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "hw-201",
+      "title": "Hardware & Protocols - Module 201",
+      "type": "lesson",
+      "description": "Learn hardware & protocols concepts and techniques",
+      "xp_reward": 147,
+      "currency_rewards": {
+        "xp": 147,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 35,
+      "difficulty": 1,
+      "prerequisites": [
+        "iot-106"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/hw-201.md"
+      },
+      "tags": [
+        "hardware-&-protocols"
+      ],
+      "position": {
+        "x": 250,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "hw-202",
+      "title": "Hardware & Protocols - Module 202",
+      "type": "lesson",
+      "description": "Learn hardware & protocols concepts and techniques",
+      "xp_reward": 138,
+      "currency_rewards": {
+        "xp": 138,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 55,
+      "difficulty": 1,
+      "prerequisites": [
+        "hw-201"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/hw-202.md"
+      },
+      "tags": [
+        "hardware-&-protocols"
+      ],
+      "position": {
+        "x": 400,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "hw-203",
+      "title": "Hardware & Protocols - Module 203",
+      "type": "lesson",
+      "description": "Learn hardware & protocols concepts and techniques",
+      "xp_reward": 122,
+      "currency_rewards": {
+        "xp": 122,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 51,
+      "difficulty": 1,
+      "prerequisites": [
+        "hw-202"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/hw-203.md"
+      },
+      "tags": [
+        "hardware-&-protocols"
+      ],
+      "position": {
+        "x": 550,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "hw-204",
+      "title": "Hardware & Protocols - Module 204",
+      "type": "lesson",
+      "description": "Learn hardware & protocols concepts and techniques",
+      "xp_reward": 100,
+      "currency_rewards": {
+        "xp": 100,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 37,
+      "difficulty": 1,
+      "prerequisites": [
+        "hw-203"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/hw-204.md"
+      },
+      "tags": [
+        "hardware-&-protocols"
+      ],
+      "position": {
+        "x": 700,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "hw-205",
+      "title": "Hardware & Protocols - Module 205",
+      "type": "lesson",
+      "description": "Learn hardware & protocols concepts and techniques",
+      "xp_reward": 131,
+      "currency_rewards": {
+        "xp": 131,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 49,
+      "difficulty": 1,
+      "prerequisites": [
+        "hw-204"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/hw-205.md"
+      },
+      "tags": [
+        "hardware-&-protocols"
+      ],
+      "position": {
+        "x": 850,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "hw-206",
+      "title": "Hardware & Protocols - Module 206",
+      "type": "lesson",
+      "description": "Learn hardware & protocols concepts and techniques",
+      "xp_reward": 146,
+      "currency_rewards": {
+        "xp": 146,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 51,
+      "difficulty": 1,
+      "prerequisites": [
+        "hw-205"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/hw-206.md"
+      },
+      "tags": [
+        "hardware-&-protocols"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "hw-207",
+      "title": "Hardware & Protocols - Module 207",
+      "type": "lesson",
+      "description": "Learn hardware & protocols concepts and techniques",
+      "xp_reward": 145,
+      "currency_rewards": {
+        "xp": 145,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 51,
+      "difficulty": 1,
+      "prerequisites": [
+        "hw-206"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/hw-207.md"
+      },
+      "tags": [
+        "hardware-&-protocols"
+      ],
+      "position": {
+        "x": 1150,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "hw-208",
+      "title": "Hardware & Protocols - Module 208",
+      "type": "lesson",
+      "description": "Learn hardware & protocols concepts and techniques",
+      "xp_reward": 136,
+      "currency_rewards": {
+        "xp": 136,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 40,
+      "difficulty": 1,
+      "prerequisites": [
+        "hw-207"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/hw-208.md"
+      },
+      "tags": [
+        "hardware-&-protocols"
+      ],
+      "position": {
+        "x": 1300,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "conn-301",
+      "title": "Connectivity & Communication - Module 301",
+      "type": "lesson",
+      "description": "Learn connectivity & communication concepts and techniques",
+      "xp_reward": 142,
+      "currency_rewards": {
+        "xp": 142,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 52,
+      "difficulty": 1,
+      "prerequisites": [
+        "hw-208"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/conn-301.md"
+      },
+      "tags": [
+        "connectivity-&-communication"
+      ],
+      "position": {
+        "x": 250,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "conn-302",
+      "title": "Connectivity & Communication - Module 302",
+      "type": "lesson",
+      "description": "Learn connectivity & communication concepts and techniques",
+      "xp_reward": 123,
+      "currency_rewards": {
+        "xp": 123,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 47,
+      "difficulty": 1,
+      "prerequisites": [
+        "conn-301"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/conn-302.md"
+      },
+      "tags": [
+        "connectivity-&-communication"
+      ],
+      "position": {
+        "x": 400,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "conn-303",
+      "title": "Connectivity & Communication - Module 303",
+      "type": "lesson",
+      "description": "Learn connectivity & communication concepts and techniques",
+      "xp_reward": 107,
+      "currency_rewards": {
+        "xp": 107,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 58,
+      "difficulty": 1,
+      "prerequisites": [
+        "conn-302"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/conn-303.md"
+      },
+      "tags": [
+        "connectivity-&-communication"
+      ],
+      "position": {
+        "x": 550,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "conn-304",
+      "title": "Connectivity & Communication - Module 304",
+      "type": "lesson",
+      "description": "Learn connectivity & communication concepts and techniques",
+      "xp_reward": 128,
+      "currency_rewards": {
+        "xp": 128,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 48,
+      "difficulty": 1,
+      "prerequisites": [
+        "conn-303"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/conn-304.md"
+      },
+      "tags": [
+        "connectivity-&-communication"
+      ],
+      "position": {
+        "x": 700,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "conn-305",
+      "title": "Connectivity & Communication - Module 305",
+      "type": "lesson",
+      "description": "Learn connectivity & communication concepts and techniques",
+      "xp_reward": 142,
+      "currency_rewards": {
+        "xp": 142,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 44,
+      "difficulty": 1,
+      "prerequisites": [
+        "conn-304"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/conn-305.md"
+      },
+      "tags": [
+        "connectivity-&-communication"
+      ],
+      "position": {
+        "x": 850,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "conn-306",
+      "title": "Connectivity & Communication - Module 306",
+      "type": "lesson",
+      "description": "Learn connectivity & communication concepts and techniques",
+      "xp_reward": 149,
+      "currency_rewards": {
+        "xp": 149,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 46,
+      "difficulty": 1,
+      "prerequisites": [
+        "conn-305"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/conn-306.md"
+      },
+      "tags": [
+        "connectivity-&-communication"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "conn-307",
+      "title": "Connectivity & Communication - Module 307",
+      "type": "lesson",
+      "description": "Learn connectivity & communication concepts and techniques",
+      "xp_reward": 113,
+      "currency_rewards": {
+        "xp": 113,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 30,
+      "difficulty": 1,
+      "prerequisites": [
+        "conn-306"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/conn-307.md"
+      },
+      "tags": [
+        "connectivity-&-communication"
+      ],
+      "position": {
+        "x": 1150,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "conn-308",
+      "title": "Connectivity & Communication - Module 308",
+      "type": "lesson",
+      "description": "Learn connectivity & communication concepts and techniques",
+      "xp_reward": 124,
+      "currency_rewards": {
+        "xp": 124,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 54,
+      "difficulty": 1,
+      "prerequisites": [
+        "conn-307"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/conn-308.md"
+      },
+      "tags": [
+        "connectivity-&-communication"
+      ],
+      "position": {
+        "x": 1300,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "edge-401",
+      "title": "Edge Computing & Analytics - Module 401",
+      "type": "lesson",
+      "description": "Learn edge computing & analytics concepts and techniques",
+      "xp_reward": 120,
+      "currency_rewards": {
+        "xp": 120,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 39,
+      "difficulty": 1,
+      "prerequisites": [
+        "conn-308"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/edge-401.md"
+      },
+      "tags": [
+        "edge-computing-&-analytics"
+      ],
+      "position": {
+        "x": 250,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "edge-402",
+      "title": "Edge Computing & Analytics - Module 402",
+      "type": "lesson",
+      "description": "Learn edge computing & analytics concepts and techniques",
+      "xp_reward": 133,
+      "currency_rewards": {
+        "xp": 133,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 41,
+      "difficulty": 1,
+      "prerequisites": [
+        "edge-401"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/edge-402.md"
+      },
+      "tags": [
+        "edge-computing-&-analytics"
+      ],
+      "position": {
+        "x": 400,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "edge-403",
+      "title": "Edge Computing & Analytics - Module 403",
+      "type": "lesson",
+      "description": "Learn edge computing & analytics concepts and techniques",
+      "xp_reward": 141,
+      "currency_rewards": {
+        "xp": 141,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 43,
+      "difficulty": 1,
+      "prerequisites": [
+        "edge-402"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/edge-403.md"
+      },
+      "tags": [
+        "edge-computing-&-analytics"
+      ],
+      "position": {
+        "x": 550,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "edge-404",
+      "title": "Edge Computing & Analytics - Module 404",
+      "type": "lesson",
+      "description": "Learn edge computing & analytics concepts and techniques",
+      "xp_reward": 104,
+      "currency_rewards": {
+        "xp": 104,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 37,
+      "difficulty": 1,
+      "prerequisites": [
+        "edge-403"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/edge-404.md"
+      },
+      "tags": [
+        "edge-computing-&-analytics"
+      ],
+      "position": {
+        "x": 700,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "edge-405",
+      "title": "Edge Computing & Analytics - Module 405",
+      "type": "lesson",
+      "description": "Learn edge computing & analytics concepts and techniques",
+      "xp_reward": 101,
+      "currency_rewards": {
+        "xp": 101,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 47,
+      "difficulty": 1,
+      "prerequisites": [
+        "edge-404"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/edge-405.md"
+      },
+      "tags": [
+        "edge-computing-&-analytics"
+      ],
+      "position": {
+        "x": 850,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "edge-406",
+      "title": "Edge Computing & Analytics - Module 406",
+      "type": "lesson",
+      "description": "Learn edge computing & analytics concepts and techniques",
+      "xp_reward": 128,
+      "currency_rewards": {
+        "xp": 128,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 30,
+      "difficulty": 1,
+      "prerequisites": [
+        "edge-405"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/edge-406.md"
+      },
+      "tags": [
+        "edge-computing-&-analytics"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "edge-407",
+      "title": "Edge Computing & Analytics - Module 407",
+      "type": "lesson",
+      "description": "Learn edge computing & analytics concepts and techniques",
+      "xp_reward": 101,
+      "currency_rewards": {
+        "xp": 101,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 46,
+      "difficulty": 1,
+      "prerequisites": [
+        "edge-406"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/edge-407.md"
+      },
+      "tags": [
+        "edge-computing-&-analytics"
+      ],
+      "position": {
+        "x": 1150,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "edge-408",
+      "title": "Edge Computing & Analytics - Module 408",
+      "type": "lesson",
+      "description": "Learn edge computing & analytics concepts and techniques",
+      "xp_reward": 109,
+      "currency_rewards": {
+        "xp": 109,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 57,
+      "difficulty": 1,
+      "prerequisites": [
+        "edge-407"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/edge-408.md"
+      },
+      "tags": [
+        "edge-computing-&-analytics"
+      ],
+      "position": {
+        "x": 1300,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "sec-501",
+      "title": "IoT Security - Module 501",
+      "type": "lesson",
+      "description": "Learn iot security concepts and techniques",
+      "xp_reward": 102,
+      "currency_rewards": {
+        "xp": 102,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 53,
+      "difficulty": 1,
+      "prerequisites": [
+        "edge-408"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/sec-501.md"
+      },
+      "tags": [
+        "iot-security"
+      ],
+      "position": {
+        "x": 250,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "sec-502",
+      "title": "IoT Security - Module 502",
+      "type": "lesson",
+      "description": "Learn iot security concepts and techniques",
+      "xp_reward": 140,
+      "currency_rewards": {
+        "xp": 140,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 59,
+      "difficulty": 1,
+      "prerequisites": [
+        "sec-501"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/sec-502.md"
+      },
+      "tags": [
+        "iot-security"
+      ],
+      "position": {
+        "x": 400,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "sec-503",
+      "title": "IoT Security - Module 503",
+      "type": "lesson",
+      "description": "Learn iot security concepts and techniques",
+      "xp_reward": 119,
+      "currency_rewards": {
+        "xp": 119,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 44,
+      "difficulty": 1,
+      "prerequisites": [
+        "sec-502"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/sec-503.md"
+      },
+      "tags": [
+        "iot-security"
+      ],
+      "position": {
+        "x": 550,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "sec-504",
+      "title": "IoT Security - Module 504",
+      "type": "lesson",
+      "description": "Learn iot security concepts and techniques",
+      "xp_reward": 100,
+      "currency_rewards": {
+        "xp": 100,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 54,
+      "difficulty": 1,
+      "prerequisites": [
+        "sec-503"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/sec-504.md"
+      },
+      "tags": [
+        "iot-security"
+      ],
+      "position": {
+        "x": 700,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "sec-505",
+      "title": "IoT Security - Module 505",
+      "type": "lesson",
+      "description": "Learn iot security concepts and techniques",
+      "xp_reward": 132,
+      "currency_rewards": {
+        "xp": 132,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 52,
+      "difficulty": 1,
+      "prerequisites": [
+        "sec-504"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/sec-505.md"
+      },
+      "tags": [
+        "iot-security"
+      ],
+      "position": {
+        "x": 850,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "sec-506",
+      "title": "IoT Security - Module 506",
+      "type": "lesson",
+      "description": "Learn iot security concepts and techniques",
+      "xp_reward": 110,
+      "currency_rewards": {
+        "xp": 110,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 34,
+      "difficulty": 1,
+      "prerequisites": [
+        "sec-505"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/sec-506.md"
+      },
+      "tags": [
+        "iot-security"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "boss-601",
+      "title": "Module - Boss Battle",
+      "type": "boss",
+      "description": "Prove your mastery of module in this comprehensive challenge",
+      "xp_reward": 531,
+      "currency_rewards": {
+        "xp": 531,
+        "hint_tokens": 10,
+        "continue_tokens": 1
+      },
+      "estimated_minutes": 120,
+      "difficulty": 4,
+      "prerequisites": [
+        "sec-506"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/boss-601.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 250,
+        "y": 9100
+      },
+      "is_boss": true,
+      "is_checkpoint": true
+    },
+    {
+      "id": "boss-602",
+      "title": "Module - Boss Battle",
+      "type": "boss",
+      "description": "Prove your mastery of module in this comprehensive challenge",
+      "xp_reward": 516,
+      "currency_rewards": {
+        "xp": 516,
+        "hint_tokens": 10,
+        "continue_tokens": 1
+      },
+      "estimated_minutes": 135,
+      "difficulty": 4,
+      "prerequisites": [
+        "boss-601"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/boss-602.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 400,
+        "y": 9100
+      },
+      "is_boss": true,
+      "is_checkpoint": true
+    },
+    {
+      "id": "boss-603",
+      "title": "Module - Boss Battle",
+      "type": "boss",
+      "description": "Prove your mastery of module in this comprehensive challenge",
+      "xp_reward": 537,
+      "currency_rewards": {
+        "xp": 537,
+        "hint_tokens": 10,
+        "continue_tokens": 1
+      },
+      "estimated_minutes": 139,
+      "difficulty": 4,
+      "prerequisites": [
+        "boss-602"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/boss-603.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 550,
+        "y": 9100
+      },
+      "is_boss": true,
+      "is_checkpoint": true
+    },
+    {
+      "id": "project-701",
+      "title": "Module - Capstone Project",
+      "type": "project",
+      "description": "Apply module knowledge to build a real-world project",
+      "xp_reward": 1009,
+      "currency_rewards": {
+        "xp": 1009,
+        "hint_tokens": 20,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 242,
+      "difficulty": 5,
+      "prerequisites": [
+        "boss-603"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/project-701.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 250,
+        "y": 10600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "project-702",
+      "title": "Module - Capstone Project",
+      "type": "project",
+      "description": "Apply module knowledge to build a real-world project",
+      "xp_reward": 1012,
+      "currency_rewards": {
+        "xp": 1012,
+        "hint_tokens": 20,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 244,
+      "difficulty": 5,
+      "prerequisites": [
+        "project-701"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/project-702.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 400,
+        "y": 10600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "project-703",
+      "title": "Module - Capstone Project",
+      "type": "project",
+      "description": "Apply module knowledge to build a real-world project",
+      "xp_reward": 1008,
+      "currency_rewards": {
+        "xp": 1008,
+        "hint_tokens": 20,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 248,
+      "difficulty": 5,
+      "prerequisites": [
+        "project-702"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/project-703.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 550,
+        "y": 10600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    }
+  ]
+}

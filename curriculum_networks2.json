@@ -1,0 +1,25 @@
+{
+  "networks": {
+    "modules": {
+      "security": {
+        "title": "Network Security",
+        "lessons": [
+          { "id": "networks-401", "title": "Network Security Fundamentals", "topics": ["firewalls", "IDS/IPS", "VPN", "zero trust", "microsegmentation", "SASE"] },
+          { "id": "networks-402", "title": "TLS/SSL & PKI", "topics": ["certificates", "CA", "chain of trust", "TLS 1.3", "certificate pinning", "CT logs"] },
+          { "id": "networks-403", "title": "DDoS & Mitigation", "topics": ["volumetric", "protocol", "application layer", "scrubbing", "anycast", "rate limiting"] },
+          { "id": "networks-404", "title": "Network Monitoring & Analysis", "topics": ["NetFlow/sFlow", "packet capture", "Wireshark", "eBPF", "telemetry", "INT"] }
+        ]
+      },
+      "capstone": {
+        "title": "Capstone Projects",
+        "lessons": [
+          { "id": "networks-501", "title": "Boss Battle: ISP Network Design", "type": "boss", "description": "Design tier-1 ISP backbone with BGP, MPLS, traffic engineering" },
+          { "id": "networks-502", "title": "Boss Battle: Enterprise Network", "type": "boss", "description": "Multi-site enterprise with SD-WAN, security, redundancy" },
+          { "id": "networks-503", "title": "Boss Battle: Data Center Fabric", "type": "boss", "description": "Clos fabric with VXLAN/EVPN, automation, telemetry" },
+          { "id": "networks-601", "title": "Project: Network Simulator", "type": "project", "description": "Event-driven simulator for routing protocols" },
+          { "id": "networks-602", "title": "Project: SDN Controller", "type": "project", "description": "OpenFlow controller with topology discovery" }
+        ]
+      }
+    }
+  }
+}

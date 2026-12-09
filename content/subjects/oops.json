@@ -1,0 +1,1218 @@
+{
+  "id": "oops",
+  "name": "Object-Oriented Programming & Design Patterns",
+  "version": "1.0.0",
+  "description": "Master OOP principles, SOLID, design patterns, and clean architecture",
+  "icon": "🏗️",
+  "color": "from-teal-500 to-cyan-600",
+  "estimated_hours": 65,
+  "difficulty": "Intermediate",
+  "tags": [
+    "oop",
+    "solid",
+    "design-patterns",
+    "clean-code",
+    "architecture"
+  ],
+  "prerequisites": [],
+  "nodes": [
+    {
+      "id": "oop-101",
+      "title": "OOP Fundamentals - Module 101",
+      "type": "lesson",
+      "description": "Learn oop fundamentals concepts and techniques",
+      "xp_reward": 125,
+      "currency_rewards": {
+        "xp": 125,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 53,
+      "difficulty": 1,
+      "prerequisites": [],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/oop-101.md"
+      },
+      "tags": [
+        "oop-fundamentals"
+      ],
+      "position": {
+        "x": 250,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "oop-102",
+      "title": "OOP Fundamentals - Module 102",
+      "type": "lesson",
+      "description": "Learn oop fundamentals concepts and techniques",
+      "xp_reward": 149,
+      "currency_rewards": {
+        "xp": 149,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 55,
+      "difficulty": 1,
+      "prerequisites": [
+        "oop-101"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/oop-102.md"
+      },
+      "tags": [
+        "oop-fundamentals"
+      ],
+      "position": {
+        "x": 400,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "oop-103",
+      "title": "OOP Fundamentals - Module 103",
+      "type": "lesson",
+      "description": "Learn oop fundamentals concepts and techniques",
+      "xp_reward": 127,
+      "currency_rewards": {
+        "xp": 127,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 51,
+      "difficulty": 1,
+      "prerequisites": [
+        "oop-102"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/oop-103.md"
+      },
+      "tags": [
+        "oop-fundamentals"
+      ],
+      "position": {
+        "x": 550,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "oop-104",
+      "title": "OOP Fundamentals - Module 104",
+      "type": "lesson",
+      "description": "Learn oop fundamentals concepts and techniques",
+      "xp_reward": 109,
+      "currency_rewards": {
+        "xp": 109,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 56,
+      "difficulty": 1,
+      "prerequisites": [
+        "oop-103"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/oop-104.md"
+      },
+      "tags": [
+        "oop-fundamentals"
+      ],
+      "position": {
+        "x": 700,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "oop-105",
+      "title": "OOP Fundamentals - Module 105",
+      "type": "lesson",
+      "description": "Learn oop fundamentals concepts and techniques",
+      "xp_reward": 107,
+      "currency_rewards": {
+        "xp": 107,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 57,
+      "difficulty": 1,
+      "prerequisites": [
+        "oop-104"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/oop-105.md"
+      },
+      "tags": [
+        "oop-fundamentals"
+      ],
+      "position": {
+        "x": 850,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "oop-106",
+      "title": "OOP Fundamentals - Module 106",
+      "type": "lesson",
+      "description": "Learn oop fundamentals concepts and techniques",
+      "xp_reward": 121,
+      "currency_rewards": {
+        "xp": 121,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 43,
+      "difficulty": 1,
+      "prerequisites": [
+        "oop-105"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/oop-106.md"
+      },
+      "tags": [
+        "oop-fundamentals"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "solid-201",
+      "title": "SOLID Principles - Module 201",
+      "type": "lesson",
+      "description": "Learn solid principles concepts and techniques",
+      "xp_reward": 124,
+      "currency_rewards": {
+        "xp": 124,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 32,
+      "difficulty": 1,
+      "prerequisites": [
+        "oop-106"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/solid-201.md"
+      },
+      "tags": [
+        "solid-principles"
+      ],
+      "position": {
+        "x": 250,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "solid-202",
+      "title": "SOLID Principles - Module 202",
+      "type": "lesson",
+      "description": "Learn solid principles concepts and techniques",
+      "xp_reward": 104,
+      "currency_rewards": {
+        "xp": 104,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 41,
+      "difficulty": 1,
+      "prerequisites": [
+        "solid-201"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/solid-202.md"
+      },
+      "tags": [
+        "solid-principles"
+      ],
+      "position": {
+        "x": 400,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "solid-203",
+      "title": "SOLID Principles - Module 203",
+      "type": "lesson",
+      "description": "Learn solid principles concepts and techniques",
+      "xp_reward": 128,
+      "currency_rewards": {
+        "xp": 128,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 36,
+      "difficulty": 1,
+      "prerequisites": [
+        "solid-202"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/solid-203.md"
+      },
+      "tags": [
+        "solid-principles"
+      ],
+      "position": {
+        "x": 550,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "solid-204",
+      "title": "SOLID Principles - Module 204",
+      "type": "lesson",
+      "description": "Learn solid principles concepts and techniques",
+      "xp_reward": 120,
+      "currency_rewards": {
+        "xp": 120,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 33,
+      "difficulty": 1,
+      "prerequisites": [
+        "solid-203"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/solid-204.md"
+      },
+      "tags": [
+        "solid-principles"
+      ],
+      "position": {
+        "x": 700,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "solid-205",
+      "title": "SOLID Principles - Module 205",
+      "type": "lesson",
+      "description": "Learn solid principles concepts and techniques",
+      "xp_reward": 136,
+      "currency_rewards": {
+        "xp": 136,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 33,
+      "difficulty": 1,
+      "prerequisites": [
+        "solid-204"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/solid-205.md"
+      },
+      "tags": [
+        "solid-principles"
+      ],
+      "position": {
+        "x": 850,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "solid-206",
+      "title": "SOLID Principles - Module 206",
+      "type": "lesson",
+      "description": "Learn solid principles concepts and techniques",
+      "xp_reward": 117,
+      "currency_rewards": {
+        "xp": 117,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 41,
+      "difficulty": 1,
+      "prerequisites": [
+        "solid-205"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/solid-206.md"
+      },
+      "tags": [
+        "solid-principles"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "creational-301",
+      "title": "Creational Patterns - Module 301",
+      "type": "lesson",
+      "description": "Learn creational patterns concepts and techniques",
+      "xp_reward": 100,
+      "currency_rewards": {
+        "xp": 100,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 40,
+      "difficulty": 1,
+      "prerequisites": [
+        "solid-206"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/creational-301.md"
+      },
+      "tags": [
+        "creational-patterns"
+      ],
+      "position": {
+        "x": 250,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "creational-302",
+      "title": "Creational Patterns - Module 302",
+      "type": "lesson",
+      "description": "Learn creational patterns concepts and techniques",
+      "xp_reward": 105,
+      "currency_rewards": {
+        "xp": 105,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 43,
+      "difficulty": 1,
+      "prerequisites": [
+        "creational-301"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/creational-302.md"
+      },
+      "tags": [
+        "creational-patterns"
+      ],
+      "position": {
+        "x": 400,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "creational-303",
+      "title": "Creational Patterns - Module 303",
+      "type": "lesson",
+      "description": "Learn creational patterns concepts and techniques",
+      "xp_reward": 137,
+      "currency_rewards": {
+        "xp": 137,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 57,
+      "difficulty": 1,
+      "prerequisites": [
+        "creational-302"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/creational-303.md"
+      },
+      "tags": [
+        "creational-patterns"
+      ],
+      "position": {
+        "x": 550,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "creational-304",
+      "title": "Creational Patterns - Module 304",
+      "type": "lesson",
+      "description": "Learn creational patterns concepts and techniques",
+      "xp_reward": 123,
+      "currency_rewards": {
+        "xp": 123,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 39,
+      "difficulty": 1,
+      "prerequisites": [
+        "creational-303"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/creational-304.md"
+      },
+      "tags": [
+        "creational-patterns"
+      ],
+      "position": {
+        "x": 700,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "creational-305",
+      "title": "Creational Patterns - Module 305",
+      "type": "lesson",
+      "description": "Learn creational patterns concepts and techniques",
+      "xp_reward": 145,
+      "currency_rewards": {
+        "xp": 145,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 38,
+      "difficulty": 1,
+      "prerequisites": [
+        "creational-304"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/creational-305.md"
+      },
+      "tags": [
+        "creational-patterns"
+      ],
+      "position": {
+        "x": 850,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "creational-306",
+      "title": "Creational Patterns - Module 306",
+      "type": "lesson",
+      "description": "Learn creational patterns concepts and techniques",
+      "xp_reward": 148,
+      "currency_rewards": {
+        "xp": 148,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 47,
+      "difficulty": 1,
+      "prerequisites": [
+        "creational-305"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/creational-306.md"
+      },
+      "tags": [
+        "creational-patterns"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "structural-401",
+      "title": "Structural Patterns - Module 401",
+      "type": "lesson",
+      "description": "Learn structural patterns concepts and techniques",
+      "xp_reward": 117,
+      "currency_rewards": {
+        "xp": 117,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 38,
+      "difficulty": 1,
+      "prerequisites": [
+        "creational-306"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/structural-401.md"
+      },
+      "tags": [
+        "structural-patterns"
+      ],
+      "position": {
+        "x": 250,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "structural-402",
+      "title": "Structural Patterns - Module 402",
+      "type": "lesson",
+      "description": "Learn structural patterns concepts and techniques",
+      "xp_reward": 130,
+      "currency_rewards": {
+        "xp": 130,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 48,
+      "difficulty": 1,
+      "prerequisites": [
+        "structural-401"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/structural-402.md"
+      },
+      "tags": [
+        "structural-patterns"
+      ],
+      "position": {
+        "x": 400,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "structural-403",
+      "title": "Structural Patterns - Module 403",
+      "type": "lesson",
+      "description": "Learn structural patterns concepts and techniques",
+      "xp_reward": 124,
+      "currency_rewards": {
+        "xp": 124,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 58,
+      "difficulty": 1,
+      "prerequisites": [
+        "structural-402"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/structural-403.md"
+      },
+      "tags": [
+        "structural-patterns"
+      ],
+      "position": {
+        "x": 550,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "structural-404",
+      "title": "Structural Patterns - Module 404",
+      "type": "lesson",
+      "description": "Learn structural patterns concepts and techniques",
+      "xp_reward": 128,
+      "currency_rewards": {
+        "xp": 128,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 33,
+      "difficulty": 1,
+      "prerequisites": [
+        "structural-403"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/structural-404.md"
+      },
+      "tags": [
+        "structural-patterns"
+      ],
+      "position": {
+        "x": 700,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "structural-405",
+      "title": "Structural Patterns - Module 405",
+      "type": "lesson",
+      "description": "Learn structural patterns concepts and techniques",
+      "xp_reward": 133,
+      "currency_rewards": {
+        "xp": 133,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 48,
+      "difficulty": 1,
+      "prerequisites": [
+        "structural-404"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/structural-405.md"
+      },
+      "tags": [
+        "structural-patterns"
+      ],
+      "position": {
+        "x": 850,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "structural-406",
+      "title": "Structural Patterns - Module 406",
+      "type": "lesson",
+      "description": "Learn structural patterns concepts and techniques",
+      "xp_reward": 144,
+      "currency_rewards": {
+        "xp": 144,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 43,
+      "difficulty": 1,
+      "prerequisites": [
+        "structural-405"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/structural-406.md"
+      },
+      "tags": [
+        "structural-patterns"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "behavioral-501",
+      "title": "Behavioral Patterns - Module 501",
+      "type": "lesson",
+      "description": "Learn behavioral patterns concepts and techniques",
+      "xp_reward": 127,
+      "currency_rewards": {
+        "xp": 127,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 51,
+      "difficulty": 1,
+      "prerequisites": [
+        "structural-406"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/behavioral-501.md"
+      },
+      "tags": [
+        "behavioral-patterns"
+      ],
+      "position": {
+        "x": 250,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "behavioral-502",
+      "title": "Behavioral Patterns - Module 502",
+      "type": "lesson",
+      "description": "Learn behavioral patterns concepts and techniques",
+      "xp_reward": 129,
+      "currency_rewards": {
+        "xp": 129,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 41,
+      "difficulty": 1,
+      "prerequisites": [
+        "behavioral-501"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/behavioral-502.md"
+      },
+      "tags": [
+        "behavioral-patterns"
+      ],
+      "position": {
+        "x": 400,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "behavioral-503",
+      "title": "Behavioral Patterns - Module 503",
+      "type": "lesson",
+      "description": "Learn behavioral patterns concepts and techniques",
+      "xp_reward": 111,
+      "currency_rewards": {
+        "xp": 111,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 31,
+      "difficulty": 1,
+      "prerequisites": [
+        "behavioral-502"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/behavioral-503.md"
+      },
+      "tags": [
+        "behavioral-patterns"
+      ],
+      "position": {
+        "x": 550,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "behavioral-504",
+      "title": "Behavioral Patterns - Module 504",
+      "type": "lesson",
+      "description": "Learn behavioral patterns concepts and techniques",
+      "xp_reward": 122,
+      "currency_rewards": {
+        "xp": 122,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 35,
+      "difficulty": 1,
+      "prerequisites": [
+        "behavioral-503"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/behavioral-504.md"
+      },
+      "tags": [
+        "behavioral-patterns"
+      ],
+      "position": {
+        "x": 700,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "behavioral-505",
+      "title": "Behavioral Patterns - Module 505",
+      "type": "lesson",
+      "description": "Learn behavioral patterns concepts and techniques",
+      "xp_reward": 118,
+      "currency_rewards": {
+        "xp": 118,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 38,
+      "difficulty": 1,
+      "prerequisites": [
+        "behavioral-504"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/behavioral-505.md"
+      },
+      "tags": [
+        "behavioral-patterns"
+      ],
+      "position": {
+        "x": 850,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "behavioral-506",
+      "title": "Behavioral Patterns - Module 506",
+      "type": "lesson",
+      "description": "Learn behavioral patterns concepts and techniques",
+      "xp_reward": 149,
+      "currency_rewards": {
+        "xp": 149,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 57,
+      "difficulty": 1,
+      "prerequisites": [
+        "behavioral-505"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/behavioral-506.md"
+      },
+      "tags": [
+        "behavioral-patterns"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "arch-601",
+      "title": "Architecture Patterns - Module 601",
+      "type": "lesson",
+      "description": "Learn architecture patterns concepts and techniques",
+      "xp_reward": 120,
+      "currency_rewards": {
+        "xp": 120,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 42,
+      "difficulty": 1,
+      "prerequisites": [
+        "behavioral-506"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/arch-601.md"
+      },
+      "tags": [
+        "architecture-patterns"
+      ],
+      "position": {
+        "x": 250,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "arch-602",
+      "title": "Architecture Patterns - Module 602",
+      "type": "lesson",
+      "description": "Learn architecture patterns concepts and techniques",
+      "xp_reward": 129,
+      "currency_rewards": {
+        "xp": 129,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 53,
+      "difficulty": 1,
+      "prerequisites": [
+        "arch-601"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/arch-602.md"
+      },
+      "tags": [
+        "architecture-patterns"
+      ],
+      "position": {
+        "x": 400,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "arch-603",
+      "title": "Architecture Patterns - Module 603",
+      "type": "lesson",
+      "description": "Learn architecture patterns concepts and techniques",
+      "xp_reward": 140,
+      "currency_rewards": {
+        "xp": 140,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 45,
+      "difficulty": 1,
+      "prerequisites": [
+        "arch-602"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/arch-603.md"
+      },
+      "tags": [
+        "architecture-patterns"
+      ],
+      "position": {
+        "x": 550,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "arch-604",
+      "title": "Architecture Patterns - Module 604",
+      "type": "lesson",
+      "description": "Learn architecture patterns concepts and techniques",
+      "xp_reward": 149,
+      "currency_rewards": {
+        "xp": 149,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 49,
+      "difficulty": 1,
+      "prerequisites": [
+        "arch-603"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/arch-604.md"
+      },
+      "tags": [
+        "architecture-patterns"
+      ],
+      "position": {
+        "x": 700,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "arch-605",
+      "title": "Architecture Patterns - Module 605",
+      "type": "lesson",
+      "description": "Learn architecture patterns concepts and techniques",
+      "xp_reward": 128,
+      "currency_rewards": {
+        "xp": 128,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 31,
+      "difficulty": 1,
+      "prerequisites": [
+        "arch-604"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/arch-605.md"
+      },
+      "tags": [
+        "architecture-patterns"
+      ],
+      "position": {
+        "x": 850,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "boss-701",
+      "title": "Module - Boss Battle",
+      "type": "boss",
+      "description": "Prove your mastery of module in this comprehensive challenge",
+      "xp_reward": 531,
+      "currency_rewards": {
+        "xp": 531,
+        "hint_tokens": 10,
+        "continue_tokens": 1
+      },
+      "estimated_minutes": 125,
+      "difficulty": 4,
+      "prerequisites": [
+        "arch-605"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/boss-701.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 250,
+        "y": 10600
+      },
+      "is_boss": true,
+      "is_checkpoint": true
+    },
+    {
+      "id": "boss-702",
+      "title": "Module - Boss Battle",
+      "type": "boss",
+      "description": "Prove your mastery of module in this comprehensive challenge",
+      "xp_reward": 507,
+      "currency_rewards": {
+        "xp": 507,
+        "hint_tokens": 10,
+        "continue_tokens": 1
+      },
+      "estimated_minutes": 125,
+      "difficulty": 4,
+      "prerequisites": [
+        "boss-701"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/boss-702.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 400,
+        "y": 10600
+      },
+      "is_boss": true,
+      "is_checkpoint": true
+    },
+    {
+      "id": "project-801",
+      "title": "Module - Capstone Project",
+      "type": "project",
+      "description": "Apply module knowledge to build a real-world project",
+      "xp_reward": 1031,
+      "currency_rewards": {
+        "xp": 1031,
+        "hint_tokens": 20,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 255,
+      "difficulty": 5,
+      "prerequisites": [
+        "boss-702"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/project-801.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 250,
+        "y": 12100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "project-802",
+      "title": "Module - Capstone Project",
+      "type": "project",
+      "description": "Apply module knowledge to build a real-world project",
+      "xp_reward": 1025,
+      "currency_rewards": {
+        "xp": 1025,
+        "hint_tokens": 20,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 249,
+      "difficulty": 5,
+      "prerequisites": [
+        "project-801"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/project-802.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 400,
+        "y": 12100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "project-803",
+      "title": "Module - Capstone Project",
+      "type": "project",
+      "description": "Apply module knowledge to build a real-world project",
+      "xp_reward": 1037,
+      "currency_rewards": {
+        "xp": 1037,
+        "hint_tokens": 20,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 245,
+      "difficulty": 5,
+      "prerequisites": [
+        "project-802"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/project-803.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 550,
+        "y": 12100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    }
+  ]
+}

@@ -1,5 +1,4 @@
 // Shared TypeScript types for TechQuest - Part 1: Progression
-import { z } from 'zod';
 
 export enum CurrencyType {
   Xp = 'xp',

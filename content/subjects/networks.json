@@ -1,0 +1,1279 @@
+{
+  "id": "networks",
+  "name": "Computer Networks",
+  "version": "1.0.0",
+  "description": "Understand network protocols, routing, network security, and modern networking",
+  "icon": "🌐",
+  "color": "from-sky-500 to-blue-600",
+  "estimated_hours": 70,
+  "difficulty": "Intermediate",
+  "tags": [
+    "tcp-ip",
+    "routing",
+    "dns",
+    "http",
+    "network-security",
+    "wireshark"
+  ],
+  "prerequisites": [],
+  "nodes": [
+    {
+      "id": "net-101",
+      "title": "Network Fundamentals - Module 101",
+      "type": "lesson",
+      "description": "Learn network fundamentals concepts and techniques",
+      "xp_reward": 146,
+      "currency_rewards": {
+        "xp": 146,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 31,
+      "difficulty": 1,
+      "prerequisites": [],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/net-101.md"
+      },
+      "tags": [
+        "network-fundamentals"
+      ],
+      "position": {
+        "x": 250,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "net-102",
+      "title": "Network Fundamentals - Module 102",
+      "type": "lesson",
+      "description": "Learn network fundamentals concepts and techniques",
+      "xp_reward": 106,
+      "currency_rewards": {
+        "xp": 106,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 50,
+      "difficulty": 1,
+      "prerequisites": [
+        "net-101"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/net-102.md"
+      },
+      "tags": [
+        "network-fundamentals"
+      ],
+      "position": {
+        "x": 400,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "net-103",
+      "title": "Network Fundamentals - Module 103",
+      "type": "lesson",
+      "description": "Learn network fundamentals concepts and techniques",
+      "xp_reward": 106,
+      "currency_rewards": {
+        "xp": 106,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 40,
+      "difficulty": 1,
+      "prerequisites": [
+        "net-102"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/net-103.md"
+      },
+      "tags": [
+        "network-fundamentals"
+      ],
+      "position": {
+        "x": 550,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "net-104",
+      "title": "Network Fundamentals - Module 104",
+      "type": "lesson",
+      "description": "Learn network fundamentals concepts and techniques",
+      "xp_reward": 144,
+      "currency_rewards": {
+        "xp": 144,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 57,
+      "difficulty": 1,
+      "prerequisites": [
+        "net-103"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/net-104.md"
+      },
+      "tags": [
+        "network-fundamentals"
+      ],
+      "position": {
+        "x": 700,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "net-105",
+      "title": "Network Fundamentals - Module 105",
+      "type": "lesson",
+      "description": "Learn network fundamentals concepts and techniques",
+      "xp_reward": 104,
+      "currency_rewards": {
+        "xp": 104,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 47,
+      "difficulty": 1,
+      "prerequisites": [
+        "net-104"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/net-105.md"
+      },
+      "tags": [
+        "network-fundamentals"
+      ],
+      "position": {
+        "x": 850,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "net-106",
+      "title": "Network Fundamentals - Module 106",
+      "type": "lesson",
+      "description": "Learn network fundamentals concepts and techniques",
+      "xp_reward": 144,
+      "currency_rewards": {
+        "xp": 144,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 50,
+      "difficulty": 1,
+      "prerequisites": [
+        "net-105"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/net-106.md"
+      },
+      "tags": [
+        "network-fundamentals"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "net-107",
+      "title": "Network Fundamentals - Module 107",
+      "type": "lesson",
+      "description": "Learn network fundamentals concepts and techniques",
+      "xp_reward": 117,
+      "currency_rewards": {
+        "xp": 117,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 41,
+      "difficulty": 1,
+      "prerequisites": [
+        "net-106"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/net-107.md"
+      },
+      "tags": [
+        "network-fundamentals"
+      ],
+      "position": {
+        "x": 1150,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "net-108",
+      "title": "Network Fundamentals - Module 108",
+      "type": "lesson",
+      "description": "Learn network fundamentals concepts and techniques",
+      "xp_reward": 130,
+      "currency_rewards": {
+        "xp": 130,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 34,
+      "difficulty": 1,
+      "prerequisites": [
+        "net-107"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/net-108.md"
+      },
+      "tags": [
+        "network-fundamentals"
+      ],
+      "position": {
+        "x": 1300,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "transport-201",
+      "title": "Transport Layer - Module 201",
+      "type": "lesson",
+      "description": "Learn transport layer concepts and techniques",
+      "xp_reward": 103,
+      "currency_rewards": {
+        "xp": 103,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 37,
+      "difficulty": 1,
+      "prerequisites": [
+        "net-108"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/transport-201.md"
+      },
+      "tags": [
+        "transport-layer"
+      ],
+      "position": {
+        "x": 250,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "transport-202",
+      "title": "Transport Layer - Module 202",
+      "type": "lesson",
+      "description": "Learn transport layer concepts and techniques",
+      "xp_reward": 127,
+      "currency_rewards": {
+        "xp": 127,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 37,
+      "difficulty": 1,
+      "prerequisites": [
+        "transport-201"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/transport-202.md"
+      },
+      "tags": [
+        "transport-layer"
+      ],
+      "position": {
+        "x": 400,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "transport-203",
+      "title": "Transport Layer - Module 203",
+      "type": "lesson",
+      "description": "Learn transport layer concepts and techniques",
+      "xp_reward": 130,
+      "currency_rewards": {
+        "xp": 130,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 55,
+      "difficulty": 1,
+      "prerequisites": [
+        "transport-202"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/transport-203.md"
+      },
+      "tags": [
+        "transport-layer"
+      ],
+      "position": {
+        "x": 550,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "transport-204",
+      "title": "Transport Layer - Module 204",
+      "type": "lesson",
+      "description": "Learn transport layer concepts and techniques",
+      "xp_reward": 108,
+      "currency_rewards": {
+        "xp": 108,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 53,
+      "difficulty": 1,
+      "prerequisites": [
+        "transport-203"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/transport-204.md"
+      },
+      "tags": [
+        "transport-layer"
+      ],
+      "position": {
+        "x": 700,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "transport-205",
+      "title": "Transport Layer - Module 205",
+      "type": "lesson",
+      "description": "Learn transport layer concepts and techniques",
+      "xp_reward": 100,
+      "currency_rewards": {
+        "xp": 100,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 58,
+      "difficulty": 1,
+      "prerequisites": [
+        "transport-204"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/transport-205.md"
+      },
+      "tags": [
+        "transport-layer"
+      ],
+      "position": {
+        "x": 850,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "transport-206",
+      "title": "Transport Layer - Module 206",
+      "type": "lesson",
+      "description": "Learn transport layer concepts and techniques",
+      "xp_reward": 134,
+      "currency_rewards": {
+        "xp": 134,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 35,
+      "difficulty": 1,
+      "prerequisites": [
+        "transport-205"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/transport-206.md"
+      },
+      "tags": [
+        "transport-layer"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "app-301",
+      "title": "Application Layer Protocols - Module 301",
+      "type": "lesson",
+      "description": "Learn application layer protocols concepts and techniques",
+      "xp_reward": 130,
+      "currency_rewards": {
+        "xp": 130,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 31,
+      "difficulty": 1,
+      "prerequisites": [
+        "transport-206"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/app-301.md"
+      },
+      "tags": [
+        "application-layer-protocols"
+      ],
+      "position": {
+        "x": 250,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "app-302",
+      "title": "Application Layer Protocols - Module 302",
+      "type": "lesson",
+      "description": "Learn application layer protocols concepts and techniques",
+      "xp_reward": 107,
+      "currency_rewards": {
+        "xp": 107,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 34,
+      "difficulty": 1,
+      "prerequisites": [
+        "app-301"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/app-302.md"
+      },
+      "tags": [
+        "application-layer-protocols"
+      ],
+      "position": {
+        "x": 400,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "app-303",
+      "title": "Application Layer Protocols - Module 303",
+      "type": "lesson",
+      "description": "Learn application layer protocols concepts and techniques",
+      "xp_reward": 100,
+      "currency_rewards": {
+        "xp": 100,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 49,
+      "difficulty": 1,
+      "prerequisites": [
+        "app-302"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/app-303.md"
+      },
+      "tags": [
+        "application-layer-protocols"
+      ],
+      "position": {
+        "x": 550,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "app-304",
+      "title": "Application Layer Protocols - Module 304",
+      "type": "lesson",
+      "description": "Learn application layer protocols concepts and techniques",
+      "xp_reward": 114,
+      "currency_rewards": {
+        "xp": 114,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 33,
+      "difficulty": 1,
+      "prerequisites": [
+        "app-303"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/app-304.md"
+      },
+      "tags": [
+        "application-layer-protocols"
+      ],
+      "position": {
+        "x": 700,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "app-305",
+      "title": "Application Layer Protocols - Module 305",
+      "type": "lesson",
+      "description": "Learn application layer protocols concepts and techniques",
+      "xp_reward": 111,
+      "currency_rewards": {
+        "xp": 111,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 37,
+      "difficulty": 1,
+      "prerequisites": [
+        "app-304"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/app-305.md"
+      },
+      "tags": [
+        "application-layer-protocols"
+      ],
+      "position": {
+        "x": 850,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "app-306",
+      "title": "Application Layer Protocols - Module 306",
+      "type": "lesson",
+      "description": "Learn application layer protocols concepts and techniques",
+      "xp_reward": 121,
+      "currency_rewards": {
+        "xp": 121,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 44,
+      "difficulty": 1,
+      "prerequisites": [
+        "app-305"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/app-306.md"
+      },
+      "tags": [
+        "application-layer-protocols"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "app-307",
+      "title": "Application Layer Protocols - Module 307",
+      "type": "lesson",
+      "description": "Learn application layer protocols concepts and techniques",
+      "xp_reward": 133,
+      "currency_rewards": {
+        "xp": 133,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 45,
+      "difficulty": 1,
+      "prerequisites": [
+        "app-306"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/app-307.md"
+      },
+      "tags": [
+        "application-layer-protocols"
+      ],
+      "position": {
+        "x": 1150,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "app-308",
+      "title": "Application Layer Protocols - Module 308",
+      "type": "lesson",
+      "description": "Learn application layer protocols concepts and techniques",
+      "xp_reward": 128,
+      "currency_rewards": {
+        "xp": 128,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 33,
+      "difficulty": 1,
+      "prerequisites": [
+        "app-307"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/app-308.md"
+      },
+      "tags": [
+        "application-layer-protocols"
+      ],
+      "position": {
+        "x": 1300,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "routing-401",
+      "title": "Routing & Switching - Module 401",
+      "type": "lesson",
+      "description": "Learn routing & switching concepts and techniques",
+      "xp_reward": 138,
+      "currency_rewards": {
+        "xp": 138,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 42,
+      "difficulty": 1,
+      "prerequisites": [
+        "app-308"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/routing-401.md"
+      },
+      "tags": [
+        "routing-&-switching"
+      ],
+      "position": {
+        "x": 250,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "routing-402",
+      "title": "Routing & Switching - Module 402",
+      "type": "lesson",
+      "description": "Learn routing & switching concepts and techniques",
+      "xp_reward": 107,
+      "currency_rewards": {
+        "xp": 107,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 47,
+      "difficulty": 1,
+      "prerequisites": [
+        "routing-401"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/routing-402.md"
+      },
+      "tags": [
+        "routing-&-switching"
+      ],
+      "position": {
+        "x": 400,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "routing-403",
+      "title": "Routing & Switching - Module 403",
+      "type": "lesson",
+      "description": "Learn routing & switching concepts and techniques",
+      "xp_reward": 129,
+      "currency_rewards": {
+        "xp": 129,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 40,
+      "difficulty": 1,
+      "prerequisites": [
+        "routing-402"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/routing-403.md"
+      },
+      "tags": [
+        "routing-&-switching"
+      ],
+      "position": {
+        "x": 550,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "routing-404",
+      "title": "Routing & Switching - Module 404",
+      "type": "lesson",
+      "description": "Learn routing & switching concepts and techniques",
+      "xp_reward": 135,
+      "currency_rewards": {
+        "xp": 135,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 59,
+      "difficulty": 1,
+      "prerequisites": [
+        "routing-403"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/routing-404.md"
+      },
+      "tags": [
+        "routing-&-switching"
+      ],
+      "position": {
+        "x": 700,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "routing-405",
+      "title": "Routing & Switching - Module 405",
+      "type": "lesson",
+      "description": "Learn routing & switching concepts and techniques",
+      "xp_reward": 139,
+      "currency_rewards": {
+        "xp": 139,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 51,
+      "difficulty": 1,
+      "prerequisites": [
+        "routing-404"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/routing-405.md"
+      },
+      "tags": [
+        "routing-&-switching"
+      ],
+      "position": {
+        "x": 850,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "routing-406",
+      "title": "Routing & Switching - Module 406",
+      "type": "lesson",
+      "description": "Learn routing & switching concepts and techniques",
+      "xp_reward": 138,
+      "currency_rewards": {
+        "xp": 138,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 41,
+      "difficulty": 1,
+      "prerequisites": [
+        "routing-405"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/routing-406.md"
+      },
+      "tags": [
+        "routing-&-switching"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "sec-501",
+      "title": "Network Security - Module 501",
+      "type": "lesson",
+      "description": "Learn network security concepts and techniques",
+      "xp_reward": 124,
+      "currency_rewards": {
+        "xp": 124,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 59,
+      "difficulty": 1,
+      "prerequisites": [
+        "routing-406"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/sec-501.md"
+      },
+      "tags": [
+        "network-security"
+      ],
+      "position": {
+        "x": 250,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "sec-502",
+      "title": "Network Security - Module 502",
+      "type": "lesson",
+      "description": "Learn network security concepts and techniques",
+      "xp_reward": 141,
+      "currency_rewards": {
+        "xp": 141,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 34,
+      "difficulty": 1,
+      "prerequisites": [
+        "sec-501"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/sec-502.md"
+      },
+      "tags": [
+        "network-security"
+      ],
+      "position": {
+        "x": 400,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "sec-503",
+      "title": "Network Security - Module 503",
+      "type": "lesson",
+      "description": "Learn network security concepts and techniques",
+      "xp_reward": 109,
+      "currency_rewards": {
+        "xp": 109,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 37,
+      "difficulty": 1,
+      "prerequisites": [
+        "sec-502"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/sec-503.md"
+      },
+      "tags": [
+        "network-security"
+      ],
+      "position": {
+        "x": 550,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "sec-504",
+      "title": "Network Security - Module 504",
+      "type": "lesson",
+      "description": "Learn network security concepts and techniques",
+      "xp_reward": 113,
+      "currency_rewards": {
+        "xp": 113,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 52,
+      "difficulty": 1,
+      "prerequisites": [
+        "sec-503"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/sec-504.md"
+      },
+      "tags": [
+        "network-security"
+      ],
+      "position": {
+        "x": 700,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "sec-505",
+      "title": "Network Security - Module 505",
+      "type": "lesson",
+      "description": "Learn network security concepts and techniques",
+      "xp_reward": 106,
+      "currency_rewards": {
+        "xp": 106,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 32,
+      "difficulty": 1,
+      "prerequisites": [
+        "sec-504"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/sec-505.md"
+      },
+      "tags": [
+        "network-security"
+      ],
+      "position": {
+        "x": 850,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "sec-506",
+      "title": "Network Security - Module 506",
+      "type": "lesson",
+      "description": "Learn network security concepts and techniques",
+      "xp_reward": 145,
+      "currency_rewards": {
+        "xp": 145,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 36,
+      "difficulty": 1,
+      "prerequisites": [
+        "sec-505"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/sec-506.md"
+      },
+      "tags": [
+        "network-security"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "modern-601",
+      "title": "Modern Networking - Module 601",
+      "type": "lesson",
+      "description": "Learn modern networking concepts and techniques",
+      "xp_reward": 113,
+      "currency_rewards": {
+        "xp": 113,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 34,
+      "difficulty": 1,
+      "prerequisites": [
+        "sec-506"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/modern-601.md"
+      },
+      "tags": [
+        "modern-networking"
+      ],
+      "position": {
+        "x": 250,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "modern-602",
+      "title": "Modern Networking - Module 602",
+      "type": "lesson",
+      "description": "Learn modern networking concepts and techniques",
+      "xp_reward": 129,
+      "currency_rewards": {
+        "xp": 129,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 43,
+      "difficulty": 1,
+      "prerequisites": [
+        "modern-601"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/modern-602.md"
+      },
+      "tags": [
+        "modern-networking"
+      ],
+      "position": {
+        "x": 400,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "modern-603",
+      "title": "Modern Networking - Module 603",
+      "type": "lesson",
+      "description": "Learn modern networking concepts and techniques",
+      "xp_reward": 148,
+      "currency_rewards": {
+        "xp": 148,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 47,
+      "difficulty": 1,
+      "prerequisites": [
+        "modern-602"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/modern-603.md"
+      },
+      "tags": [
+        "modern-networking"
+      ],
+      "position": {
+        "x": 550,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "modern-604",
+      "title": "Modern Networking - Module 604",
+      "type": "lesson",
+      "description": "Learn modern networking concepts and techniques",
+      "xp_reward": 100,
+      "currency_rewards": {
+        "xp": 100,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 32,
+      "difficulty": 1,
+      "prerequisites": [
+        "modern-603"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/modern-604.md"
+      },
+      "tags": [
+        "modern-networking"
+      ],
+      "position": {
+        "x": 700,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "boss-701",
+      "title": "Module - Boss Battle",
+      "type": "boss",
+      "description": "Prove your mastery of module in this comprehensive challenge",
+      "xp_reward": 543,
+      "currency_rewards": {
+        "xp": 543,
+        "hint_tokens": 10,
+        "continue_tokens": 1
+      },
+      "estimated_minutes": 132,
+      "difficulty": 4,
+      "prerequisites": [
+        "modern-604"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/boss-701.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 250,
+        "y": 10600
+      },
+      "is_boss": true,
+      "is_checkpoint": true
+    },
+    {
+      "id": "boss-702",
+      "title": "Module - Boss Battle",
+      "type": "boss",
+      "description": "Prove your mastery of module in this comprehensive challenge",
+      "xp_reward": 535,
+      "currency_rewards": {
+        "xp": 535,
+        "hint_tokens": 10,
+        "continue_tokens": 1
+      },
+      "estimated_minutes": 145,
+      "difficulty": 4,
+      "prerequisites": [
+        "boss-701"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/boss-702.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 400,
+        "y": 10600
+      },
+      "is_boss": true,
+      "is_checkpoint": true
+    },
+    {
+      "id": "project-801",
+      "title": "Module - Capstone Project",
+      "type": "project",
+      "description": "Apply module knowledge to build a real-world project",
+      "xp_reward": 1007,
+      "currency_rewards": {
+        "xp": 1007,
+        "hint_tokens": 20,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 258,
+      "difficulty": 5,
+      "prerequisites": [
+        "boss-702"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/project-801.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 250,
+        "y": 12100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "project-802",
+      "title": "Module - Capstone Project",
+      "type": "project",
+      "description": "Apply module knowledge to build a real-world project",
+      "xp_reward": 1041,
+      "currency_rewards": {
+        "xp": 1041,
+        "hint_tokens": 20,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 269,
+      "difficulty": 5,
+      "prerequisites": [
+        "project-801"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/project-802.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 400,
+        "y": 12100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    }
+  ]
+}

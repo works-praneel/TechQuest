@@ -1,0 +1,7 @@
+{
+  "distributed ledger": "A distributed ledger is a database replicated across multiple nodes in a network. Each node maintains an identical copy, and changes are propagated through consensus mechanisms. This eliminates single points of failure and enables trustless coordination.",
+  "immutability": "Immutability means once data is written to the blockchain, it cannot be altered without detection. This is achieved through cryptographic hashing where each block references the previous block's hash, creating an unbreakable chain.",
+  "consensus": "Consensus mechanisms ensure all nodes agree on the state of the ledger. Proof of Work (Bitcoin) and Proof of Stake (Ethereum 2.0) are the two dominant approaches, each with different security, decentralization, and energy trade-offs.",
+  "cryptographic hashing": "Hash functions like SHA-256 and Keccak-256 produce fixed-size outputs from arbitrary inputs. They are deterministic, fast to compute, preimage-resistant, and collision-resistant \u2014 essential for blockchain integrity.",
+  "merkle trees": "Merkle trees enable efficient verification of large data structures. Leaf nodes contain data hashes, parent nodes hash their children, and the root hash represents the entire dataset. Used in Bitcoin blocks and Ethereum state trees."
+}

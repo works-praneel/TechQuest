@@ -1,0 +1,1033 @@
+[
+  {
+    "id": "blockchain",
+    "name": "Blockchain Fundamentals",
+    "version": "1.0.0",
+    "description": "Master blockchain technology from fundamentals to advanced smart contract development",
+    "icon": "⛓️",
+    "color": "from-orange-500 to-amber-600",
+    "estimated_hours": 80,
+    "difficulty": "Intermediate",
+    "tags": [
+      "web3",
+      "smart-contracts",
+      "defi",
+      "nft",
+      "ethereum",
+      "solidity"
+    ],
+    "prerequisites": [],
+    "nodeCount": 45,
+    "layers": [
+      {
+        "prefix": "blockchain",
+        "start": 101,
+        "count": 6,
+        "layer": "Foundation"
+      },
+      {
+        "prefix": "eth",
+        "start": 201,
+        "count": 12,
+        "layer": "Ethereum & Smart Contracts"
+      },
+      {
+        "prefix": "defi",
+        "start": 301,
+        "count": 10,
+        "layer": "DeFi & Web3"
+      },
+      {
+        "prefix": "adv",
+        "start": 401,
+        "count": 7,
+        "layer": "Advanced Topics"
+      },
+      {
+        "prefix": "boss",
+        "start": 501,
+        "count": 4,
+        "type": "boss"
+      },
+      {
+        "prefix": "project",
+        "start": 601,
+        "count": 6,
+        "type": "project"
+      }
+    ]
+  },
+  {
+    "id": "iot",
+    "name": "Internet of Things",
+    "version": "1.0.0",
+    "description": "Build connected devices, master IoT protocols, and deploy scalable device fleets",
+    "icon": "📡",
+    "color": "from-blue-500 to-cyan-600",
+    "estimated_hours": 70,
+    "difficulty": "Intermediate",
+    "tags": [
+      "embedded",
+      "mqtt",
+      "coap",
+      "sensors",
+      "edge-computing",
+      "device-management"
+    ],
+    "prerequisites": [],
+    "nodeCount": 42,
+    "layers": [
+      {
+        "prefix": "iot",
+        "start": 101,
+        "count": 6,
+        "layer": "IoT Fundamentals"
+      },
+      {
+        "prefix": "hw",
+        "start": 201,
+        "count": 8,
+        "layer": "Hardware & Protocols"
+      },
+      {
+        "prefix": "conn",
+        "start": 301,
+        "count": 8,
+        "layer": "Connectivity & Communication"
+      },
+      {
+        "prefix": "edge",
+        "start": 401,
+        "count": 8,
+        "layer": "Edge Computing & Analytics"
+      },
+      {
+        "prefix": "sec",
+        "start": 501,
+        "count": 6,
+        "layer": "IoT Security"
+      },
+      {
+        "prefix": "boss",
+        "start": 601,
+        "count": 3,
+        "type": "boss"
+      },
+      {
+        "prefix": "project",
+        "start": 701,
+        "count": 3,
+        "type": "project"
+      }
+    ]
+  },
+  {
+    "id": "cybersecurity",
+    "name": "Cyber Security",
+    "version": "1.0.0",
+    "description": "Master network security, ethical hacking, cryptography, and defense strategies",
+    "icon": "🔒",
+    "color": "from-red-500 to-rose-600",
+    "estimated_hours": 100,
+    "difficulty": "Advanced",
+    "tags": [
+      "network-security",
+      "ethical-hacking",
+      "cryptography",
+      "penetration-testing",
+      "incident-response"
+    ],
+    "prerequisites": [],
+    "nodeCount": 52,
+    "layers": [
+      {
+        "prefix": "sec",
+        "start": 101,
+        "count": 8,
+        "layer": "Security Fundamentals"
+      },
+      {
+        "prefix": "net",
+        "start": 201,
+        "count": 10,
+        "layer": "Network Security"
+      },
+      {
+        "prefix": "crypto",
+        "start": 301,
+        "count": 8,
+        "layer": "Cryptography"
+      },
+      {
+        "prefix": "eth",
+        "start": 401,
+        "count": 10,
+        "layer": "Ethical Hacking"
+      },
+      {
+        "prefix": "app",
+        "start": 501,
+        "count": 6,
+        "layer": "Application Security"
+      },
+      {
+        "prefix": "inc",
+        "start": 601,
+        "count": 4,
+        "layer": "Incident Response"
+      },
+      {
+        "prefix": "boss",
+        "start": 701,
+        "count": 3,
+        "type": "boss"
+      },
+      {
+        "prefix": "project",
+        "start": 801,
+        "count": 3,
+        "type": "project"
+      }
+    ]
+  },
+  {
+    "id": "devops",
+    "name": "DevOps & Cloud",
+    "version": "1.0.0",
+    "description": "Automate deployments, master CI/CD, container orchestration, and cloud infrastructure",
+    "icon": "☁️",
+    "color": "from-purple-500 to-indigo-600",
+    "estimated_hours": 75,
+    "difficulty": "Intermediate",
+    "tags": [
+      "ci-cd",
+      "docker",
+      "kubernetes",
+      "terraform",
+      "aws",
+      "monitoring"
+    ],
+    "prerequisites": [],
+    "nodeCount": 44,
+    "layers": [
+      {
+        "prefix": "devops",
+        "start": 101,
+        "count": 6,
+        "layer": "DevOps Culture & Basics"
+      },
+      {
+        "prefix": "ci",
+        "start": 201,
+        "count": 8,
+        "layer": "Continuous Integration"
+      },
+      {
+        "prefix": "cd",
+        "start": 301,
+        "count": 8,
+        "layer": "Continuous Deployment"
+      },
+      {
+        "prefix": "k8s",
+        "start": 401,
+        "count": 8,
+        "layer": "Kubernetes"
+      },
+      {
+        "prefix": "iac",
+        "start": 501,
+        "count": 6,
+        "layer": "Infrastructure as Code"
+      },
+      {
+        "prefix": "mon",
+        "start": 601,
+        "count": 4,
+        "layer": "Monitoring & Observability"
+      },
+      {
+        "prefix": "boss",
+        "start": 701,
+        "count": 2,
+        "type": "boss"
+      },
+      {
+        "prefix": "project",
+        "start": 801,
+        "count": 2,
+        "type": "project"
+      }
+    ]
+  },
+  {
+    "id": "agile",
+    "name": "Agile & Product Management",
+    "version": "1.0.0",
+    "description": "Master Scrum, Kanban, product discovery, and agile leadership",
+    "icon": "🎯",
+    "color": "from-green-500 to-emerald-600",
+    "estimated_hours": 50,
+    "difficulty": "Beginner",
+    "tags": [
+      "scrum",
+      "kanban",
+      "product-management",
+      "user-stories",
+      "retrospectives"
+    ],
+    "prerequisites": [],
+    "nodeCount": 35,
+    "layers": [
+      {
+        "prefix": "agile",
+        "start": 101,
+        "count": 8,
+        "layer": "Agile Foundations"
+      },
+      {
+        "prefix": "scrum",
+        "start": 201,
+        "count": 8,
+        "layer": "Scrum Mastery"
+      },
+      {
+        "prefix": "kanban",
+        "start": 301,
+        "count": 6,
+        "layer": "Kanban & Flow"
+      },
+      {
+        "prefix": "prod",
+        "start": 401,
+        "count": 7,
+        "layer": "Product Management"
+      },
+      {
+        "prefix": "scale",
+        "start": 501,
+        "count": 4,
+        "layer": "Scaling Agile"
+      },
+      {
+        "prefix": "boss",
+        "start": 601,
+        "count": 1,
+        "type": "boss"
+      },
+      {
+        "prefix": "project",
+        "start": 701,
+        "count": 1,
+        "type": "project"
+      }
+    ]
+  },
+  {
+    "id": "dsa",
+    "name": "Data Structures & Algorithms",
+    "version": "1.0.0",
+    "description": "Master fundamental data structures, algorithms, and problem-solving techniques",
+    "icon": "🧮",
+    "color": "from-indigo-500 to-blue-600",
+    "estimated_hours": 90,
+    "difficulty": "Advanced",
+    "tags": [
+      "algorithms",
+      "data-structures",
+      "complexity",
+      "dynamic-programming",
+      "graphs"
+    ],
+    "prerequisites": [],
+    "nodeCount": 55,
+    "layers": [
+      {
+        "prefix": "dsa",
+        "start": 101,
+        "count": 8,
+        "layer": "Foundations & Complexity"
+      },
+      {
+        "prefix": "arr",
+        "start": 201,
+        "count": 8,
+        "layer": "Arrays & Strings"
+      },
+      {
+        "prefix": "list",
+        "start": 301,
+        "count": 6,
+        "layer": "Linked Lists"
+      },
+      {
+        "prefix": "tree",
+        "start": 401,
+        "count": 8,
+        "layer": "Trees & Heaps"
+      },
+      {
+        "prefix": "graph",
+        "start": 501,
+        "count": 8,
+        "layer": "Graph Algorithms"
+      },
+      {
+        "prefix": "dp",
+        "start": 601,
+        "count": 8,
+        "layer": "Dynamic Programming"
+      },
+      {
+        "prefix": "adv",
+        "start": 701,
+        "count": 5,
+        "layer": "Advanced Topics"
+      },
+      {
+        "prefix": "boss",
+        "start": 801,
+        "count": 2,
+        "type": "boss"
+      },
+      {
+        "prefix": "project",
+        "start": 901,
+        "count": 2,
+        "type": "project"
+      }
+    ]
+  },
+  {
+    "id": "oops",
+    "name": "Object-Oriented Programming & Design Patterns",
+    "version": "1.0.0",
+    "description": "Master OOP principles, SOLID, design patterns, and clean architecture",
+    "icon": "🏗️",
+    "color": "from-teal-500 to-cyan-600",
+    "estimated_hours": 65,
+    "difficulty": "Intermediate",
+    "tags": [
+      "oop",
+      "solid",
+      "design-patterns",
+      "clean-code",
+      "architecture"
+    ],
+    "prerequisites": [],
+    "nodeCount": 40,
+    "layers": [
+      {
+        "prefix": "oop",
+        "start": 101,
+        "count": 6,
+        "layer": "OOP Fundamentals"
+      },
+      {
+        "prefix": "solid",
+        "start": 201,
+        "count": 6,
+        "layer": "SOLID Principles"
+      },
+      {
+        "prefix": "creational",
+        "start": 301,
+        "count": 6,
+        "layer": "Creational Patterns"
+      },
+      {
+        "prefix": "structural",
+        "start": 401,
+        "count": 6,
+        "layer": "Structural Patterns"
+      },
+      {
+        "prefix": "behavioral",
+        "start": 501,
+        "count": 6,
+        "layer": "Behavioral Patterns"
+      },
+      {
+        "prefix": "arch",
+        "start": 601,
+        "count": 5,
+        "layer": "Architecture Patterns"
+      },
+      {
+        "prefix": "boss",
+        "start": 701,
+        "count": 2,
+        "type": "boss"
+      },
+      {
+        "prefix": "project",
+        "start": 801,
+        "count": 3,
+        "type": "project"
+      }
+    ]
+  },
+  {
+    "id": "networks",
+    "name": "Computer Networks",
+    "version": "1.0.0",
+    "description": "Understand network protocols, routing, network security, and modern networking",
+    "icon": "🌐",
+    "color": "from-sky-500 to-blue-600",
+    "estimated_hours": 70,
+    "difficulty": "Intermediate",
+    "tags": [
+      "tcp-ip",
+      "routing",
+      "dns",
+      "http",
+      "network-security",
+      "wireshark"
+    ],
+    "prerequisites": [],
+    "nodeCount": 42,
+    "layers": [
+      {
+        "prefix": "net",
+        "start": 101,
+        "count": 8,
+        "layer": "Network Fundamentals"
+      },
+      {
+        "prefix": "transport",
+        "start": 201,
+        "count": 6,
+        "layer": "Transport Layer"
+      },
+      {
+        "prefix": "app",
+        "start": 301,
+        "count": 8,
+        "layer": "Application Layer Protocols"
+      },
+      {
+        "prefix": "routing",
+        "start": 401,
+        "count": 6,
+        "layer": "Routing & Switching"
+      },
+      {
+        "prefix": "sec",
+        "start": 501,
+        "count": 6,
+        "layer": "Network Security"
+      },
+      {
+        "prefix": "modern",
+        "start": 601,
+        "count": 4,
+        "layer": "Modern Networking"
+      },
+      {
+        "prefix": "boss",
+        "start": 701,
+        "count": 2,
+        "type": "boss"
+      },
+      {
+        "prefix": "project",
+        "start": 801,
+        "count": 2,
+        "type": "project"
+      }
+    ]
+  },
+  {
+    "id": "system-design",
+    "name": "System Design & Architecture",
+    "version": "1.0.0",
+    "description": "Design scalable systems, master distributed systems, and ace system design interviews",
+    "icon": "⚙️",
+    "color": "from-amber-500 to-orange-600",
+    "estimated_hours": 85,
+    "difficulty": "Advanced",
+    "tags": [
+      "distributed-systems",
+      "scalability",
+      "microservices",
+      "databases",
+      "caching"
+    ],
+    "prerequisites": [],
+    "nodeCount": 48,
+    "layers": [
+      {
+        "prefix": "sys",
+        "start": 101,
+        "count": 8,
+        "layer": "System Design Fundamentals"
+      },
+      {
+        "prefix": "dist",
+        "start": 201,
+        "count": 8,
+        "layer": "Distributed Systems"
+      },
+      {
+        "prefix": "data",
+        "start": 301,
+        "count": 8,
+        "layer": "Data Storage & Databases"
+      },
+      {
+        "prefix": "scale",
+        "start": 401,
+        "count": 8,
+        "layer": "Scalability Patterns"
+      },
+      {
+        "prefix": "micro",
+        "start": 501,
+        "count": 6,
+        "layer": "Microservices"
+      },
+      {
+        "prefix": "resilience",
+        "start": 601,
+        "count": 6,
+        "layer": "Resilience & Reliability"
+      },
+      {
+        "prefix": "boss",
+        "start": 701,
+        "count": 2,
+        "type": "boss"
+      },
+      {
+        "prefix": "project",
+        "start": 801,
+        "count": 2,
+        "type": "project"
+      }
+    ]
+  },
+  {
+    "id": "languages",
+    "name": "Programming Languages Deep Dive",
+    "version": "1.0.0",
+    "description": "Master multiple paradigms: Rust, Go, Python, TypeScript, and functional programming",
+    "icon": "💻",
+    "color": "from-violet-500 to-purple-600",
+    "estimated_hours": 80,
+    "difficulty": "Intermediate",
+    "tags": [
+      "rust",
+      "go",
+      "python",
+      "typescript",
+      "functional-programming",
+      "compilers"
+    ],
+    "prerequisites": [],
+    "nodeCount": 45,
+    "layers": [
+      {
+        "prefix": "lang",
+        "start": 101,
+        "count": 6,
+        "layer": "Language Theory"
+      },
+      {
+        "prefix": "rust",
+        "start": 201,
+        "count": 8,
+        "layer": "Rust"
+      },
+      {
+        "prefix": "go",
+        "start": 301,
+        "count": 8,
+        "layer": "Go"
+      },
+      {
+        "prefix": "python",
+        "start": 401,
+        "count": 6,
+        "layer": "Python Advanced"
+      },
+      {
+        "prefix": "ts",
+        "start": 501,
+        "count": 7,
+        "layer": "TypeScript Mastery"
+      },
+      {
+        "prefix": "func",
+        "start": 601,
+        "count": 6,
+        "layer": "Functional Programming"
+      },
+      {
+        "prefix": "boss",
+        "start": 701,
+        "count": 2,
+        "type": "boss"
+      },
+      {
+        "prefix": "project",
+        "start": 801,
+        "count": 2,
+        "type": "project"
+      }
+    ]
+  },
+  {
+    "id": "genai",
+    "name": "Generative AI & LLMs",
+    "version": "1.0.0",
+    "description": "Build with LLMs, master prompt engineering, RAG, and fine-tuning",
+    "icon": "🤖",
+    "color": "from-pink-500 to-rose-600",
+    "estimated_hours": 70,
+    "difficulty": "Advanced",
+    "tags": [
+      "llms",
+      "prompt-engineering",
+      "rag",
+      "fine-tuning",
+      "langchain",
+      "vector-databases"
+    ],
+    "prerequisites": [
+      "python-basics"
+    ],
+    "nodeCount": 42,
+    "layers": [
+      {
+        "prefix": "genai",
+        "start": 101,
+        "count": 6,
+        "layer": "LLM Fundamentals"
+      },
+      {
+        "prefix": "prompt",
+        "start": 201,
+        "count": 6,
+        "layer": "Prompt Engineering"
+      },
+      {
+        "prefix": "rag",
+        "start": 301,
+        "count": 8,
+        "layer": "RAG & Vector Databases"
+      },
+      {
+        "prefix": "agents",
+        "start": 401,
+        "count": 8,
+        "layer": "AI Agents"
+      },
+      {
+        "prefix": "ft",
+        "start": 501,
+        "count": 6,
+        "layer": "Fine-tuning & Training"
+      },
+      {
+        "prefix": "prod",
+        "start": 601,
+        "count": 4,
+        "layer": "Production LLMs"
+      },
+      {
+        "prefix": "boss",
+        "start": 701,
+        "count": 2,
+        "type": "boss"
+      },
+      {
+        "prefix": "project",
+        "start": 801,
+        "count": 2,
+        "type": "project"
+      }
+    ]
+  },
+  {
+    "id": "agentic-ai",
+    "name": "Agentic AI & Autonomous Systems",
+    "version": "1.0.0",
+    "description": "Build autonomous AI agents, multi-agent systems, and agent orchestration",
+    "icon": "🧠",
+    "color": "from-fuchsia-500 to-purple-600",
+    "estimated_hours": 65,
+    "difficulty": "Advanced",
+    "tags": [
+      "ai-agents",
+      "multi-agent",
+      "langgraph",
+      "autogen",
+      "planning",
+      "tool-use"
+    ],
+    "prerequisites": [
+      "genai"
+    ],
+    "nodeCount": 40,
+    "layers": [
+      {
+        "prefix": "agent",
+        "start": 101,
+        "count": 6,
+        "layer": "Agent Fundamentals"
+      },
+      {
+        "prefix": "ma",
+        "start": 201,
+        "count": 8,
+        "layer": "Multi-Agent Systems"
+      },
+      {
+        "prefix": "plan",
+        "start": 301,
+        "count": 6,
+        "layer": "Planning & Reasoning"
+      },
+      {
+        "prefix": "tool",
+        "start": 401,
+        "count": 6,
+        "layer": "Tool Use & APIs"
+      },
+      {
+        "prefix": "orch",
+        "start": 501,
+        "count": 6,
+        "layer": "Orchestration Frameworks"
+      },
+      {
+        "prefix": "prod",
+        "start": 601,
+        "count": 4,
+        "layer": "Production Agents"
+      },
+      {
+        "prefix": "boss",
+        "start": 701,
+        "count": 2,
+        "type": "boss"
+      },
+      {
+        "prefix": "project",
+        "start": 801,
+        "count": 2,
+        "type": "project"
+      }
+    ]
+  },
+  {
+    "id": "testing",
+    "name": "Software Testing & Quality Assurance",
+    "version": "1.0.0",
+    "description": "Master testing strategies, automation, TDD, and quality engineering",
+    "icon": "🧪",
+    "color": "from-lime-500 to-green-600",
+    "estimated_hours": 55,
+    "difficulty": "Intermediate",
+    "tags": [
+      "unit-testing",
+      "integration-testing",
+      "e2e-testing",
+      "tdd",
+      "bdd",
+      "automation"
+    ],
+    "prerequisites": [],
+    "nodeCount": 38,
+    "layers": [
+      {
+        "prefix": "test",
+        "start": 101,
+        "count": 6,
+        "layer": "Testing Fundamentals"
+      },
+      {
+        "prefix": "unit",
+        "start": 201,
+        "count": 8,
+        "layer": "Unit Testing"
+      },
+      {
+        "prefix": "int",
+        "start": 301,
+        "count": 6,
+        "layer": "Integration Testing"
+      },
+      {
+        "prefix": "e2e",
+        "start": 401,
+        "count": 6,
+        "layer": "E2E Testing"
+      },
+      {
+        "prefix": "tdd",
+        "start": 501,
+        "count": 6,
+        "layer": "TDD & BDD"
+      },
+      {
+        "prefix": "perf",
+        "start": 601,
+        "count": 4,
+        "layer": "Performance Testing"
+      },
+      {
+        "prefix": "boss",
+        "start": 701,
+        "count": 1,
+        "type": "boss"
+      },
+      {
+        "prefix": "project",
+        "start": 801,
+        "count": 1,
+        "type": "project"
+      }
+    ]
+  },
+  {
+    "id": "debugging",
+    "name": "Debugging & Performance Optimization",
+    "version": "1.0.0",
+    "description": "Master debugging techniques, profiling, memory analysis, and performance tuning",
+    "icon": "🔍",
+    "color": "from-yellow-500 to-amber-600",
+    "estimated_hours": 50,
+    "difficulty": "Intermediate",
+    "tags": [
+      "debugging",
+      "profiling",
+      "memory-leaks",
+      "performance",
+      "observability"
+    ],
+    "prerequisites": [],
+    "nodeCount": 36,
+    "layers": [
+      {
+        "prefix": "debug",
+        "start": 101,
+        "count": 6,
+        "layer": "Debugging Fundamentals"
+      },
+      {
+        "prefix": "tools",
+        "start": 201,
+        "count": 6,
+        "layer": "Debugging Tools"
+      },
+      {
+        "prefix": "mem",
+        "start": 301,
+        "count": 6,
+        "layer": "Memory Analysis"
+      },
+      {
+        "prefix": "perf",
+        "start": 401,
+        "count": 6,
+        "layer": "Performance Profiling"
+      },
+      {
+        "prefix": "prod",
+        "start": 501,
+        "count": 6,
+        "layer": "Production Debugging"
+      },
+      {
+        "prefix": "adv",
+        "start": 601,
+        "count": 4,
+        "layer": "Advanced Techniques"
+      },
+      {
+        "prefix": "boss",
+        "start": 701,
+        "count": 1,
+        "type": "boss"
+      },
+      {
+        "prefix": "project",
+        "start": 801,
+        "count": 1,
+        "type": "project"
+      }
+    ]
+  },
+  {
+    "id": "test-design",
+    "name": "Test Design & Architecture",
+    "version": "1.0.0",
+    "description": "Design testable systems, test architecture, and quality strategies at scale",
+    "icon": "📐",
+    "color": "from-emerald-500 to-teal-600",
+    "estimated_hours": 45,
+    "difficulty": "Advanced",
+    "tags": [
+      "test-architecture",
+      "testability",
+      "contract-testing",
+      "chaos-engineering",
+      "shift-left"
+    ],
+    "prerequisites": [
+      "testing"
+    ],
+    "nodeCount": 34,
+    "layers": [
+      {
+        "prefix": "tdesign",
+        "start": 101,
+        "count": 6,
+        "layer": "Test Design Principles"
+      },
+      {
+        "prefix": "arch",
+        "start": 201,
+        "count": 6,
+        "layer": "Test Architecture"
+      },
+      {
+        "prefix": "contract",
+        "start": 301,
+        "count": 6,
+        "layer": "Contract Testing"
+      },
+      {
+        "prefix": "chaos",
+        "start": 401,
+        "count": 4,
+        "layer": "Chaos Engineering"
+      },
+      {
+        "prefix": "strategy",
+        "start": 501,
+        "count": 6,
+        "layer": "Testing Strategy"
+      },
+      {
+        "prefix": "scale",
+        "start": 601,
+        "count": 4,
+        "layer": "Testing at Scale"
+      },
+      {
+        "prefix": "boss",
+        "start": 701,
+        "count": 1,
+        "type": "boss"
+      },
+      {
+        "prefix": "project",
+        "start": 801,
+        "count": 1,
+        "type": "project"
+      }
+    ]
+  }
+]

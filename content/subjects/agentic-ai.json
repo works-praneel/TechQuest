@@ -1,0 +1,1221 @@
+{
+  "id": "agentic-ai",
+  "name": "Agentic AI & Autonomous Systems",
+  "version": "1.0.0",
+  "description": "Build autonomous AI agents, multi-agent systems, and agent orchestration",
+  "icon": "🧠",
+  "color": "from-fuchsia-500 to-purple-600",
+  "estimated_hours": 65,
+  "difficulty": "Advanced",
+  "tags": [
+    "ai-agents",
+    "multi-agent",
+    "langgraph",
+    "autogen",
+    "planning",
+    "tool-use"
+  ],
+  "prerequisites": [
+    "genai"
+  ],
+  "nodes": [
+    {
+      "id": "agent-101",
+      "title": "Agent Fundamentals - Module 101",
+      "type": "lesson",
+      "description": "Learn agent fundamentals concepts and techniques",
+      "xp_reward": 112,
+      "currency_rewards": {
+        "xp": 112,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 46,
+      "difficulty": 1,
+      "prerequisites": [],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/agent-101.md"
+      },
+      "tags": [
+        "agent-fundamentals"
+      ],
+      "position": {
+        "x": 250,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "agent-102",
+      "title": "Agent Fundamentals - Module 102",
+      "type": "lesson",
+      "description": "Learn agent fundamentals concepts and techniques",
+      "xp_reward": 117,
+      "currency_rewards": {
+        "xp": 117,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 57,
+      "difficulty": 1,
+      "prerequisites": [
+        "agent-101"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/agent-102.md"
+      },
+      "tags": [
+        "agent-fundamentals"
+      ],
+      "position": {
+        "x": 400,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "agent-103",
+      "title": "Agent Fundamentals - Module 103",
+      "type": "lesson",
+      "description": "Learn agent fundamentals concepts and techniques",
+      "xp_reward": 130,
+      "currency_rewards": {
+        "xp": 130,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 56,
+      "difficulty": 1,
+      "prerequisites": [
+        "agent-102"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/agent-103.md"
+      },
+      "tags": [
+        "agent-fundamentals"
+      ],
+      "position": {
+        "x": 550,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "agent-104",
+      "title": "Agent Fundamentals - Module 104",
+      "type": "lesson",
+      "description": "Learn agent fundamentals concepts and techniques",
+      "xp_reward": 143,
+      "currency_rewards": {
+        "xp": 143,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 37,
+      "difficulty": 1,
+      "prerequisites": [
+        "agent-103"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/agent-104.md"
+      },
+      "tags": [
+        "agent-fundamentals"
+      ],
+      "position": {
+        "x": 700,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "agent-105",
+      "title": "Agent Fundamentals - Module 105",
+      "type": "lesson",
+      "description": "Learn agent fundamentals concepts and techniques",
+      "xp_reward": 128,
+      "currency_rewards": {
+        "xp": 128,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 34,
+      "difficulty": 1,
+      "prerequisites": [
+        "agent-104"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/agent-105.md"
+      },
+      "tags": [
+        "agent-fundamentals"
+      ],
+      "position": {
+        "x": 850,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "agent-106",
+      "title": "Agent Fundamentals - Module 106",
+      "type": "lesson",
+      "description": "Learn agent fundamentals concepts and techniques",
+      "xp_reward": 111,
+      "currency_rewards": {
+        "xp": 111,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 55,
+      "difficulty": 1,
+      "prerequisites": [
+        "agent-105"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/agent-106.md"
+      },
+      "tags": [
+        "agent-fundamentals"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "ma-201",
+      "title": "Multi-Agent Systems - Module 201",
+      "type": "lesson",
+      "description": "Learn multi-agent systems concepts and techniques",
+      "xp_reward": 146,
+      "currency_rewards": {
+        "xp": 146,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 59,
+      "difficulty": 1,
+      "prerequisites": [
+        "agent-106"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/ma-201.md"
+      },
+      "tags": [
+        "multi-agent-systems"
+      ],
+      "position": {
+        "x": 250,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "ma-202",
+      "title": "Multi-Agent Systems - Module 202",
+      "type": "lesson",
+      "description": "Learn multi-agent systems concepts and techniques",
+      "xp_reward": 109,
+      "currency_rewards": {
+        "xp": 109,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 55,
+      "difficulty": 1,
+      "prerequisites": [
+        "ma-201"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/ma-202.md"
+      },
+      "tags": [
+        "multi-agent-systems"
+      ],
+      "position": {
+        "x": 400,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "ma-203",
+      "title": "Multi-Agent Systems - Module 203",
+      "type": "lesson",
+      "description": "Learn multi-agent systems concepts and techniques",
+      "xp_reward": 112,
+      "currency_rewards": {
+        "xp": 112,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 30,
+      "difficulty": 1,
+      "prerequisites": [
+        "ma-202"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/ma-203.md"
+      },
+      "tags": [
+        "multi-agent-systems"
+      ],
+      "position": {
+        "x": 550,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "ma-204",
+      "title": "Multi-Agent Systems - Module 204",
+      "type": "lesson",
+      "description": "Learn multi-agent systems concepts and techniques",
+      "xp_reward": 116,
+      "currency_rewards": {
+        "xp": 116,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 57,
+      "difficulty": 1,
+      "prerequisites": [
+        "ma-203"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/ma-204.md"
+      },
+      "tags": [
+        "multi-agent-systems"
+      ],
+      "position": {
+        "x": 700,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "ma-205",
+      "title": "Multi-Agent Systems - Module 205",
+      "type": "lesson",
+      "description": "Learn multi-agent systems concepts and techniques",
+      "xp_reward": 128,
+      "currency_rewards": {
+        "xp": 128,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 55,
+      "difficulty": 1,
+      "prerequisites": [
+        "ma-204"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/ma-205.md"
+      },
+      "tags": [
+        "multi-agent-systems"
+      ],
+      "position": {
+        "x": 850,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "ma-206",
+      "title": "Multi-Agent Systems - Module 206",
+      "type": "lesson",
+      "description": "Learn multi-agent systems concepts and techniques",
+      "xp_reward": 113,
+      "currency_rewards": {
+        "xp": 113,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 38,
+      "difficulty": 1,
+      "prerequisites": [
+        "ma-205"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/ma-206.md"
+      },
+      "tags": [
+        "multi-agent-systems"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "ma-207",
+      "title": "Multi-Agent Systems - Module 207",
+      "type": "lesson",
+      "description": "Learn multi-agent systems concepts and techniques",
+      "xp_reward": 101,
+      "currency_rewards": {
+        "xp": 101,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 56,
+      "difficulty": 1,
+      "prerequisites": [
+        "ma-206"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/ma-207.md"
+      },
+      "tags": [
+        "multi-agent-systems"
+      ],
+      "position": {
+        "x": 1150,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "ma-208",
+      "title": "Multi-Agent Systems - Module 208",
+      "type": "lesson",
+      "description": "Learn multi-agent systems concepts and techniques",
+      "xp_reward": 149,
+      "currency_rewards": {
+        "xp": 149,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 41,
+      "difficulty": 1,
+      "prerequisites": [
+        "ma-207"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/ma-208.md"
+      },
+      "tags": [
+        "multi-agent-systems"
+      ],
+      "position": {
+        "x": 1300,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "plan-301",
+      "title": "Planning & Reasoning - Module 301",
+      "type": "lesson",
+      "description": "Learn planning & reasoning concepts and techniques",
+      "xp_reward": 142,
+      "currency_rewards": {
+        "xp": 142,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 45,
+      "difficulty": 1,
+      "prerequisites": [
+        "ma-208"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/plan-301.md"
+      },
+      "tags": [
+        "planning-&-reasoning"
+      ],
+      "position": {
+        "x": 250,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "plan-302",
+      "title": "Planning & Reasoning - Module 302",
+      "type": "lesson",
+      "description": "Learn planning & reasoning concepts and techniques",
+      "xp_reward": 114,
+      "currency_rewards": {
+        "xp": 114,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 46,
+      "difficulty": 1,
+      "prerequisites": [
+        "plan-301"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/plan-302.md"
+      },
+      "tags": [
+        "planning-&-reasoning"
+      ],
+      "position": {
+        "x": 400,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "plan-303",
+      "title": "Planning & Reasoning - Module 303",
+      "type": "lesson",
+      "description": "Learn planning & reasoning concepts and techniques",
+      "xp_reward": 120,
+      "currency_rewards": {
+        "xp": 120,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 35,
+      "difficulty": 1,
+      "prerequisites": [
+        "plan-302"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/plan-303.md"
+      },
+      "tags": [
+        "planning-&-reasoning"
+      ],
+      "position": {
+        "x": 550,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "plan-304",
+      "title": "Planning & Reasoning - Module 304",
+      "type": "lesson",
+      "description": "Learn planning & reasoning concepts and techniques",
+      "xp_reward": 145,
+      "currency_rewards": {
+        "xp": 145,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 45,
+      "difficulty": 1,
+      "prerequisites": [
+        "plan-303"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/plan-304.md"
+      },
+      "tags": [
+        "planning-&-reasoning"
+      ],
+      "position": {
+        "x": 700,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "plan-305",
+      "title": "Planning & Reasoning - Module 305",
+      "type": "lesson",
+      "description": "Learn planning & reasoning concepts and techniques",
+      "xp_reward": 116,
+      "currency_rewards": {
+        "xp": 116,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 41,
+      "difficulty": 1,
+      "prerequisites": [
+        "plan-304"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/plan-305.md"
+      },
+      "tags": [
+        "planning-&-reasoning"
+      ],
+      "position": {
+        "x": 850,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "plan-306",
+      "title": "Planning & Reasoning - Module 306",
+      "type": "lesson",
+      "description": "Learn planning & reasoning concepts and techniques",
+      "xp_reward": 148,
+      "currency_rewards": {
+        "xp": 148,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 55,
+      "difficulty": 1,
+      "prerequisites": [
+        "plan-305"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/plan-306.md"
+      },
+      "tags": [
+        "planning-&-reasoning"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "tool-401",
+      "title": "Tool Use & APIs - Module 401",
+      "type": "lesson",
+      "description": "Learn tool use & apis concepts and techniques",
+      "xp_reward": 125,
+      "currency_rewards": {
+        "xp": 125,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 41,
+      "difficulty": 1,
+      "prerequisites": [
+        "plan-306"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/tool-401.md"
+      },
+      "tags": [
+        "tool-use-&-apis"
+      ],
+      "position": {
+        "x": 250,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "tool-402",
+      "title": "Tool Use & APIs - Module 402",
+      "type": "lesson",
+      "description": "Learn tool use & apis concepts and techniques",
+      "xp_reward": 131,
+      "currency_rewards": {
+        "xp": 131,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 44,
+      "difficulty": 1,
+      "prerequisites": [
+        "tool-401"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/tool-402.md"
+      },
+      "tags": [
+        "tool-use-&-apis"
+      ],
+      "position": {
+        "x": 400,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "tool-403",
+      "title": "Tool Use & APIs - Module 403",
+      "type": "lesson",
+      "description": "Learn tool use & apis concepts and techniques",
+      "xp_reward": 122,
+      "currency_rewards": {
+        "xp": 122,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 45,
+      "difficulty": 1,
+      "prerequisites": [
+        "tool-402"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/tool-403.md"
+      },
+      "tags": [
+        "tool-use-&-apis"
+      ],
+      "position": {
+        "x": 550,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "tool-404",
+      "title": "Tool Use & APIs - Module 404",
+      "type": "lesson",
+      "description": "Learn tool use & apis concepts and techniques",
+      "xp_reward": 112,
+      "currency_rewards": {
+        "xp": 112,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 55,
+      "difficulty": 1,
+      "prerequisites": [
+        "tool-403"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/tool-404.md"
+      },
+      "tags": [
+        "tool-use-&-apis"
+      ],
+      "position": {
+        "x": 700,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "tool-405",
+      "title": "Tool Use & APIs - Module 405",
+      "type": "lesson",
+      "description": "Learn tool use & apis concepts and techniques",
+      "xp_reward": 109,
+      "currency_rewards": {
+        "xp": 109,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 39,
+      "difficulty": 1,
+      "prerequisites": [
+        "tool-404"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/tool-405.md"
+      },
+      "tags": [
+        "tool-use-&-apis"
+      ],
+      "position": {
+        "x": 850,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "tool-406",
+      "title": "Tool Use & APIs - Module 406",
+      "type": "lesson",
+      "description": "Learn tool use & apis concepts and techniques",
+      "xp_reward": 119,
+      "currency_rewards": {
+        "xp": 119,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 56,
+      "difficulty": 1,
+      "prerequisites": [
+        "tool-405"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/tool-406.md"
+      },
+      "tags": [
+        "tool-use-&-apis"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "orch-501",
+      "title": "Orchestration Frameworks - Module 501",
+      "type": "lesson",
+      "description": "Learn orchestration frameworks concepts and techniques",
+      "xp_reward": 126,
+      "currency_rewards": {
+        "xp": 126,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 34,
+      "difficulty": 1,
+      "prerequisites": [
+        "tool-406"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/orch-501.md"
+      },
+      "tags": [
+        "orchestration-frameworks"
+      ],
+      "position": {
+        "x": 250,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "orch-502",
+      "title": "Orchestration Frameworks - Module 502",
+      "type": "lesson",
+      "description": "Learn orchestration frameworks concepts and techniques",
+      "xp_reward": 105,
+      "currency_rewards": {
+        "xp": 105,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 57,
+      "difficulty": 1,
+      "prerequisites": [
+        "orch-501"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/orch-502.md"
+      },
+      "tags": [
+        "orchestration-frameworks"
+      ],
+      "position": {
+        "x": 400,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "orch-503",
+      "title": "Orchestration Frameworks - Module 503",
+      "type": "lesson",
+      "description": "Learn orchestration frameworks concepts and techniques",
+      "xp_reward": 123,
+      "currency_rewards": {
+        "xp": 123,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 36,
+      "difficulty": 1,
+      "prerequisites": [
+        "orch-502"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/orch-503.md"
+      },
+      "tags": [
+        "orchestration-frameworks"
+      ],
+      "position": {
+        "x": 550,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "orch-504",
+      "title": "Orchestration Frameworks - Module 504",
+      "type": "lesson",
+      "description": "Learn orchestration frameworks concepts and techniques",
+      "xp_reward": 119,
+      "currency_rewards": {
+        "xp": 119,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 32,
+      "difficulty": 1,
+      "prerequisites": [
+        "orch-503"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/orch-504.md"
+      },
+      "tags": [
+        "orchestration-frameworks"
+      ],
+      "position": {
+        "x": 700,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "orch-505",
+      "title": "Orchestration Frameworks - Module 505",
+      "type": "lesson",
+      "description": "Learn orchestration frameworks concepts and techniques",
+      "xp_reward": 108,
+      "currency_rewards": {
+        "xp": 108,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 34,
+      "difficulty": 1,
+      "prerequisites": [
+        "orch-504"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/orch-505.md"
+      },
+      "tags": [
+        "orchestration-frameworks"
+      ],
+      "position": {
+        "x": 850,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "orch-506",
+      "title": "Orchestration Frameworks - Module 506",
+      "type": "lesson",
+      "description": "Learn orchestration frameworks concepts and techniques",
+      "xp_reward": 107,
+      "currency_rewards": {
+        "xp": 107,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 45,
+      "difficulty": 1,
+      "prerequisites": [
+        "orch-505"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/orch-506.md"
+      },
+      "tags": [
+        "orchestration-frameworks"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "prod-601",
+      "title": "Production Agents - Module 601",
+      "type": "lesson",
+      "description": "Learn production agents concepts and techniques",
+      "xp_reward": 117,
+      "currency_rewards": {
+        "xp": 117,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 53,
+      "difficulty": 1,
+      "prerequisites": [
+        "orch-506"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/prod-601.md"
+      },
+      "tags": [
+        "production-agents"
+      ],
+      "position": {
+        "x": 250,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "prod-602",
+      "title": "Production Agents - Module 602",
+      "type": "lesson",
+      "description": "Learn production agents concepts and techniques",
+      "xp_reward": 132,
+      "currency_rewards": {
+        "xp": 132,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 55,
+      "difficulty": 1,
+      "prerequisites": [
+        "prod-601"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/prod-602.md"
+      },
+      "tags": [
+        "production-agents"
+      ],
+      "position": {
+        "x": 400,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "prod-603",
+      "title": "Production Agents - Module 603",
+      "type": "lesson",
+      "description": "Learn production agents concepts and techniques",
+      "xp_reward": 112,
+      "currency_rewards": {
+        "xp": 112,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 40,
+      "difficulty": 1,
+      "prerequisites": [
+        "prod-602"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/prod-603.md"
+      },
+      "tags": [
+        "production-agents"
+      ],
+      "position": {
+        "x": 550,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "prod-604",
+      "title": "Production Agents - Module 604",
+      "type": "lesson",
+      "description": "Learn production agents concepts and techniques",
+      "xp_reward": 110,
+      "currency_rewards": {
+        "xp": 110,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 30,
+      "difficulty": 1,
+      "prerequisites": [
+        "prod-603"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/prod-604.md"
+      },
+      "tags": [
+        "production-agents"
+      ],
+      "position": {
+        "x": 700,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "boss-701",
+      "title": "Module - Boss Battle",
+      "type": "boss",
+      "description": "Prove your mastery of module in this comprehensive challenge",
+      "xp_reward": 506,
+      "currency_rewards": {
+        "xp": 506,
+        "hint_tokens": 10,
+        "continue_tokens": 1
+      },
+      "estimated_minutes": 135,
+      "difficulty": 4,
+      "prerequisites": [
+        "prod-604"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/boss-701.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 250,
+        "y": 10600
+      },
+      "is_boss": true,
+      "is_checkpoint": true
+    },
+    {
+      "id": "boss-702",
+      "title": "Module - Boss Battle",
+      "type": "boss",
+      "description": "Prove your mastery of module in this comprehensive challenge",
+      "xp_reward": 539,
+      "currency_rewards": {
+        "xp": 539,
+        "hint_tokens": 10,
+        "continue_tokens": 1
+      },
+      "estimated_minutes": 137,
+      "difficulty": 4,
+      "prerequisites": [
+        "boss-701"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/boss-702.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 400,
+        "y": 10600
+      },
+      "is_boss": true,
+      "is_checkpoint": true
+    },
+    {
+      "id": "project-801",
+      "title": "Module - Capstone Project",
+      "type": "project",
+      "description": "Apply module knowledge to build a real-world project",
+      "xp_reward": 1014,
+      "currency_rewards": {
+        "xp": 1014,
+        "hint_tokens": 20,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 247,
+      "difficulty": 5,
+      "prerequisites": [
+        "boss-702"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/project-801.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 250,
+        "y": 12100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "project-802",
+      "title": "Module - Capstone Project",
+      "type": "project",
+      "description": "Apply module knowledge to build a real-world project",
+      "xp_reward": 1008,
+      "currency_rewards": {
+        "xp": 1008,
+        "hint_tokens": 20,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 256,
+      "difficulty": 5,
+      "prerequisites": [
+        "project-801"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/project-802.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 400,
+        "y": 12100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    }
+  ]
+}

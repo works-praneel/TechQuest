@@ -1,0 +1,12 @@
+{
+  "utxo model": "UTXO (Unspent Transaction Output) model treats transactions as consuming and creating discrete outputs. Each output can only be spent once. Provides privacy benefits and parallel transaction validation.",
+  "proof of work": "Proof of Work requires miners to solve computational puzzles to propose blocks. The difficulty adjusts to maintain block time. Secures Bitcoin through economic cost of attack.",
+  "mining": "Mining is the process of validating transactions and creating new blocks. Miners compete to solve PoW puzzles, earning block rewards and transaction fees. Requires specialized hardware (ASICs).",
+  "difficulty adjustment": "Bitcoin adjusts mining difficulty every 2016 blocks (~2 weeks) to maintain 10-minute block intervals. If blocks are too fast, difficulty increases; too slow, it decreases.",
+  "block rewards": "Block rewards incentivize miners. Bitcoin started at 50 BTC, halving every 210,000 blocks (~4 years). Current reward: 3.125 BTC (post-2024 halving).",
+  "evm": "Ethereum Virtual Machine (EVM) is a stack-based virtual machine executing smart contract bytecode. Turing-complete, gas-metered, deterministic execution across all nodes.",
+  "gas": "Gas measures computational effort in Ethereum. Each opcode has a gas cost. Users pay gas fees (gas used * gas price) to validators. Prevents infinite loops and spam.",
+  "solidity basics": "Solidity is Ethereum's primary smart contract language. Statically typed, inheritance, libraries, events, modifiers. Compiles to EVM bytecode.",
+  "account model": "Ethereum uses account-based model (vs UTXO). Externally Owned Accounts (EOAs) controlled by private keys. Contract Accounts controlled by code. Both have balance and nonce.",
+  "transactions vs calls": "Transactions modify state, cost gas, included in blocks. Calls (eth_call) are read-only, free, executed locally. Static calls (STATICCALL) cannot modify state."
+}

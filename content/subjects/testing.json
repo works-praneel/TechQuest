@@ -1,0 +1,1159 @@
+{
+  "id": "testing",
+  "name": "Software Testing & Quality Assurance",
+  "version": "1.0.0",
+  "description": "Master testing strategies, automation, TDD, and quality engineering",
+  "icon": "🧪",
+  "color": "from-lime-500 to-green-600",
+  "estimated_hours": 55,
+  "difficulty": "Intermediate",
+  "tags": [
+    "unit-testing",
+    "integration-testing",
+    "e2e-testing",
+    "tdd",
+    "bdd",
+    "automation"
+  ],
+  "prerequisites": [],
+  "nodes": [
+    {
+      "id": "test-101",
+      "title": "Testing Fundamentals - Module 101",
+      "type": "lesson",
+      "description": "Learn testing fundamentals concepts and techniques",
+      "xp_reward": 127,
+      "currency_rewards": {
+        "xp": 127,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 38,
+      "difficulty": 1,
+      "prerequisites": [],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/test-101.md"
+      },
+      "tags": [
+        "testing-fundamentals"
+      ],
+      "position": {
+        "x": 250,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "test-102",
+      "title": "Testing Fundamentals - Module 102",
+      "type": "lesson",
+      "description": "Learn testing fundamentals concepts and techniques",
+      "xp_reward": 115,
+      "currency_rewards": {
+        "xp": 115,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 50,
+      "difficulty": 1,
+      "prerequisites": [
+        "test-101"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/test-102.md"
+      },
+      "tags": [
+        "testing-fundamentals"
+      ],
+      "position": {
+        "x": 400,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "test-103",
+      "title": "Testing Fundamentals - Module 103",
+      "type": "lesson",
+      "description": "Learn testing fundamentals concepts and techniques",
+      "xp_reward": 136,
+      "currency_rewards": {
+        "xp": 136,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 49,
+      "difficulty": 1,
+      "prerequisites": [
+        "test-102"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/test-103.md"
+      },
+      "tags": [
+        "testing-fundamentals"
+      ],
+      "position": {
+        "x": 550,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "test-104",
+      "title": "Testing Fundamentals - Module 104",
+      "type": "lesson",
+      "description": "Learn testing fundamentals concepts and techniques",
+      "xp_reward": 126,
+      "currency_rewards": {
+        "xp": 126,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 38,
+      "difficulty": 1,
+      "prerequisites": [
+        "test-103"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/test-104.md"
+      },
+      "tags": [
+        "testing-fundamentals"
+      ],
+      "position": {
+        "x": 700,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "test-105",
+      "title": "Testing Fundamentals - Module 105",
+      "type": "lesson",
+      "description": "Learn testing fundamentals concepts and techniques",
+      "xp_reward": 104,
+      "currency_rewards": {
+        "xp": 104,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 46,
+      "difficulty": 1,
+      "prerequisites": [
+        "test-104"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/test-105.md"
+      },
+      "tags": [
+        "testing-fundamentals"
+      ],
+      "position": {
+        "x": 850,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "test-106",
+      "title": "Testing Fundamentals - Module 106",
+      "type": "lesson",
+      "description": "Learn testing fundamentals concepts and techniques",
+      "xp_reward": 108,
+      "currency_rewards": {
+        "xp": 108,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 33,
+      "difficulty": 1,
+      "prerequisites": [
+        "test-105"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/test-106.md"
+      },
+      "tags": [
+        "testing-fundamentals"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "unit-201",
+      "title": "Unit Testing - Module 201",
+      "type": "lesson",
+      "description": "Learn unit testing concepts and techniques",
+      "xp_reward": 133,
+      "currency_rewards": {
+        "xp": 133,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 45,
+      "difficulty": 1,
+      "prerequisites": [
+        "test-106"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/unit-201.md"
+      },
+      "tags": [
+        "unit-testing"
+      ],
+      "position": {
+        "x": 250,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "unit-202",
+      "title": "Unit Testing - Module 202",
+      "type": "lesson",
+      "description": "Learn unit testing concepts and techniques",
+      "xp_reward": 108,
+      "currency_rewards": {
+        "xp": 108,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 49,
+      "difficulty": 1,
+      "prerequisites": [
+        "unit-201"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/unit-202.md"
+      },
+      "tags": [
+        "unit-testing"
+      ],
+      "position": {
+        "x": 400,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "unit-203",
+      "title": "Unit Testing - Module 203",
+      "type": "lesson",
+      "description": "Learn unit testing concepts and techniques",
+      "xp_reward": 147,
+      "currency_rewards": {
+        "xp": 147,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 37,
+      "difficulty": 1,
+      "prerequisites": [
+        "unit-202"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/unit-203.md"
+      },
+      "tags": [
+        "unit-testing"
+      ],
+      "position": {
+        "x": 550,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "unit-204",
+      "title": "Unit Testing - Module 204",
+      "type": "lesson",
+      "description": "Learn unit testing concepts and techniques",
+      "xp_reward": 110,
+      "currency_rewards": {
+        "xp": 110,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 35,
+      "difficulty": 1,
+      "prerequisites": [
+        "unit-203"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/unit-204.md"
+      },
+      "tags": [
+        "unit-testing"
+      ],
+      "position": {
+        "x": 700,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "unit-205",
+      "title": "Unit Testing - Module 205",
+      "type": "lesson",
+      "description": "Learn unit testing concepts and techniques",
+      "xp_reward": 107,
+      "currency_rewards": {
+        "xp": 107,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 49,
+      "difficulty": 1,
+      "prerequisites": [
+        "unit-204"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/unit-205.md"
+      },
+      "tags": [
+        "unit-testing"
+      ],
+      "position": {
+        "x": 850,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "unit-206",
+      "title": "Unit Testing - Module 206",
+      "type": "lesson",
+      "description": "Learn unit testing concepts and techniques",
+      "xp_reward": 140,
+      "currency_rewards": {
+        "xp": 140,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 42,
+      "difficulty": 1,
+      "prerequisites": [
+        "unit-205"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/unit-206.md"
+      },
+      "tags": [
+        "unit-testing"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "unit-207",
+      "title": "Unit Testing - Module 207",
+      "type": "lesson",
+      "description": "Learn unit testing concepts and techniques",
+      "xp_reward": 109,
+      "currency_rewards": {
+        "xp": 109,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 41,
+      "difficulty": 1,
+      "prerequisites": [
+        "unit-206"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/unit-207.md"
+      },
+      "tags": [
+        "unit-testing"
+      ],
+      "position": {
+        "x": 1150,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "unit-208",
+      "title": "Unit Testing - Module 208",
+      "type": "lesson",
+      "description": "Learn unit testing concepts and techniques",
+      "xp_reward": 128,
+      "currency_rewards": {
+        "xp": 128,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 35,
+      "difficulty": 1,
+      "prerequisites": [
+        "unit-207"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/unit-208.md"
+      },
+      "tags": [
+        "unit-testing"
+      ],
+      "position": {
+        "x": 1300,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "int-301",
+      "title": "Integration Testing - Module 301",
+      "type": "lesson",
+      "description": "Learn integration testing concepts and techniques",
+      "xp_reward": 134,
+      "currency_rewards": {
+        "xp": 134,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 44,
+      "difficulty": 1,
+      "prerequisites": [
+        "unit-208"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/int-301.md"
+      },
+      "tags": [
+        "integration-testing"
+      ],
+      "position": {
+        "x": 250,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "int-302",
+      "title": "Integration Testing - Module 302",
+      "type": "lesson",
+      "description": "Learn integration testing concepts and techniques",
+      "xp_reward": 136,
+      "currency_rewards": {
+        "xp": 136,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 57,
+      "difficulty": 1,
+      "prerequisites": [
+        "int-301"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/int-302.md"
+      },
+      "tags": [
+        "integration-testing"
+      ],
+      "position": {
+        "x": 400,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "int-303",
+      "title": "Integration Testing - Module 303",
+      "type": "lesson",
+      "description": "Learn integration testing concepts and techniques",
+      "xp_reward": 119,
+      "currency_rewards": {
+        "xp": 119,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 45,
+      "difficulty": 1,
+      "prerequisites": [
+        "int-302"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/int-303.md"
+      },
+      "tags": [
+        "integration-testing"
+      ],
+      "position": {
+        "x": 550,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "int-304",
+      "title": "Integration Testing - Module 304",
+      "type": "lesson",
+      "description": "Learn integration testing concepts and techniques",
+      "xp_reward": 118,
+      "currency_rewards": {
+        "xp": 118,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 31,
+      "difficulty": 1,
+      "prerequisites": [
+        "int-303"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/int-304.md"
+      },
+      "tags": [
+        "integration-testing"
+      ],
+      "position": {
+        "x": 700,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "int-305",
+      "title": "Integration Testing - Module 305",
+      "type": "lesson",
+      "description": "Learn integration testing concepts and techniques",
+      "xp_reward": 105,
+      "currency_rewards": {
+        "xp": 105,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 32,
+      "difficulty": 1,
+      "prerequisites": [
+        "int-304"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/int-305.md"
+      },
+      "tags": [
+        "integration-testing"
+      ],
+      "position": {
+        "x": 850,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "int-306",
+      "title": "Integration Testing - Module 306",
+      "type": "lesson",
+      "description": "Learn integration testing concepts and techniques",
+      "xp_reward": 101,
+      "currency_rewards": {
+        "xp": 101,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 34,
+      "difficulty": 1,
+      "prerequisites": [
+        "int-305"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/int-306.md"
+      },
+      "tags": [
+        "integration-testing"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "e2e-401",
+      "title": "E2E Testing - Module 401",
+      "type": "lesson",
+      "description": "Learn e2e testing concepts and techniques",
+      "xp_reward": 139,
+      "currency_rewards": {
+        "xp": 139,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 53,
+      "difficulty": 1,
+      "prerequisites": [
+        "int-306"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/e2e-401.md"
+      },
+      "tags": [
+        "e2e-testing"
+      ],
+      "position": {
+        "x": 250,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "e2e-402",
+      "title": "E2E Testing - Module 402",
+      "type": "lesson",
+      "description": "Learn e2e testing concepts and techniques",
+      "xp_reward": 114,
+      "currency_rewards": {
+        "xp": 114,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 43,
+      "difficulty": 1,
+      "prerequisites": [
+        "e2e-401"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/e2e-402.md"
+      },
+      "tags": [
+        "e2e-testing"
+      ],
+      "position": {
+        "x": 400,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "e2e-403",
+      "title": "E2E Testing - Module 403",
+      "type": "lesson",
+      "description": "Learn e2e testing concepts and techniques",
+      "xp_reward": 130,
+      "currency_rewards": {
+        "xp": 130,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 39,
+      "difficulty": 1,
+      "prerequisites": [
+        "e2e-402"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/e2e-403.md"
+      },
+      "tags": [
+        "e2e-testing"
+      ],
+      "position": {
+        "x": 550,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "e2e-404",
+      "title": "E2E Testing - Module 404",
+      "type": "lesson",
+      "description": "Learn e2e testing concepts and techniques",
+      "xp_reward": 146,
+      "currency_rewards": {
+        "xp": 146,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 49,
+      "difficulty": 1,
+      "prerequisites": [
+        "e2e-403"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/e2e-404.md"
+      },
+      "tags": [
+        "e2e-testing"
+      ],
+      "position": {
+        "x": 700,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "e2e-405",
+      "title": "E2E Testing - Module 405",
+      "type": "lesson",
+      "description": "Learn e2e testing concepts and techniques",
+      "xp_reward": 132,
+      "currency_rewards": {
+        "xp": 132,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 51,
+      "difficulty": 1,
+      "prerequisites": [
+        "e2e-404"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/e2e-405.md"
+      },
+      "tags": [
+        "e2e-testing"
+      ],
+      "position": {
+        "x": 850,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "e2e-406",
+      "title": "E2E Testing - Module 406",
+      "type": "lesson",
+      "description": "Learn e2e testing concepts and techniques",
+      "xp_reward": 114,
+      "currency_rewards": {
+        "xp": 114,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 39,
+      "difficulty": 1,
+      "prerequisites": [
+        "e2e-405"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/e2e-406.md"
+      },
+      "tags": [
+        "e2e-testing"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "tdd-501",
+      "title": "TDD & BDD - Module 501",
+      "type": "lesson",
+      "description": "Learn tdd & bdd concepts and techniques",
+      "xp_reward": 109,
+      "currency_rewards": {
+        "xp": 109,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 44,
+      "difficulty": 1,
+      "prerequisites": [
+        "e2e-406"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/tdd-501.md"
+      },
+      "tags": [
+        "tdd-&-bdd"
+      ],
+      "position": {
+        "x": 250,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "tdd-502",
+      "title": "TDD & BDD - Module 502",
+      "type": "lesson",
+      "description": "Learn tdd & bdd concepts and techniques",
+      "xp_reward": 141,
+      "currency_rewards": {
+        "xp": 141,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 52,
+      "difficulty": 1,
+      "prerequisites": [
+        "tdd-501"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/tdd-502.md"
+      },
+      "tags": [
+        "tdd-&-bdd"
+      ],
+      "position": {
+        "x": 400,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "tdd-503",
+      "title": "TDD & BDD - Module 503",
+      "type": "lesson",
+      "description": "Learn tdd & bdd concepts and techniques",
+      "xp_reward": 137,
+      "currency_rewards": {
+        "xp": 137,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 54,
+      "difficulty": 1,
+      "prerequisites": [
+        "tdd-502"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/tdd-503.md"
+      },
+      "tags": [
+        "tdd-&-bdd"
+      ],
+      "position": {
+        "x": 550,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "tdd-504",
+      "title": "TDD & BDD - Module 504",
+      "type": "lesson",
+      "description": "Learn tdd & bdd concepts and techniques",
+      "xp_reward": 102,
+      "currency_rewards": {
+        "xp": 102,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 34,
+      "difficulty": 1,
+      "prerequisites": [
+        "tdd-503"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/tdd-504.md"
+      },
+      "tags": [
+        "tdd-&-bdd"
+      ],
+      "position": {
+        "x": 700,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "tdd-505",
+      "title": "TDD & BDD - Module 505",
+      "type": "lesson",
+      "description": "Learn tdd & bdd concepts and techniques",
+      "xp_reward": 137,
+      "currency_rewards": {
+        "xp": 137,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 54,
+      "difficulty": 1,
+      "prerequisites": [
+        "tdd-504"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/tdd-505.md"
+      },
+      "tags": [
+        "tdd-&-bdd"
+      ],
+      "position": {
+        "x": 850,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "tdd-506",
+      "title": "TDD & BDD - Module 506",
+      "type": "lesson",
+      "description": "Learn tdd & bdd concepts and techniques",
+      "xp_reward": 126,
+      "currency_rewards": {
+        "xp": 126,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 49,
+      "difficulty": 1,
+      "prerequisites": [
+        "tdd-505"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/tdd-506.md"
+      },
+      "tags": [
+        "tdd-&-bdd"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "perf-601",
+      "title": "Performance Testing - Module 601",
+      "type": "lesson",
+      "description": "Learn performance testing concepts and techniques",
+      "xp_reward": 147,
+      "currency_rewards": {
+        "xp": 147,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 33,
+      "difficulty": 1,
+      "prerequisites": [
+        "tdd-506"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/perf-601.md"
+      },
+      "tags": [
+        "performance-testing"
+      ],
+      "position": {
+        "x": 250,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "perf-602",
+      "title": "Performance Testing - Module 602",
+      "type": "lesson",
+      "description": "Learn performance testing concepts and techniques",
+      "xp_reward": 131,
+      "currency_rewards": {
+        "xp": 131,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 55,
+      "difficulty": 1,
+      "prerequisites": [
+        "perf-601"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/perf-602.md"
+      },
+      "tags": [
+        "performance-testing"
+      ],
+      "position": {
+        "x": 400,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "perf-603",
+      "title": "Performance Testing - Module 603",
+      "type": "lesson",
+      "description": "Learn performance testing concepts and techniques",
+      "xp_reward": 108,
+      "currency_rewards": {
+        "xp": 108,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 31,
+      "difficulty": 1,
+      "prerequisites": [
+        "perf-602"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/perf-603.md"
+      },
+      "tags": [
+        "performance-testing"
+      ],
+      "position": {
+        "x": 550,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "perf-604",
+      "title": "Performance Testing - Module 604",
+      "type": "lesson",
+      "description": "Learn performance testing concepts and techniques",
+      "xp_reward": 145,
+      "currency_rewards": {
+        "xp": 145,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 48,
+      "difficulty": 1,
+      "prerequisites": [
+        "perf-603"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/perf-604.md"
+      },
+      "tags": [
+        "performance-testing"
+      ],
+      "position": {
+        "x": 700,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "boss-701",
+      "title": "Module - Boss Battle",
+      "type": "boss",
+      "description": "Prove your mastery of module in this comprehensive challenge",
+      "xp_reward": 518,
+      "currency_rewards": {
+        "xp": 518,
+        "hint_tokens": 10,
+        "continue_tokens": 1
+      },
+      "estimated_minutes": 137,
+      "difficulty": 4,
+      "prerequisites": [
+        "perf-604"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/boss-701.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 250,
+        "y": 10600
+      },
+      "is_boss": true,
+      "is_checkpoint": true
+    },
+    {
+      "id": "project-801",
+      "title": "Module - Capstone Project",
+      "type": "project",
+      "description": "Apply module knowledge to build a real-world project",
+      "xp_reward": 1016,
+      "currency_rewards": {
+        "xp": 1016,
+        "hint_tokens": 20,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 258,
+      "difficulty": 5,
+      "prerequisites": [
+        "boss-701"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/project-801.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 250,
+        "y": 12100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    }
+  ]
+}

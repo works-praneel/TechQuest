@@ -1,0 +1,3843 @@
+{
+  "blockchain": {
+    "name": "Blockchain Fundamentals",
+    "modules": {
+      "foundation": {
+        "title": "Blockchain Foundations",
+        "lessons": [
+          {
+            "id": "blockchain-101",
+            "title": "What is Blockchain? Core Concepts",
+            "topics": [
+              "distributed ledger",
+              "immutability",
+              "consensus",
+              "cryptographic hashing",
+              "merkle trees"
+            ]
+          },
+          {
+            "id": "blockchain-102",
+            "title": "Bitcoin: The First Blockchain",
+            "topics": [
+              "UTXO model",
+              "proof of work",
+              "mining",
+              "difficulty adjustment",
+              "block rewards"
+            ]
+          },
+          {
+            "id": "blockchain-103",
+            "title": "Ethereum & Smart Contracts",
+            "topics": [
+              "EVM",
+              "gas",
+              "solidity basics",
+              "account model",
+              "transactions vs calls"
+            ]
+          },
+          {
+            "id": "blockchain-104",
+            "title": "Consensus Mechanisms Deep Dive",
+            "topics": [
+              "PoW vs PoS",
+              "delegated PoS",
+              "proof of authority",
+              "finality",
+              "fork choice rules"
+            ]
+          },
+          {
+            "id": "blockchain-105",
+            "title": "Cryptography in Blockchain",
+            "topics": [
+              "elliptic curve cryptography",
+              "digital signatures",
+              "hash functions",
+              "key derivation",
+              "BIP32/39/44"
+            ]
+          },
+          {
+            "id": "blockchain-106",
+            "title": "Blockchain Data Structures",
+            "topics": [
+              "merkle patricia tries",
+              "state trees",
+              "receipt trees",
+              "block headers",
+              "light client verification"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "iot": {
+    "name": "Internet of Things",
+    "modules": {
+      "foundation": {
+        "title": "IoT Fundamentals",
+        "lessons": [
+          {
+            "id": "iot-101",
+            "title": "IoT Architecture & Protocols",
+            "topics": [
+              "MQTT",
+              "CoAP",
+              "HTTP/WebSocket",
+              "device-gateway-cloud",
+              "edge computing"
+            ]
+          },
+          {
+            "id": "iot-102",
+            "title": "Microcontrollers & Embedded Systems",
+            "topics": [
+              "ESP32",
+              "STM32",
+              "Raspberry Pi Pico",
+              "RTOS",
+              "bare metal",
+              "power management"
+            ]
+          },
+          {
+            "id": "iot-103",
+            "title": "Sensors & Actuators",
+            "topics": [
+              "temperature",
+              "humidity",
+              "motion",
+              "pressure",
+              "GPIO",
+              "I2C",
+              "SPI",
+              "UART"
+            ]
+          },
+          {
+            "id": "iot-104",
+            "title": "Networking for IoT",
+            "topics": [
+              "WiFi",
+              "Bluetooth LE",
+              "Zigbee",
+              "Thread",
+              "LoRaWAN",
+              "NB-IoT",
+              "5G"
+            ]
+          },
+          {
+            "id": "iot-105",
+            "title": "Device Provisioning & Identity",
+            "topics": [
+              "X.509 certificates",
+              "TLS/SSL",
+              "device twins",
+              "DPS",
+              "secure element"
+            ]
+          },
+          {
+            "id": "iot-106",
+            "title": "Firmware Development",
+            "topics": [
+              "C/C++ embedded",
+              "Rust on embedded",
+              "OTA updates",
+              "bootloaders",
+              "A/B partitions"
+            ]
+          }
+        ]
+      },
+      "connectivity": {
+        "title": "Connectivity & Communication",
+        "lessons": [
+          {
+            "id": "iot-201",
+            "title": "MQTT Deep Dive",
+            "topics": [
+              "QoS levels",
+              "retained messages",
+              "last will",
+              "persistent sessions",
+              "bridging",
+              "MQTT 5.0"
+            ]
+          },
+          {
+            "id": "iot-202",
+            "title": "CoAP & Lightweight Protocols",
+            "topics": [
+              "RESTful IoT",
+              "observe",
+              "block-wise transfer",
+              "DTLS",
+              "resource discovery"
+            ]
+          },
+          {
+            "id": "iot-203",
+            "title": "LoRaWAN & LPWAN",
+            "topics": [
+              "chirp spread spectrum",
+              "gateways",
+              "network server",
+              "ADR",
+              "classes A/B/C"
+            ]
+          },
+          {
+            "id": "iot-204",
+            "title": "Bluetooth Mesh & BLE",
+            "topics": [
+              "GATT",
+              "advertising",
+              "mesh provisioning",
+              "friend nodes",
+              "low power nodes"
+            ]
+          },
+          {
+            "id": "iot-205",
+            "title": "Industrial Protocols",
+            "topics": [
+              "Modbus",
+              "OPC UA",
+              "PROFINET",
+              "EtherCAT",
+              "TSN",
+              "brownfield integration"
+            ]
+          },
+          {
+            "id": "iot-206",
+            "title": "Protocol Translation & Gateways",
+            "topics": [
+              "edge gateways",
+              "protocol converters",
+              "data normalization",
+              "unit conversion"
+            ]
+          }
+        ]
+      },
+      "platforms": {
+        "title": "IoT Platforms & Cloud",
+        "lessons": [
+          {
+            "id": "iot-301",
+            "title": "AWS IoT Core",
+            "topics": [
+              "thing registry",
+              "device shadows",
+              "rules engine",
+              "fleet indexing",
+              "device defender"
+            ]
+          },
+          {
+            "id": "iot-302",
+            "title": "Azure IoT Hub & DPS",
+            "topics": [
+              "device provisioning",
+              "IoT Edge",
+              "digital twins",
+              "time series insights",
+              "sphere"
+            ]
+          },
+          {
+            "id": "iot-303",
+            "title": "Google Cloud IoT",
+            "topics": [
+              "Cloud IoT Core",
+              "Edge TPU",
+              "Dataflow",
+              "Pub/Sub",
+              "Vertex AI at edge"
+            ]
+          },
+          {
+            "id": "iot-304",
+            "title": "Open Source Platforms",
+            "topics": [
+              "ThingsBoard",
+              "Node-RED",
+              "Home Assistant",
+              "OpenHAB",
+              "Eclipse IoT"
+            ]
+          },
+          {
+            "id": "iot-305",
+            "title": "Time Series Databases",
+            "topics": [
+              "InfluxDB",
+              "TimescaleDB",
+              "QuestDB",
+              "data retention",
+              "downsampling",
+              "compression"
+            ]
+          },
+          {
+            "id": "iot-306",
+            "title": "Edge Computing & Analytics",
+            "topics": [
+              "AWS Greengrass",
+              "Azure IoT Edge",
+              "K3s on edge",
+              "stream processing",
+              "ML inference"
+            ]
+          }
+        ]
+      },
+      "security": {
+        "title": "IoT Security",
+        "lessons": [
+          {
+            "id": "iot-401",
+            "title": "IoT Threat Modeling",
+            "topics": [
+              "STRIDE",
+              "attack surfaces",
+              "physical attacks",
+              "side channels",
+              "supply chain"
+            ]
+          },
+          {
+            "id": "iot-402",
+            "title": "Secure Boot & Firmware",
+            "topics": [
+              "root of trust",
+              "secure boot chain",
+              "measured boot",
+              "TPM",
+              "TEE",
+              "attestation"
+            ]
+          },
+          {
+            "id": "iot-403",
+            "title": "Network Security",
+            "topics": [
+              "TLS/PKI",
+              "certificate rotation",
+              "mTLS",
+              "network segmentation",
+              "zero trust"
+            ]
+          },
+          {
+            "id": "iot-404",
+            "title": "Data Privacy & Compliance",
+            "topics": [
+              "GDPR",
+              "data minimization",
+              "anonymization",
+              "consent management",
+              "data residency"
+            ]
+          },
+          {
+            "id": "iot-405",
+            "title": "Incident Response for IoT",
+            "topics": [
+              "device forensics",
+              "fleet quarantine",
+              "OTA remediation",
+              "post-mortem",
+              "threat intel"
+            ]
+          }
+        ]
+      },
+      "capstone": {
+        "title": "Capstone Projects",
+        "lessons": [
+          {
+            "id": "iot-501",
+            "title": "Boss Battle: Industrial Monitoring System",
+            "type": "boss",
+            "description": "Build predictive maintenance for factory equipment"
+          },
+          {
+            "id": "iot-502",
+            "title": "Boss Battle: Smart City Sensor Network",
+            "type": "boss",
+            "description": "Deploy 1000+ sensors with LoRaWAN and real-time dashboard"
+          },
+          {
+            "id": "iot-503",
+            "title": "Boss Battle: Connected Vehicle Platform",
+            "type": "boss",
+            "description": "Telematics with OTA updates and fleet management"
+          },
+          {
+            "id": "iot-601",
+            "title": "Project: Smart Home Automation Hub",
+            "type": "project",
+            "description": "Local-first hub with Matter/Thread support"
+          },
+          {
+            "id": "iot-602",
+            "title": "Project: Environmental Monitoring Network",
+            "type": "project",
+            "description": "Air quality + weather station mesh network"
+          },
+          {
+            "id": "iot-603",
+            "title": "Project: Asset Tracking System",
+            "type": "project",
+            "description": "BLE + GPS + LoRaWAN for logistics tracking"
+          }
+        ]
+      }
+    }
+  },
+  "cybersecurity": {
+    "name": "Cyber Security",
+    "modules": {
+      "foundation": {
+        "title": "Security Foundations",
+        "lessons": [
+          {
+            "id": "cybersecurity-101",
+            "title": "CIA Triad & Security Principles",
+            "topics": [
+              "confidentiality",
+              "integrity",
+              "availability",
+              "defense in depth",
+              "least privilege"
+            ]
+          },
+          {
+            "id": "cybersecurity-102",
+            "title": "Network Security Fundamentals",
+            "topics": [
+              "TCP/IP vulnerabilities",
+              "firewalls",
+              "IDS/IPS",
+              "VPN",
+              "network segmentation"
+            ]
+          },
+          {
+            "id": "cybersecurity-103",
+            "title": "Cryptography Essentials",
+            "topics": [
+              "symmetric/asymmetric",
+              "hash functions",
+              "PKI",
+              "TLS/SSL",
+              "certificate management"
+            ]
+          },
+          {
+            "id": "cybersecurity-104",
+            "title": "Operating System Security",
+            "topics": [
+              "Windows hardening",
+              "Linux hardening",
+              "macOS security",
+              "kernel exploits",
+              "privilege escalation"
+            ]
+          },
+          {
+            "id": "cybersecurity-105",
+            "title": "Web Application Security",
+            "topics": [
+              "OWASP Top 10",
+              "XSS",
+              "CSRF",
+              "SQL injection",
+              "SSRF",
+              "authentication flaws"
+            ]
+          },
+          {
+            "id": "cybersecurity-106",
+            "title": "Security Frameworks & Standards",
+            "topics": [
+              "NIST CSF",
+              "ISO 27001",
+              "SOC 2",
+              "CIS Controls",
+              "MITRE ATT&CK"
+            ]
+          }
+        ]
+      },
+      "offensive": {
+        "title": "Offensive Security",
+        "lessons": [
+          {
+            "id": "cybersecurity-201",
+            "title": "Reconnaissance & OSINT",
+            "topics": [
+              "passive/active recon",
+              "subdomain enumeration",
+              "shodan",
+              "certificate transparency",
+              "GitHub dorks"
+            ]
+          },
+          {
+            "id": "cybersecurity-202",
+            "title": "Vulnerability Scanning & Assessment",
+            "topics": [
+              "Nessus",
+              "OpenVAS",
+              "Nuclei",
+              "CVSS scoring",
+              "false positive reduction"
+            ]
+          },
+          {
+            "id": "cybersecurity-203",
+            "title": "Exploitation Fundamentals",
+            "topics": [
+              "buffer overflows",
+              "ROP chains",
+              "shellcode",
+              "ASLR bypass",
+              "DEP bypass",
+              "CFG bypass"
+            ]
+          },
+          {
+            "id": "cybersecurity-204",
+            "title": "Post-Exploitation & Persistence",
+            "topics": [
+              "credential dumping",
+              "lateral movement",
+              "pivoting",
+              "C2 frameworks",
+              "living off the land"
+            ]
+          },
+          {
+            "id": "cybersecurity-205",
+            "title": "Web App Penetration Testing",
+            "topics": [
+              "Burp Suite",
+              "authentication testing",
+              "authorization testing",
+              "business logic flaws",
+              "API testing"
+            ]
+          },
+          {
+            "id": "cybersecurity-206",
+            "title": "Wireless & Physical Security",
+            "topics": [
+              "WiFi hacking",
+              "RFID/NFC cloning",
+              "badge cloning",
+              "lock picking",
+              "social engineering"
+            ]
+          }
+        ]
+      },
+      "defensive": {
+        "title": "Defensive Security",
+        "lessons": [
+          {
+            "id": "cybersecurity-301",
+            "title": "SIEM & Log Analysis",
+            "topics": [
+              "Splunk",
+              "Elastic Stack",
+              "Sigma rules",
+              "correlation rules",
+              "alert tuning",
+              "threat hunting"
+            ]
+          },
+          {
+            "id": "cybersecurity-302",
+            "title": "Endpoint Detection & Response (EDR)",
+            "topics": [
+              "EDR architecture",
+              "kernel callbacks",
+              "ETW",
+              "behavioral detection",
+              "EDR evasion"
+            ]
+          },
+          {
+            "id": "cybersecurity-303",
+            "title": "Network Traffic Analysis",
+            "topics": [
+              "Zeek",
+              "Suricata",
+              "PCAP analysis",
+              "encrypted traffic analysis",
+              "DNS tunneling detection"
+            ]
+          },
+          {
+            "id": "cybersecurity-304",
+            "title": "Incident Response & Forensics",
+            "topics": [
+              "NIST IR lifecycle",
+              "memory forensics",
+              "disk forensics",
+              "malware analysis",
+              "timeline analysis"
+            ]
+          },
+          {
+            "id": "cybersecurity-305",
+            "title": "Threat Intelligence",
+            "topics": [
+              "TTPs",
+              "IOCs",
+              "ATT&CK mapping",
+              "threat intel platforms",
+              "sharing (ISACs/ISAOs)"
+            ]
+          },
+          {
+            "id": "cybersecurity-306",
+            "title": "Vulnerability Management",
+            "topics": [
+              "patch management",
+              "risk-based prioritization",
+              "exploit prediction",
+              "SLAs",
+              "compensating controls"
+            ]
+          }
+        ]
+      },
+      "specialized": {
+        "title": "Specialized Domains",
+        "lessons": [
+          {
+            "id": "cybersecurity-401",
+            "title": "Cloud Security (AWS/Azure/GCP)",
+            "topics": [
+              "IAM",
+              "cloudtrail",
+              "guardduty",
+              "security hub",
+              "CSPM",
+              "CWPP"
+            ]
+          },
+          {
+            "id": "cybersecurity-402",
+            "title": "Container & Kubernetes Security",
+            "topics": [
+              "container escape",
+              "admission controllers",
+              "pod security standards",
+              "falco",
+              "kyverno"
+            ]
+          },
+          {
+            "id": "cybersecurity-403",
+            "title": "Mobile Application Security",
+            "topics": [
+              "iOS/Android internals",
+              "jailbreak/root detection",
+              "certificate pinning",
+              "Frida",
+              "obfuscation"
+            ]
+          },
+          {
+            "id": "cybersecurity-404",
+            "title": "Blockchain & Smart Contract Security",
+            "topics": [
+              "reentrancy",
+              "flash loans",
+              "oracle manipulation",
+              "formal verification",
+              "fuzzing"
+            ]
+          },
+          {
+            "id": "cybersecurity-405",
+            "title": "OT/ICS/SCADA Security",
+            "topics": [
+              "Purdue model",
+              "ICS protocols",
+              "air gaps",
+              "IT/OT convergence",
+              "Stuxnet analysis"
+            ]
+          }
+        ]
+      },
+      "capstone": {
+        "title": "Capstone Projects",
+        "lessons": [
+          {
+            "id": "cybersecurity-501",
+            "title": "Boss Battle: Red Team Engagement",
+            "type": "boss",
+            "description": "Full-scope red team operation with reporting"
+          },
+          {
+            "id": "cybersecurity-502",
+            "title": "Boss Battle: Blue Team Defense",
+            "type": "boss",
+            "description": "Detect and respond to simulated APT campaign"
+          },
+          {
+            "id": "cybersecurity-503",
+            "title": "Boss Battle: Purple Team Exercise",
+            "type": "boss",
+            "description": "Collaborative attack/defense with detection validation"
+          },
+          {
+            "id": "cybersecurity-601",
+            "title": "Project: Build a SOC Dashboard",
+            "type": "project",
+            "description": "Custom SIEM with detection rules and playbooks"
+          },
+          {
+            "id": "cybersecurity-602",
+            "title": "Project: Malware Analysis Lab",
+            "type": "project",
+            "description": "Automated sandbox with static/dynamic analysis"
+          },
+          {
+            "id": "cybersecurity-603",
+            "title": "Project: Vulnerability Management Platform",
+            "type": "project",
+            "description": "Risk-based VM with asset inventory and remediation tracking"
+          }
+        ]
+      }
+    }
+  },
+  "devops": {
+    "name": "DevOps & Cloud",
+    "modules": {
+      "foundation": {
+        "title": "DevOps Foundations",
+        "lessons": [
+          {
+            "id": "devops-101",
+            "title": "DevOps Culture & Principles",
+            "topics": [
+              "CALMS",
+              "flow",
+              "feedback",
+              "continual learning",
+              "blameless postmortems"
+            ]
+          },
+          {
+            "id": "devops-102",
+            "title": "Version Control Mastery",
+            "topics": [
+              "Git internals",
+              "branching strategies",
+              "monorepo vs polyrepo",
+              "git hooks",
+              "semantic versioning"
+            ]
+          },
+          {
+            "id": "devops-103",
+            "title": "CI/CD Fundamentals",
+            "topics": [
+              "pipeline stages",
+              "build artifacts",
+              "deployment strategies",
+              "feature flags",
+              "rollback"
+            ]
+          },
+          {
+            "id": "devops-104",
+            "title": "Containerization with Docker",
+            "topics": [
+              "images",
+              "layers",
+              "multi-stage builds",
+              "distroless",
+              "security scanning",
+              "buildkit"
+            ]
+          },
+          {
+            "id": "devops-105",
+            "title": "Infrastructure as Code",
+            "topics": [
+              "Terraform",
+              "state management",
+              "modules",
+              "workspaces",
+              "policy as code"
+            ]
+          },
+          {
+            "id": "devops-106",
+            "title": "Configuration Management",
+            "topics": [
+              "Ansible",
+              "idempotency",
+              "roles",
+              "collections",
+              "vault",
+              "dynamic inventory"
+            ]
+          }
+        ]
+      },
+      "kubernetes": {
+        "title": "Kubernetes & Orchestration",
+        "lessons": [
+          {
+            "id": "devops-201",
+            "title": "Kubernetes Architecture",
+            "topics": [
+              "control plane",
+              "kubelet",
+              "kube-proxy",
+              "CRI",
+              "CNI",
+              "CSI",
+              "etcd"
+            ]
+          },
+          {
+            "id": "devops-202",
+            "title": "Workloads & Scheduling",
+            "topics": [
+              "pods",
+              "deployments",
+              "statefulsets",
+              "daemonsets",
+              "jobs/cronjobs",
+              "priority classes"
+            ]
+          },
+          {
+            "id": "devops-203",
+            "title": "Networking & Services",
+            "topics": [
+              "CNI plugins",
+              "service mesh",
+              "ingress",
+              "network policies",
+              "DNS",
+              "load balancing"
+            ]
+          },
+          {
+            "id": "devops-204",
+            "title": "Storage & State",
+            "topics": [
+              "PVC/PV",
+              "storage classes",
+              "volume snapshots",
+              "operators",
+              "stateful workloads"
+            ]
+          },
+          {
+            "id": "devops-205",
+            "title": "Security & RBAC",
+            "topics": [
+              "authentication",
+              "authorization",
+              "admission controllers",
+              "pod security",
+              "OPA Gatekeeper"
+            ]
+          },
+          {
+            "id": "devops-206",
+            "title": "Observability",
+            "topics": [
+              "Prometheus",
+              "Grafana",
+              "Loki",
+              "Tempo",
+              "OpenTelemetry",
+              "SLI/SLO/SLA"
+            ]
+          }
+        ]
+      },
+      "cloud": {
+        "title": "Cloud Platforms",
+        "lessons": [
+          {
+            "id": "devops-301",
+            "title": "AWS Core Services",
+            "topics": [
+              "EC2",
+              "VPC",
+              "S3",
+              "IAM",
+              "RDS",
+              "Lambda",
+              "CloudFormation",
+              "Systems Manager"
+            ]
+          },
+          {
+            "id": "devops-302",
+            "title": "Azure Core Services",
+            "topics": [
+              "VMs",
+              "VNet",
+              "Blob Storage",
+              "Entra ID",
+              "SQL Database",
+              "Functions",
+              "Bicep"
+            ]
+          },
+          {
+            "id": "devops-303",
+            "title": "GCP Core Services",
+            "topics": [
+              "Compute Engine",
+              "VPC",
+              "Cloud Storage",
+              "IAM",
+              "Cloud SQL",
+              "Cloud Run",
+              "Deployment Manager"
+            ]
+          },
+          {
+            "id": "devops-304",
+            "title": "Serverless & Functions",
+            "topics": [
+              "Lambda",
+              "Cloud Functions",
+              "Cloud Run",
+              "Knative",
+              "cold starts",
+              "provisioned concurrency"
+            ]
+          },
+          {
+            "id": "devops-305",
+            "title": "Multi-Cloud & Hybrid",
+            "topics": [
+              "Anthos",
+              "Arc",
+              "Outposts",
+              "cross-cloud networking",
+              "identity federation"
+            ]
+          },
+          {
+            "id": "devops-306",
+            "title": "Cost Optimization",
+            "topics": [
+              "FinOps",
+              "rightsizing",
+              "spot instances",
+              "savings plans",
+              "cost allocation",
+              "showback"
+            ]
+          }
+        ]
+      },
+      "advanced": {
+        "title": "Advanced DevOps",
+        "lessons": [
+          {
+            "id": "devops-401",
+            "title": "GitOps & ArgoCD/Flux",
+            "topics": [
+              "declarative",
+              "reconciliation",
+              "drift detection",
+              "progressive delivery",
+              "app of apps"
+            ]
+          },
+          {
+            "id": "devops-402",
+            "title": "Service Mesh (Istio/Linkerd)",
+            "topics": [
+              "mTLS",
+              "traffic management",
+              "resilience",
+              "observability",
+              "authorization policies"
+            ]
+          },
+          {
+            "id": "devops-403",
+            "title": "Platform Engineering",
+            "topics": [
+              "IDP",
+              "Backstage",
+              "self-service",
+              "golden paths",
+              "developer experience",
+              "platform APIs"
+            ]
+          },
+          {
+            "id": "devops-404",
+            "title": "Chaos Engineering",
+            "topics": [
+              "hypothesis",
+              "blast radius",
+              "LitmusChaos",
+              "Chaos Mesh",
+              "game days",
+              "reliability"
+            ]
+          },
+          {
+            "id": "devops-405",
+            "title": "Policy as Code & Compliance",
+            "topics": [
+              "OPA/Rego",
+              "Kyverno",
+              "Gatekeeper",
+              "CIS benchmarks",
+              "continuous compliance"
+            ]
+          },
+          {
+            "id": "devops-406",
+            "title": "Supply Chain Security",
+            "topics": [
+              "SBOM",
+              "SLSA",
+              "Sigstore",
+              "cosign",
+              "in-toto",
+              "artifact signing"
+            ]
+          }
+        ]
+      },
+      "capstone": {
+        "title": "Capstone Projects",
+        "lessons": [
+          {
+            "id": "devops-501",
+            "title": "Boss Battle: Multi-Region Kubernetes",
+            "type": "boss",
+            "description": "Deploy active-active K8s across 3 regions with GitOps"
+          },
+          {
+            "id": "devops-502",
+            "title": "Boss Battle: Enterprise Landing Zone",
+            "type": "boss",
+            "description": "Build complete AWS/Azure/GCP landing zone with guardrails"
+          },
+          {
+            "id": "devops-503",
+            "title": "Boss Battle: Platform Engineering",
+            "type": "boss",
+            "description": "Build Internal Developer Platform with Backstage"
+          },
+          {
+            "id": "devops-601",
+            "title": "Project: CI/CD Platform",
+            "type": "project",
+            "description": "Custom pipeline engine with plugin system"
+          },
+          {
+            "id": "devops-602",
+            "title": "Project: Observability Stack",
+            "type": "project",
+            "description": "Unified logging, metrics, traces with alerting"
+          },
+          {
+            "id": "devops-603",
+            "title": "Project: Disaster Recovery Automation",
+            "type": "project",
+            "description": "Automated DR with RTO/RPO validation"
+          }
+        ]
+      }
+    }
+  },
+  "agile": {
+    "name": "Agile & Product Management",
+    "modules": {
+      "foundation": {
+        "title": "Agile Foundations",
+        "lessons": [
+          {
+            "id": "agile-101",
+            "title": "Agile Manifesto & Principles",
+            "topics": [
+              "values",
+              "principles",
+              "mindset",
+              "waterfall vs agile",
+              "scaling challenges"
+            ]
+          },
+          {
+            "id": "agile-102",
+            "title": "Scrum Framework",
+            "topics": [
+              "roles",
+              "events",
+              "artifacts",
+              "definition of done",
+              "sprint goal",
+              "increment"
+            ]
+          },
+          {
+            "id": "agile-103",
+            "title": "Kanban & Flow",
+            "topics": [
+              "WIP limits",
+              "cycle time",
+              "lead time",
+              "throughput",
+              "cumulative flow",
+              "classes of service"
+            ]
+          },
+          {
+            "id": "agile-104",
+            "title": "Extreme Programming (XP)",
+            "topics": [
+              "pair programming",
+              "TDD",
+              "continuous integration",
+              "refactoring",
+              "simple design"
+            ]
+          },
+          {
+            "id": "agile-105",
+            "title": "Scaling Frameworks",
+            "topics": [
+              "SAFe",
+              "LeSS",
+              "Nexus",
+              "Scrum@Scale",
+              "Spotify model",
+              "when to scale"
+            ]
+          },
+          {
+            "id": "agile-106",
+            "title": "Agile Metrics & Reporting",
+            "topics": [
+              "velocity",
+              "burndown",
+              "burnup",
+              "cumulative flow",
+              "predictability",
+              "value metrics"
+            ]
+          }
+        ]
+      },
+      "product": {
+        "title": "Product Management",
+        "lessons": [
+          {
+            "id": "agile-201",
+            "title": "Product Discovery",
+            "topics": [
+              "user research",
+              "jobs to be done",
+              "outcome vs output",
+              "opportunity solution tree",
+              "continuous discovery"
+            ]
+          },
+          {
+            "id": "agile-202",
+            "title": "Product Strategy & Vision",
+            "topics": [
+              "vision",
+              "strategy",
+              "roadmap",
+              "OKRs",
+              "north star metric",
+              "product strategy stack"
+            ]
+          },
+          {
+            "id": "agile-203",
+            "title": "Backlog Management",
+            "topics": [
+              "user stories",
+              "INVEST",
+              "story mapping",
+              "prioritization (WSJF, RICE, MoSCoW)",
+              "refinement"
+            ]
+          },
+          {
+            "id": "agile-204",
+            "title": "Release Planning",
+            "topics": [
+              "release trains",
+              "PI planning",
+              "capacity planning",
+              "dependencies",
+              "risk management"
+            ]
+          },
+          {
+            "id": "agile-205",
+            "title": "Stakeholder Management",
+            "topics": [
+              "communication",
+              "expectation setting",
+              "saying no",
+              "executive updates",
+              "conflict resolution"
+            ]
+          },
+          {
+            "id": "agile-206",
+            "title": "Product Analytics",
+            "topics": [
+              "metrics hierarchy",
+              "A/B testing",
+              "cohort analysis",
+              "funnel analysis",
+              "retention",
+              "product sense"
+            ]
+          }
+        ]
+      },
+      "advanced": {
+        "title": "Advanced Practices",
+        "lessons": [
+          {
+            "id": "agile-301",
+            "title": "Facilitation & Coaching",
+            "topics": [
+              "facilitation techniques",
+              "powerful questions",
+              "GROW model",
+              "team dynamics",
+              "psychological safety"
+            ]
+          },
+          {
+            "id": "agile-302",
+            "title": "Organizational Change",
+            "topics": [
+              "change models",
+              "resistance",
+              "culture change",
+              "leadership agility",
+              "systems thinking"
+            ]
+          },
+          {
+            "id": "agile-303",
+            "title": "Technical Practices for Agility",
+            "topics": [
+              "trunk-based development",
+              "feature flags",
+              "contract testing",
+              "architectural runway",
+              "technical debt"
+            ]
+          },
+          {
+            "id": "agile-304",
+            "title": "Remote & Distributed Agile",
+            "topics": [
+              "async communication",
+              "timezone management",
+              "tools",
+              "virtual ceremonies",
+              "team cohesion"
+            ]
+          }
+        ]
+      },
+      "capstone": {
+        "title": "Capstone Projects",
+        "lessons": [
+          {
+            "id": "agile-401",
+            "title": "Boss Battle: Agile Transformation",
+            "type": "boss",
+            "description": "Design and execute agile transformation for 500-person org"
+          },
+          {
+            "id": "agile-402",
+            "title": "Boss Battle: Product Launch",
+            "type": "boss",
+            "description": "End-to-end product launch from discovery to market"
+          },
+          {
+            "id": "agile-403",
+            "title": "Boss Battle: Scaling Agile",
+            "type": "boss",
+            "description": "Implement scaled agile across 50 teams"
+          },
+          {
+            "id": "agile-501",
+            "title": "Project: Product Strategy Deck",
+            "type": "project",
+            "description": "Complete product strategy with vision, roadmap, OKRs"
+          },
+          {
+            "id": "agile-502",
+            "title": "Project: Agile Coaching Plan",
+            "type": "project",
+            "description": "Multi-team coaching engagement plan"
+          }
+        ]
+      }
+    }
+  },
+  "dsa": {
+    "name": "Data Structures & Algorithms",
+    "modules": {
+      "foundation": {
+        "title": "Foundations",
+        "lessons": [
+          {
+            "id": "dsa-101",
+            "title": "Complexity Analysis",
+            "topics": [
+              "Big O",
+              "time/space complexity",
+              "best/average/worst case",
+              "amortized analysis",
+              "master theorem"
+            ]
+          },
+          {
+            "id": "dsa-102",
+            "title": "Arrays & Strings",
+            "topics": [
+              "two pointers",
+              "sliding window",
+              "prefix sums",
+              "difference array",
+              "string algorithms"
+            ]
+          },
+          {
+            "id": "dsa-103",
+            "title": "Linked Lists",
+            "topics": [
+              "singly/doubly",
+              "fast/slow pointers",
+              "cycle detection",
+              "reversal",
+              "merge"
+            ]
+          },
+          {
+            "id": "dsa-104",
+            "title": "Stacks & Queues",
+            "topics": [
+              "monotonic stack",
+              "monotonic queue",
+              "expression evaluation",
+              "bracket matching",
+              "sliding window max"
+            ]
+          },
+          {
+            "id": "dsa-105",
+            "title": "Hash Tables & Sets",
+            "topics": [
+              "collision resolution",
+              "load factor",
+              "custom hash",
+              "bloom filters",
+              "consistent hashing"
+            ]
+          },
+          {
+            "id": "dsa-106",
+            "title": "Recursion & Backtracking",
+            "topics": [
+              "call stack",
+              "memoization",
+              "divide and conquer",
+              "permutations",
+              "combinations",
+              "subsets"
+            ]
+          }
+        ]
+      },
+      "trees": {
+        "title": "Tree Structures",
+        "lessons": [
+          {
+            "id": "dsa-201",
+            "title": "Binary Trees",
+            "topics": [
+              "traversals",
+              "height",
+              "diameter",
+              "LCA",
+              "serialization",
+              "BST operations"
+            ]
+          },
+          {
+            "id": "dsa-202",
+            "title": "Balanced BSTs",
+            "topics": [
+              "AVL",
+              "Red-Black",
+              "treap",
+              "splay tree",
+              "augmented trees",
+              "order statistics"
+            ]
+          },
+          {
+            "id": "dsa-203",
+            "title": "Heaps & Priority Queues",
+            "topics": [
+              "binary heap",
+              "fibonacci heap",
+              "pairing heap",
+              "heap operations",
+              "median maintenance"
+            ]
+          }
+        ]
+      },
+      "tries": {
+        "title": "Tries & String Trees",
+        "lessons": [
+          {
+            "id": "dsa-204",
+            "title": "Tries & String Trees",
+            "topics": [
+              "trie",
+              "compressed trie",
+              "suffix tree",
+              "suffix array",
+              "Aho-Corasick",
+              "autocomplete"
+            ]
+          },
+          {
+            "id": "dsa-205",
+            "title": "Segment Trees & Fenwick",
+            "topics": [
+              "range queries",
+              "point updates",
+              "range updates",
+              "lazy propagation",
+              "2D segment tree"
+            ]
+          },
+          {
+            "id": "dsa-206",
+            "title": "Advanced Tree Structures",
+            "topics": [
+              "B-trees",
+              "B+ trees",
+              "LSM trees",
+              "R-trees",
+              "quad trees",
+              "k-d trees"
+            ]
+          }
+        ]
+      },
+      "graphs": {
+        "title": "Graph Algorithms",
+        "lessons": [
+          {
+            "id": "dsa-301",
+            "title": "Graph Representations",
+            "topics": [
+              "adjacency list/matrix",
+              "edge list",
+              "implicit graphs",
+              "graph traversal",
+              "connected components"
+            ]
+          },
+          {
+            "id": "dsa-302",
+            "title": "Shortest Path Algorithms",
+            "topics": [
+              "Dijkstra",
+              "Bellman-Ford",
+              "SPFA",
+              "A*",
+              "Johnson",
+              "constrained shortest path"
+            ]
+          },
+          {
+            "id": "dsa-303",
+            "title": "Minimum Spanning Tree",
+            "topics": [
+              "Prim",
+              "Kruskal",
+              "Boruvka",
+              "MST properties",
+              "second best MST",
+              "online MST"
+            ]
+          },
+          {
+            "id": "dsa-304",
+            "title": "Network Flow",
+            "topics": [
+              "Ford-Fulkerson",
+              "Edmonds-Karp",
+              "Dinic",
+              "min-cost max-flow",
+              "matching",
+              "circulation"
+            ]
+          },
+          {
+            "id": "dsa-305",
+            "title": "Advanced Graph Algorithms",
+            "topics": [
+              "topological sort",
+              "SCC (Kosaraju/Tarjan)",
+              "2-SAT",
+              "LCA",
+              "centroid decomposition"
+            ]
+          },
+          {
+            "id": "dsa-306",
+            "title": "Graph Problems & Patterns",
+            "topics": [
+              "traveling salesman",
+              "graph coloring",
+              "independent set",
+              "clique",
+              "treewidth"
+            ]
+          }
+        ]
+      },
+      "dp": {
+        "title": "Dynamic Programming",
+        "lessons": [
+          {
+            "id": "dsa-401",
+            "title": "DP Fundamentals",
+            "topics": [
+              "optimal substructure",
+              "overlapping subproblems",
+              "top-down vs bottom-up",
+              "state definition",
+              "transitions"
+            ]
+          },
+          {
+            "id": "dsa-402",
+            "title": "Classic DP Patterns",
+            "topics": [
+              "0/1 knapsack",
+              "unbounded knapsack",
+              "LCS",
+              "edit distance",
+              "coin change",
+              "house robber"
+            ]
+          },
+          {
+            "id": "dsa-403",
+            "title": "DP on Strings",
+            "topics": [
+              "palindrome partitioning",
+              "regex matching",
+              "wildcard matching",
+              "distinct subsequences"
+            ]
+          },
+          {
+            "id": "dsa-404",
+            "title": "DP on Trees & Graphs",
+            "topics": [
+              "tree DP",
+              "rerooting",
+              "graph DP",
+              "DAG DP",
+              "bitmask DP",
+              "Hamiltonian path"
+            ]
+          }
+        ]
+      },
+      "advanced_dp": {
+        "title": "Advanced DP Techniques",
+        "lessons": [
+          {
+            "id": "dsa-405",
+            "title": "Advanced DP Techniques",
+            "topics": [
+              "divide & conquer optimization",
+              "knuth optimization",
+              "convex hull trick",
+              "Aliens trick",
+              "DP with monotonic queue"
+            ]
+          },
+          {
+            "id": "dsa-406",
+            "title": "DP in Practice",
+            "topics": [
+              "competitive programming",
+              "interview patterns",
+              "real-world applications",
+              "optimization problems"
+            ]
+          }
+        ]
+      },
+      "advanced": {
+        "title": "Advanced Topics",
+        "lessons": [
+          {
+            "id": "dsa-501",
+            "title": "String Algorithms",
+            "topics": [
+              "KMP",
+              "Z-algorithm",
+              "Manacher",
+              "suffix automaton",
+              "rolling hash",
+              "Rabin-Karp"
+            ]
+          },
+          {
+            "id": "dsa-502",
+            "title": "Computational Geometry",
+            "topics": [
+              "convex hull",
+              "line sweep",
+              "closest pair",
+              "polygon operations",
+              "half-plane intersection"
+            ]
+          },
+          {
+            "id": "dsa-503",
+            "title": "Number Theory",
+            "topics": [
+              "GCD/LCM",
+              "modular arithmetic",
+              "Chinese remainder",
+              "Euler's totient",
+              "primality testing",
+              "factorization"
+            ]
+          },
+          {
+            "id": "dsa-504",
+            "title": "Randomized Algorithms",
+            "topics": [
+              "Monte Carlo",
+              "Las Vegas",
+              "reservoir sampling",
+              "Bloom filters",
+              "HyperLogLog",
+              "MinHash"
+            ]
+          },
+          {
+            "id": "dsa-505",
+            "title": "Parallel & Distributed Algorithms",
+            "topics": [
+              "map-reduce",
+              "parallel sorting",
+              "consensus",
+              "distributed hash tables",
+              "consistent hashing"
+            ]
+          }
+        ]
+      },
+      "capstone": {
+        "title": "Capstone Projects",
+        "lessons": [
+          {
+            "id": "dsa-601",
+            "title": "Boss Battle: Competitive Programming Marathon",
+            "type": "boss",
+            "description": "Solve 10 ICPC-style problems in 3 hours"
+          },
+          {
+            "id": "dsa-602",
+            "title": "Boss Battle: System Design with Algorithms",
+            "type": "boss",
+            "description": "Design scalable systems using advanced algorithms"
+          },
+          {
+            "id": "dsa-603",
+            "title": "Boss Battle: Algorithm Optimization",
+            "type": "boss",
+            "description": "Optimize O(n³) solution to O(n log n) for real dataset"
+          },
+          {
+            "id": "dsa-701",
+            "title": "Project: Custom Database Engine",
+            "type": "project",
+            "description": "B+ tree storage + query planner + SQL parser"
+          },
+          {
+            "id": "dsa-702",
+            "title": "Project: Graph Database",
+            "type": "project",
+            "description": "Property graph with Cypher-like query language"
+          },
+          {
+            "id": "dsa-703",
+            "title": "Project: Compiler Optimization Pass",
+            "type": "project",
+            "description": "LLVM pass for automatic algorithmic optimization"
+          }
+        ]
+      }
+    }
+  },
+  "oops": {
+    "name": "Object-Oriented Programming & Design Patterns",
+    "modules": {
+      "foundation": {
+        "title": "OOP Foundations",
+        "lessons": [
+          {
+            "id": "oops-101",
+            "title": "Core OOP Principles",
+            "topics": [
+              "encapsulation",
+              "inheritance",
+              "polymorphism",
+              "abstraction",
+              "composition over inheritance"
+            ]
+          },
+          {
+            "id": "oops-102",
+            "title": "SOLID Principles",
+            "topics": [
+              "single responsibility",
+              "open/closed",
+              "Liskov substitution",
+              "interface segregation",
+              "dependency inversion"
+            ]
+          },
+          {
+            "id": "oops-103",
+            "title": "Design Principles",
+            "topics": [
+              "DRY",
+              "KISS",
+              "YAGNI",
+              "Law of Demeter",
+              "Hollywood principle",
+              "tell don't ask"
+            ]
+          },
+          {
+            "id": "oops-104",
+            "title": "Object Design",
+            "topics": [
+              "value objects",
+              "entities",
+              "aggregates",
+              "domain events",
+              "factories",
+              "repositories"
+            ]
+          },
+          {
+            "id": "oops-105",
+            "title": "Functional vs OOP",
+            "topics": [
+              "immutability",
+              "pure functions",
+              "higher-order functions",
+              "algebraic data types",
+              "pattern matching"
+            ]
+          },
+          {
+            "id": "oops-106",
+            "title": "Language-Specific OOP",
+            "topics": [
+              "Java",
+              "C#",
+              "TypeScript",
+              "Python",
+              "Rust",
+              "Go",
+              "Kotlin",
+              "Swift"
+            ]
+          }
+        ]
+      },
+      "creational": {
+        "title": "Creational Patterns",
+        "lessons": [
+          {
+            "id": "oops-201",
+            "title": "Factory Patterns",
+            "topics": [
+              "simple factory",
+              "factory method",
+              "abstract factory",
+              "factory vs builder",
+              "parameterized factories"
+            ]
+          },
+          {
+            "id": "oops-202",
+            "title": "Builder Pattern",
+            "topics": [
+              "fluent builder",
+              "step builder",
+              "director",
+              "immutable objects",
+              "validation in builder"
+            ]
+          },
+          {
+            "id": "oops-203",
+            "title": "Singleton & Dependency Injection",
+            "topics": [
+              "singleton problems",
+              "DI containers",
+              "constructor injection",
+              "property injection",
+              "method injection"
+            ]
+          },
+          {
+            "id": "oops-204",
+            "title": "Prototype & Object Pool",
+            "topics": [
+              "cloning",
+              "deep vs shallow copy",
+              "object pooling",
+              "flyweight",
+              "prototype registry"
+            ]
+          },
+          {
+            "id": "oops-205",
+            "title": "Advanced Creational",
+            "topics": [
+              "lazy initialization",
+              "virtual constructor",
+              "type object",
+              "plugin architecture",
+              "module pattern"
+            ]
+          }
+        ]
+      },
+      "structural": {
+        "title": "Structural Patterns",
+        "lessons": [
+          {
+            "id": "oops-301",
+            "title": "Adapter & Facade",
+            "topics": [
+              "class/obj adapter",
+              "facade vs adapter",
+              "facade vs mediator",
+              "legacy integration"
+            ]
+          },
+          {
+            "id": "oops-302",
+            "title": "Decorator & Proxy",
+            "topics": [
+              "dynamic decoration",
+              "proxy types",
+              "virtual proxy",
+              "protection proxy",
+              "remote proxy",
+              "smart proxy"
+            ]
+          },
+          {
+            "id": "oops-303",
+            "title": "Composite & Bridge",
+            "topics": [
+              "tree structures",
+              "uniformity",
+              "bridge vs strategy",
+              "abstraction/implementation separation"
+            ]
+          },
+          {
+            "id": "oops-304",
+            "title": "Flyweight & Private Class Data",
+            "topics": [
+              "intrinsic/extrinsic state",
+              "flyweight factory",
+              "memory optimization",
+              "data encapsulation"
+            ]
+          }
+        ]
+      },
+      "behavioral": {
+        "title": "Behavioral Patterns",
+        "lessons": [
+          {
+            "id": "oops-401",
+            "title": "Observer & Pub/Sub",
+            "topics": [
+              "push vs pull",
+              "event bus",
+              "reactive streams",
+              "RxJS",
+              "mediator vs observer"
+            ]
+          },
+          {
+            "id": "oops-402",
+            "title": "Strategy & Command",
+            "topics": [
+              "algorithm encapsulation",
+              "command pattern",
+              "undo/redo",
+              "macro commands",
+              "command bus"
+            ]
+          },
+          {
+            "id": "oops-403",
+            "title": "State & Template Method",
+            "topics": [
+              "state machine",
+              "state transitions",
+              "template method",
+              "hook methods",
+              "inversion of control"
+            ]
+          },
+          {
+            "id": "oops-404",
+            "title": "Chain of Responsibility & Mediator",
+            "topics": [
+              "handler chain",
+              "pipeline",
+              "mediator",
+              "colleague",
+              "decoupling"
+            ]
+          },
+          {
+            "id": "oops-405",
+            "title": "Visitor & Interpreter",
+            "topics": [
+              "double dispatch",
+              "expression trees",
+              "DSL",
+              "AST traversal",
+              "compiler patterns"
+            ]
+          }
+        ]
+      },
+      "architecture": {
+        "title": "Architectural Patterns",
+        "lessons": [
+          {
+            "id": "oops-501",
+            "title": "Layered & Clean Architecture",
+            "topics": [
+              "layers",
+              "dependency rule",
+              "use cases",
+              "entities",
+              "gateways",
+              "presenters"
+            ]
+          },
+          {
+            "id": "oops-502",
+            "title": "Hexagonal & Onion Architecture",
+            "topics": [
+              "ports & adapters",
+              "domain core",
+              "driven/driving adapters",
+              "testing benefits"
+            ]
+          },
+          {
+            "id": "oops-503",
+            "title": "CQRS & Event Sourcing",
+            "topics": [
+              "command/query separation",
+              "event store",
+              "projections",
+              "snapshots",
+              "eventual consistency"
+            ]
+          },
+          {
+            "id": "oops-504",
+            "title": "Domain-Driven Design",
+            "topics": [
+              "bounded contexts",
+              "ubiquitous language",
+              "aggregates",
+              "domain services",
+              "context mapping"
+            ]
+          },
+          {
+            "id": "oops-505",
+            "title": "Microservices Patterns",
+            "topics": [
+              "service decomposition",
+              "API gateway",
+              "saga pattern",
+              "circuit breaker",
+              "service mesh"
+            ]
+          }
+        ]
+      },
+      "capstone": {
+        "title": "Capstone Projects",
+        "lessons": [
+          {
+            "id": "oops-601",
+            "title": "Boss Battle: Refactor Legacy Monolith",
+            "type": "boss",
+            "description": "Apply patterns to transform spaghetti code to clean architecture"
+          },
+          {
+            "id": "oops-602",
+            "title": "Boss Battle: Design Pattern Library",
+            "type": "boss",
+            "description": "Implement all 23 GoF patterns with real-world examples"
+          },
+          {
+            "id": "oops-603",
+            "title": "Boss Battle: Framework Design",
+            "type": "boss",
+            "description": "Build extensible plugin framework with DI container"
+          },
+          {
+            "id": "oops-701",
+            "title": "Project: E-Commerce Domain Model",
+            "type": "project",
+            "description": "Rich domain model with DDD, events, CQRS"
+          },
+          {
+            "id": "oops-702",
+            "title": "Project: Game Engine Architecture",
+            "type": "project",
+            "description": "ECS architecture with systems and components"
+          }
+        ]
+      }
+    }
+  },
+  "networks": {
+    "name": "Computer Networks",
+    "modules": {
+      "foundation": {
+        "title": "Network Foundations",
+        "lessons": [
+          {
+            "id": "networks-101",
+            "title": "OSI & TCP/IP Models",
+            "topics": [
+              "7 layers",
+              "4 layers",
+              "encapsulation",
+              "PDU",
+              "layer responsibilities",
+              "cross-layer"
+            ]
+          },
+          {
+            "id": "networks-102",
+            "title": "Physical Layer & Media",
+            "topics": [
+              "copper",
+              "fiber",
+              "wireless",
+              "encoding",
+              "modulation",
+              "multiplexing",
+              "standards"
+            ]
+          },
+          {
+            "id": "networks-103",
+            "title": "Data Link Layer",
+            "topics": [
+              "framing",
+              "error detection",
+              "flow control",
+              "MAC",
+              "Ethernet",
+              "WiFi",
+              "PPP",
+              "VLANs"
+            ]
+          },
+          {
+            "id": "networks-104",
+            "title": "Network Layer - IP",
+            "topics": [
+              "IPv4/IPv6",
+              "addressing",
+              "subnetting",
+              "CIDR",
+              "routing",
+              "ICMP",
+              "ARP/NDP"
+            ]
+          },
+          {
+            "id": "networks-105",
+            "title": "Transport Layer",
+            "topics": [
+              "TCP",
+              "UDP",
+              "ports",
+              "connection management",
+              "flow control",
+              "congestion control",
+              "QUIC"
+            ]
+          },
+          {
+            "id": "networks-106",
+            "title": "Application Layer Protocols",
+            "topics": [
+              "DNS",
+              "HTTP/1.1/2/3",
+              "TLS",
+              "SMTP",
+              "FTP",
+              "SSH",
+              "DHCP",
+              "NTP",
+              "SNMP"
+            ]
+          }
+        ]
+      },
+      "routing": {
+        "title": "Routing & Switching",
+        "lessons": [
+          {
+            "id": "networks-201",
+            "title": "Routing Fundamentals",
+            "topics": [
+              "static routing",
+              "dynamic routing",
+              "distance vector",
+              "link state",
+              "path vector"
+            ]
+          },
+          {
+            "id": "networks-202",
+            "title": "OSPF & IS-IS",
+            "topics": [
+              "areas",
+              "LSA types",
+              "SPF",
+              "designated router",
+              "authentication",
+              "fast convergence"
+            ]
+          },
+          {
+            "id": "networks-203",
+            "title": "BGP & Internet Routing",
+            "topics": [
+              "eBGP/iBGP",
+              "path attributes",
+              "policy",
+              "communities",
+              "route reflectors",
+              "RPKI"
+            ]
+          },
+          {
+            "id": "networks-204",
+            "title": "Advanced Switching",
+            "topics": [
+              "STP/RSTP/MSTP",
+              "VLANs",
+              "trunking",
+              "etherchannel",
+              "stacking",
+              "fabric"
+            ]
+          },
+          {
+            "id": "networks-205",
+            "title": "MPLS & Traffic Engineering",
+            "topics": [
+              "labels",
+              "LDP/RSVP-TE",
+              "L3VPN",
+              "L2VPN",
+              "segment routing",
+              "SR-TE"
+            ]
+          },
+          {
+            "id": "networks-206",
+            "title": "Data Center Networking",
+            "topics": [
+              "spine-leaf",
+              "VXLAN",
+              "EVPN",
+              "overlay",
+              "underlay",
+              "RoCE",
+              "congestion control"
+            ]
+          }
+        ]
+      },
+      "wireless": {
+        "title": "Wireless & Mobile Networks",
+        "lessons": [
+          {
+            "id": "networks-301",
+            "title": "WiFi (802.11)",
+            "topics": [
+              "PHY/MAC",
+              "CSMA/CA",
+              "channels",
+              "MIMO",
+              "OFDMA",
+              "802.11ax/be",
+              "roaming"
+            ]
+          },
+          {
+            "id": "networks-302",
+            "title": "Cellular Networks (4G/5G)",
+            "topics": [
+              "LTE",
+              "NR",
+              "core network",
+              "RAN",
+              "handover",
+              "QoS",
+              "network slicing"
+            ]
+          },
+          {
+            "id": "networks-303",
+            "title": "IoT Wireless",
+            "topics": [
+              "LoRaWAN",
+              "Sigfox",
+              "NB-IoT",
+              "LTE-M",
+              "Zigbee",
+              "Thread",
+              "Matter",
+              "BLE"
+            ]
+          },
+          {
+            "id": "networks-304",
+            "title": "Satellite & Emerging",
+            "topics": [
+              "LEO constellations",
+              "Starlink",
+              "OneWeb",
+              "optical inter-satellite links",
+              "6G research"
+            ]
+          }
+        ]
+      },
+      "security": {
+        "title": "Network Security",
+        "lessons": [
+          {
+            "id": "networks-401",
+            "title": "Network Security Fundamentals",
+            "topics": [
+              "firewalls",
+              "IDS/IPS",
+              "VPN",
+              "zero trust",
+              "microsegmentation",
+              "SASE"
+            ]
+          },
+          {
+            "id": "networks-402",
+            "title": "TLS/SSL & PKI",
+            "topics": [
+              "certificates",
+              "CA",
+              "chain of trust",
+              "TLS 1.3",
+              "certificate pinning",
+              "CT logs"
+            ]
+          },
+          {
+            "id": "networks-403",
+            "title": "DDoS & Mitigation",
+            "topics": [
+              "volumetric",
+              "protocol",
+              "application layer",
+              "scrubbing",
+              "anycast",
+              "rate limiting"
+            ]
+          },
+          {
+            "id": "networks-404",
+            "title": "Network Monitoring & Analysis",
+            "topics": [
+              "NetFlow/sFlow",
+              "packet capture",
+              "Wireshark",
+              "eBPF",
+              "telemetry",
+              "INT"
+            ]
+          }
+        ]
+      },
+      "capstone": {
+        "title": "Capstone Projects",
+        "lessons": [
+          {
+            "id": "networks-501",
+            "title": "Boss Battle: ISP Network Design",
+            "type": "boss",
+            "description": "Design tier-1 ISP backbone with BGP, MPLS, traffic engineering"
+          },
+          {
+            "id": "networks-502",
+            "title": "Boss Battle: Enterprise Network",
+            "type": "boss",
+            "description": "Multi-site enterprise with SD-WAN, security, redundancy"
+          },
+          {
+            "id": "networks-503",
+            "title": "Boss Battle: Data Center Fabric",
+            "type": "boss",
+            "description": "Clos fabric with VXLAN/EVPN, automation, telemetry"
+          },
+          {
+            "id": "networks-601",
+            "title": "Project: Network Simulator",
+            "type": "project",
+            "description": "Event-driven simulator for routing protocols"
+          },
+          {
+            "id": "networks-602",
+            "title": "Project: SDN Controller",
+            "type": "project",
+            "description": "OpenFlow controller with topology discovery"
+          }
+        ]
+      }
+    }
+  },
+  "system-design": {
+    "name": "System Design & Architecture",
+    "modules": {
+      "foundation": {
+        "title": "System Design Fundamentals",
+        "lessons": [
+          {
+            "id": "system-design-101",
+            "title": "System Design Process",
+            "topics": [
+              "requirements",
+              "constraints",
+              "API design",
+              "data model",
+              "high-level design",
+              "detailed design"
+            ]
+          },
+          {
+            "id": "system-design-102",
+            "title": "Scalability Patterns",
+            "topics": [
+              "vertical/horizontal",
+              "stateless",
+              "sharding",
+              "replication",
+              "caching",
+              "async processing"
+            ]
+          },
+          {
+            "id": "system-design-103",
+            "title": "Availability & Reliability",
+            "topics": [
+              "SLA/SLO/SLI",
+              "nines",
+              "fault tolerance",
+              "redundancy",
+              "failover",
+              "chaos engineering"
+            ]
+          },
+          {
+            "id": "system-design-104",
+            "title": "Consistency & CAP",
+            "topics": [
+              "CAP theorem",
+              "PACELC",
+              "consistency models",
+              "linearizability",
+              "eventual consistency",
+              "conflict resolution"
+            ]
+          },
+          {
+            "id": "system-design-105",
+            "title": "Distributed Systems Patterns",
+            "topics": [
+              "leader election",
+              "distributed locking",
+              "consensus (Raft/Paxos)",
+              "idempotency",
+              "exactly-once"
+            ]
+          },
+          {
+            "id": "system-design-106",
+            "title": "Performance & Latency",
+            "topics": [
+              "latency numbers",
+              "tail latency",
+              "throughput",
+              "bottleneck analysis",
+              "profiling",
+              "optimization"
+            ]
+          }
+        ]
+      },
+      "storage": {
+        "title": "Data Storage & Databases",
+        "lessons": [
+          {
+            "id": "system-design-201",
+            "title": "Relational Databases",
+            "topics": [
+              "ACID",
+              "isolation levels",
+              "locking",
+              "MVCC",
+              "indexing",
+              "query optimization",
+              "partitioning"
+            ]
+          },
+          {
+            "id": "system-design-202",
+            "title": "NoSQL Databases",
+            "topics": [
+              "key-value",
+              "document",
+              "column-family",
+              "graph",
+              "wide-column",
+              "NewSQL",
+              "multi-model"
+            ]
+          },
+          {
+            "id": "system-design-203",
+            "title": "Caching Strategies",
+            "topics": [
+              "cache aside",
+              "read/write through",
+              "write behind",
+              "cache invalidation",
+              "Redis",
+              "Memcached"
+            ]
+          },
+          {
+            "id": "system-design-204",
+            "title": "Message Queues & Streaming",
+            "topics": [
+              "Kafka",
+              "RabbitMQ",
+              "Pulsar",
+              "NATS",
+              "patterns",
+              "exactly-once",
+              "ordering",
+              "dead letter"
+            ]
+          },
+          {
+            "id": "system-design-205",
+            "title": "Search & Analytics",
+            "topics": [
+              "Elasticsearch",
+              "inverted index",
+              "log analytics",
+              "OLAP",
+              "columnar",
+              "ClickHouse",
+              "Druid"
+            ]
+          },
+          {
+            "id": "system-design-206",
+            "title": "File & Object Storage",
+            "topics": [
+              "S3",
+              "HDFS",
+              "Ceph",
+              "MinIO",
+              "erasure coding",
+              "tiering",
+              "CDN",
+              "multipart upload"
+            ]
+          }
+        ]
+      },
+      "architecture": {
+        "title": "Architectural Patterns",
+        "lessons": [
+          {
+            "id": "system-design-301",
+            "title": "Microservices Architecture",
+            "topics": [
+              "decomposition",
+              "communication",
+              "service discovery",
+              "API gateway",
+              "circuit breaker",
+              "saga"
+            ]
+          },
+          {
+            "id": "system-design-302",
+            "title": "Event-Driven Architecture",
+            "topics": [
+              "event sourcing",
+              "CQRS",
+              "event streaming",
+              "choreography",
+              "orchestration",
+              "outbox pattern"
+            ]
+          },
+          {
+            "id": "system-design-303",
+            "title": "Serverless Architecture",
+            "topics": [
+              "FaaS",
+              "BaaS",
+              "cold starts",
+              "vendor lock-in",
+              "local development",
+              "observability"
+            ]
+          },
+          {
+            "id": "system-design-304",
+            "title": "Multi-Region & Global Systems",
+            "topics": [
+              "active-active",
+              "active-passive",
+              "data replication",
+              "conflict resolution",
+              "latency routing"
+            ]
+          },
+          {
+            "id": "system-design-305",
+            "title": "Security Architecture",
+            "topics": [
+              "zero trust",
+              "mTLS",
+              "OAuth2/OIDC",
+              "API security",
+              "secrets management",
+              "compliance"
+            ]
+          },
+          {
+            "id": "system-design-306",
+            "title": "Observability & Operations",
+            "topics": [
+              "three pillars",
+              "distributed tracing",
+              "structured logging",
+              "metrics",
+              "alerting",
+              "on-call"
+            ]
+          }
+        ]
+      },
+      "case-studies": {
+        "title": "Real-World System Designs",
+        "lessons": [
+          {
+            "id": "system-design-401",
+            "title": "Design: URL Shortener",
+            "topics": [
+              "hashing",
+              "base62",
+              "collision handling",
+              "analytics",
+              "scaling to billions"
+            ]
+          },
+          {
+            "id": "system-design-402",
+            "title": "Design: Rate Limiter",
+            "topics": [
+              "token bucket",
+              "sliding window",
+              "distributed",
+              "Redis Lua",
+              "algorithms comparison"
+            ]
+          },
+          {
+            "id": "system-design-403",
+            "title": "Design: Notification System",
+            "topics": [
+              "push/email/SMS",
+              "templates",
+              "preferences",
+              "delivery guarantees",
+              "throttling"
+            ]
+          },
+          {
+            "id": "system-design-404",
+            "title": "Design: Chat/Messaging",
+            "topics": [
+              "WebSocket",
+              "presence",
+              "message ordering",
+              "group chat",
+              "E2E encryption",
+              "scaling"
+            ]
+          },
+          {
+            "id": "system-design-405",
+            "title": "Design: Video Streaming",
+            "topics": [
+              "CDN",
+              "adaptive bitrate",
+              "HLS/DASH",
+              "transcoding",
+              "live vs VOD",
+              "DRM"
+            ]
+          },
+          {
+            "id": "system-design-406",
+            "title": "Design: Search Engine",
+            "topics": [
+              "crawling",
+              "indexing",
+              "ranking",
+              "query processing",
+              "personalization",
+              "real-time"
+            ]
+          }
+        ]
+      },
+      "capstone": {
+        "title": "Capstone Projects",
+        "lessons": [
+          {
+            "id": "system-design-501",
+            "title": "Boss Battle: Design Twitter/X",
+            "type": "boss",
+            "description": "Timeline, tweets, follow graph, search, trends at 300M DAU"
+          },
+          {
+            "id": "system-design-502",
+            "title": "Boss Battle: Design Uber/Lyft",
+            "type": "boss",
+            "description": "Matching, routing, pricing, surge, payments, driver/rider apps"
+          },
+          {
+            "id": "system-design-503",
+            "title": "Boss Battle: Design Netflix/YouTube",
+            "type": "boss",
+            "description": "Encoding, CDN, recommendation, playback, analytics at scale"
+          },
+          {
+            "id": "system-design-601",
+            "title": "Project: Distributed Key-Value Store",
+            "type": "project",
+            "description": "Raft consensus, sharding, client library, admin CLI"
+          },
+          {
+            "id": "system-design-602",
+            "title": "Project: API Gateway",
+            "type": "project",
+            "description": "Rate limiting, auth, routing, transformation, observability"
+          },
+          {
+            "id": "system-design-603",
+            "title": "Project: Job Queue System",
+            "type": "project",
+            "description": "Priority queues, retries, scheduling, distributed workers, DLQ"
+          }
+        ]
+      }
+    }
+  },
+  "languages": {
+    "name": "Programming Languages",
+    "modules": {
+      "foundation": {
+        "title": "Language Fundamentals",
+        "lessons": [
+          {
+            "id": "languages-101",
+            "title": "Programming Language Theory",
+            "topics": [
+              "syntax vs semantics",
+              "formal grammars",
+              "parsing",
+              "AST",
+              "compilation vs interpretation"
+            ]
+          },
+          {
+            "id": "languages-102",
+            "title": "Type Systems",
+            "topics": [
+              "static vs dynamic",
+              "strong vs weak",
+              "type inference",
+              "generics",
+              "variance",
+              "dependent types"
+            ]
+          },
+          {
+            "id": "languages-103",
+            "title": "Memory Management",
+            "topics": [
+              "manual",
+              "RAII",
+              "garbage collection",
+              "reference counting",
+              "ownership",
+              "borrow checker"
+            ]
+          },
+          {
+            "id": "languages-104",
+            "title": "Control Flow & Expressions",
+            "topics": [
+              "statements vs expressions",
+              "pattern matching",
+              "algebraic data types",
+              "exhaustiveness",
+              "tail calls"
+            ]
+          },
+          {
+            "id": "languages-105",
+            "title": "Concurrency Models",
+            "topics": [
+              "threads",
+              "async/await",
+              "actors",
+              "CSP",
+              "structured concurrency",
+              "virtual threads",
+              "green threads"
+            ]
+          },
+          {
+            "id": "languages-106",
+            "title": "Metaprogramming",
+            "topics": [
+              "macros",
+              "reflection",
+              "code generation",
+              "compile-time execution",
+              "template metaprogramming"
+            ]
+          }
+        ]
+      },
+      "functional": {
+        "title": "Functional Programming",
+        "lessons": [
+          {
+            "id": "languages-201",
+            "title": "Functional Core",
+            "topics": [
+              "pure functions",
+              "immutability",
+              "higher-order functions",
+              "currying",
+              "composition",
+              "point-free"
+            ]
+          },
+          {
+            "id": "languages-202",
+            "title": "Functors, Applicatives, Monads",
+            "topics": [
+              "category theory basics",
+              "functor laws",
+              "applicative",
+              "monad laws",
+              "do notation",
+              "monad transformers"
+            ]
+          },
+          {
+            "id": "languages-203",
+            "title": "Advanced FP Patterns",
+            "topics": [
+              "lenses",
+              "traversals",
+              "free monads",
+              "tagless final",
+              "effect systems",
+              "algebraic effects"
+            ]
+          },
+          {
+            "id": "languages-204",
+            "title": "FP in Practice",
+            "topics": [
+              "Haskell",
+              "Scala",
+              "F#",
+              "OCaml",
+              "Rust",
+              "TypeScript fp-ts",
+              "effect-ts",
+              "ZIO"
+            ]
+          },
+          {
+            "id": "languages-205",
+            "title": "Property-Based Testing",
+            "topics": [
+              "QuickCheck",
+              "generators",
+              "shrinking",
+              "state machine testing",
+              "model-based testing"
+            ]
+          }
+        ]
+      },
+      "systems": {
+        "title": "Systems Programming",
+        "lessons": [
+          {
+            "id": "languages-301",
+            "title": "Rust Deep Dive",
+            "topics": [
+              "ownership",
+              "borrowing",
+              "lifetimes",
+              "traits",
+              "generics",
+              "async",
+              "unsafe",
+              "FFI"
+            ]
+          },
+          {
+            "id": "languages-302",
+            "title": "C/C++ Modern",
+            "topics": [
+              "RAII",
+              "smart pointers",
+              "move semantics",
+              "templates",
+              "concepts",
+              "coroutines",
+              "modules"
+            ]
+          },
+          {
+            "id": "languages-303",
+            "title": "Zig & Emerging Systems Languages",
+            "topics": [
+              "comptime",
+              "allocators",
+              "error handling",
+              "cross-compilation",
+              "build system"
+            ]
+          },
+          {
+            "id": "languages-304",
+            "title": "Go Concurrency",
+            "topics": [
+              "goroutines",
+              "channels",
+              "select",
+              "sync primitives",
+              "context",
+              "runtime scheduler"
+            ]
+          }
+        ]
+      },
+      "dynamic": {
+        "title": "Dynamic Languages",
+        "lessons": [
+          {
+            "id": "languages-401",
+            "title": "TypeScript Advanced",
+            "topics": [
+              "conditional types",
+              "mapped types",
+              "template literals",
+              "inference",
+              "type-level programming"
+            ]
+          },
+          {
+            "id": "languages-402",
+            "title": "Python Internals",
+            "topics": [
+              "CPython",
+              "bytecode",
+              "GIL",
+              "asyncio",
+              "type hints",
+              "mypy",
+              "performance"
+            ]
+          },
+          {
+            "id": "languages-403",
+            "title": "JavaScript Engines",
+            "topics": [
+              "V8",
+              "SpiderMonkey",
+              "JIT",
+              "hidden classes",
+              "inline caching",
+              "WASM integration"
+            ]
+          }
+        ]
+      },
+      "compilers": {
+        "title": "Compilers & Runtime",
+        "lessons": [
+          {
+            "id": "languages-501",
+            "title": "Compiler Architecture",
+            "topics": [
+              "lexing",
+              "parsing",
+              "semantic analysis",
+              "IR",
+              "optimization",
+              "code generation",
+              "LLVM"
+            ]
+          },
+          {
+            "id": "languages-502",
+            "title": "Runtime Systems",
+            "topics": [
+              "GC algorithms",
+              "JIT compilation",
+              "tiered compilation",
+              "escape analysis",
+              "devirtualization"
+            ]
+          },
+          {
+            "id": "languages-503",
+            "title": "Language Implementation",
+            "topics": [
+              "interpreters",
+              "bytecode VM",
+              "AST walking",
+              "continuation passing",
+              "tail call optimization"
+            ]
+          }
+        ]
+      },
+      "capstone": {
+        "title": "Capstone Projects",
+        "lessons": [
+          {
+            "id": "languages-601",
+            "title": "Boss Battle: Build a Language",
+            "type": "boss",
+            "description": "Design and implement a statically-typed language with type inference"
+          },
+          {
+            "id": "languages-602",
+            "title": "Boss Battle: Compiler Optimization",
+            "type": "boss",
+            "description": "Implement SSA, loop optimization, vectorization in LLVM"
+          },
+          {
+            "id": "languages-603",
+            "title": "Boss Battle: Runtime System",
+            "type": "boss",
+            "description": "Build GC + JIT for dynamic language"
+          },
+          {
+            "id": "languages-701",
+            "title": "Project: TypeScript Library",
+            "type": "project",
+            "description": "Type-safe builder pattern with advanced type gymnastics"
+          },
+          {
+            "id": "languages-702",
+            "title": "Project: Rust Crate",
+            "type": "project",
+            "description": "Zero-cost abstraction library with proc macros"
+          }
+        ]
+      }
+    }
+  },
+  "genai": {
+    "name": "Generative AI & LLMs",
+    "modules": {
+      "foundation": {
+        "title": "Foundations of Generative AI",
+        "lessons": [
+          {
+            "id": "genai-101",
+            "title": "Deep Learning Refresher",
+            "topics": [
+              "neural networks",
+              "backpropagation",
+              "CNNs",
+              "RNNs",
+              "attention",
+              "transformers"
+            ]
+          },
+          {
+            "id": "genai-102",
+            "title": "Transformer Architecture",
+            "topics": [
+              "self-attention",
+              "multi-head",
+              "positional encoding",
+              "encoder-decoder",
+              "scaling laws"
+            ]
+          },
+          {
+            "id": "genai-103",
+            "title": "LLM Training Pipeline",
+            "topics": [
+              "pretraining",
+              "tokenization",
+              "data curation",
+              "scaling laws",
+              "compute optimal",
+              "checkpointing"
+            ]
+          },
+          {
+            "id": "genai-104",
+            "title": "Model Architectures",
+            "topics": [
+              "GPT",
+              "BERT",
+              "T5",
+              "LLaMA",
+              "Mixture of Experts",
+              "Retrieval-Augmented",
+              "State Space Models"
+            ]
+          },
+          {
+            "id": "genai-105",
+            "title": "Inference & Serving",
+            "topics": [
+              "KV cache",
+              "speculative decoding",
+              "continuous batching",
+              "PagedAttention",
+              "vLLM",
+              "TensorRT-LLM"
+            ]
+          },
+          {
+            "id": "genai-106",
+            "title": "Evaluation & Benchmarks",
+            "topics": [
+              "MMLU",
+              "HELM",
+              "HumanEval",
+              "MT-Bench",
+              "LMSYS Chatbot Arena",
+              "custom evals"
+            ]
+          }
+        ]
+      },
+      "prompt-engineering": {
+        "title": "Prompt Engineering & Applications",
+        "lessons": [
+          {
+            "id": "genai-201",
+            "title": "Prompt Engineering Fundamentals",
+            "topics": [
+              "zero-shot",
+              "few-shot",
+              "chain-of-thought",
+              "tree-of-thought",
+              "self-consistency",
+              "ReAct"
+            ]
+          },
+          {
+            "id": "genai-202",
+            "title": "Advanced Prompting",
+            "topics": [
+              "meta-prompting",
+              "prompt optimization",
+              "DSPy",
+              "soft prompts",
+              "prefix tuning",
+              "prompt templates"
+            ]
+          },
+          {
+            "id": "genai-203",
+            "title": "RAG (Retrieval-Augmented Generation)",
+            "topics": [
+              "embeddings",
+              "vector databases",
+              "chunking",
+              "hybrid search",
+              "reranking",
+              "long-context RAG",
+              "GraphRAG"
+            ]
+          },
+          {
+            "id": "genai-204",
+            "title": "Tool Use & Function Calling",
+            "topics": [
+              "OpenAI functions",
+              "LangChain tools",
+              "agents",
+              "planning",
+              "code execution",
+              "web search"
+            ]
+          },
+          {
+            "id": "genai-205",
+            "title": "Structured Output & Constraints",
+            "topics": [
+              "JSON mode",
+              "grammar-constrained",
+              "Outlines",
+              "guidance",
+              "instructor",
+              "Pydantic validation"
+            ]
+          },
+          {
+            "id": "genai-206",
+            "title": "Multimodal Models",
+            "topics": [
+              "CLIP",
+              "GPT-4V",
+              "Gemini",
+              "LLaVA",
+              "image generation",
+              "video understanding",
+              "audio"
+            ]
+          }
+        ]
+      },
+      "fine-tuning": {
+        "title": "Fine-Tuning & Customization",
+        "lessons": [
+          {
+            "id": "genai-301",
+            "title": "Supervised Fine-Tuning (SFT)",
+            "topics": [
+              "instruction tuning",
+              "chat templates",
+              "data formatting",
+              "LoRA/QLoRA",
+              "full fine-tuning",
+              "FSDP"
+            ]
+          },
+          {
+            "id": "genai-302",
+            "title": "Preference Alignment",
+            "topics": [
+              "RLHF",
+              "DPO",
+              "KTO",
+              "PPO",
+              "reward modeling",
+              "constitutional AI",
+              "RLAIF"
+            ]
+          },
+          {
+            "id": "genai-303",
+            "title": "Parameter-Efficient Fine-Tuning",
+            "topics": [
+              "LoRA",
+              "QLoRA",
+              "AdaLoRA",
+              "prefix tuning",
+              "prompt tuning",
+              "IA³",
+              "vera"
+            ]
+          },
+          {
+            "id": "genai-304",
+            "title": "Continual Learning",
+            "topics": [
+              "catastrophic forgetting",
+              "replay",
+              "regularization",
+              "parameter isolation",
+              "task arithmetic"
+            ]
+          },
+          {
+            "id": "genai-305",
+            "title": "Distillation & Quantization",
+            "topics": [
+              "knowledge distillation",
+              "GPTQ",
+              "AWQ",
+              "GGUF",
+              "EXL2",
+              "bitsandbytes",
+              "calibration"
+            ]
+          }
+        ]
+      },
+      "production": {
+        "title": "Production LLMs",
+        "lessons": [
+          {
+            "id": "genai-401",
+            "title": "LLM Operations (LLMOps)",
+            "topics": [
+              "model registry",
+              "experiment tracking",
+              "CI/CD for LLMs",
+              "canary deployment",
+              "A/B testing",
+              "monitoring"
+            ]
+          },
+          {
+            "id": "genai-402",
+            "title": "Guardrails & Safety",
+            "topics": [
+              "content filtering",
+              "PII detection",
+              "prompt injection defense",
+              "jailbreak prevention",
+              "NeMo Guardrails"
+            ]
+          },
+          {
+            "id": "genai-403",
+            "title": "Cost Optimization",
+            "topics": [
+              "model selection",
+              "caching",
+              "request batching",
+              "smaller models",
+              "distillation",
+              "routing"
+            ]
+          },
+          {
+            "id": "genai-404",
+            "title": "Privacy & Compliance",
+            "topics": [
+              "data privacy",
+              "federated learning",
+              "differential privacy",
+              "on-device inference",
+              "regulations"
+            ]
+          }
+        ]
+      },
+      "capstone": {
+        "title": "Capstone Projects",
+        "lessons": [
+          {
+            "id": "genai-501",
+            "title": "Boss Battle: Train a 7B Model",
+            "type": "boss",
+            "description": "End-to-end pretraining + SFT + DPO on custom dataset"
+          },
+          {
+            "id": "genai-502",
+            "title": "Boss Battle: Production RAG System",
+            "type": "boss",
+            "description": "Enterprise RAG with hybrid search, reranking, evaluation pipeline"
+          },
+          {
+            "id": "genai-503",
+            "title": "Boss Battle: Multimodal Assistant",
+            "type": "boss",
+            "description": "Vision-language model with tool use and memory"
+          },
+          {
+            "id": "genai-601",
+            "title": "Project: LLM Evaluation Framework",
+            "type": "project",
+            "description": "Automated eval with custom benchmarks and human alignment"
+          },
+          {
+            "id": "genai-602",
+            "title": "Project: Fine-Tuning Pipeline",
+            "type": "project",
+            "description": "Configurable LoRA/QLoRA training with experiment tracking"
+          },
+          {
+            "id": "genai-603",
+            "title": "Project: LLM Gateway",
+            "type": "project",
+            "description": "Unified API with routing, caching, guardrails, cost tracking"
+          }
+        ]
+      }
+    }
+  },
+  "agentic_ai": {
+    "name": "Agentic AI",
+    "modules": {
+      "foundation": {
+        "title": "Agent Fundamentals",
+        "lessons": [
+          {
+            "id": "agent-101",
+            "title": "Introduction to AI Agents",
+            "topics": [
+              "agent vs model",
+              "autonomous loops",
+              "perception-action",
+              "environment interaction"
+            ]
+          },
+          {
+            "id": "agent-102",
+            "title": "Agent Architectures: ReAct & Plan-and-Solve",
+            "topics": [
+              "ReAct pattern",
+              "thought-action-observation",
+              "Plan-and-Solve",
+              "reflection patterns"
+            ]
+          },
+          {
+            "id": "agent-103",
+            "title": "Tool Use & Function Calling",
+            "topics": [
+              "tool definition",
+              "schema validation",
+              "function execution",
+              "error handling in tools"
+            ]
+          },
+          {
+            "id": "agent-104",
+            "title": "Memory Systems for Agents",
+            "topics": [
+              "short-term memory",
+              "long-term vector memory",
+              "episodic memory",
+              "reflection memory"
+            ]
+          },
+          {
+            "id": "agent-105",
+            "title": "Planning & Decomposition",
+            "topics": [
+              "task decomposition",
+              "hierarchical planning",
+              "tree-of-thought",
+              "self-correction"
+            ]
+          },
+          {
+            "id": "agent-106",
+            "title": "Multi-Agent Coordination",
+            "topics": [
+              "agent communication",
+              "role-playing agents",
+              "hierarchical teams",
+              "consensus mechanisms"
+            ]
+          }
+        ]
+      },
+      "frameworks": {
+        "title": "Agent Frameworks & Tools",
+        "lessons": [
+          {
+            "id": "agent-201",
+            "title": "LangChain Agents & Tools",
+            "topics": [
+              "AgentExecutor",
+              "custom tools",
+              "structured chat agent",
+              "toolkit integration"
+            ]
+          },
+          {
+            "id": "agent-202",
+            "title": "LangGraph: Stateful Multi-Agent Workflows",
+            "topics": [
+              "state graphs",
+              "conditional edges",
+              "human-in-the-loop",
+              "checkpointing"
+            ]
+          },
+          {
+            "id": "agent-203",
+            "title": "AutoGen & Multi-Agent Conversations",
+            "topics": [
+              "ConversableAgent",
+              "group chat",
+              "user proxy",
+              "code execution"
+            ]
+          },
+          {
+            "id": "agent-204",
+            "title": "CrewAI: Role-Based Agent Teams",
+            "topics": [
+              "Crews",
+              "Agents",
+              "Tasks",
+              "process types: sequential vs hierarchical"
+            ]
+          },
+          {
+            "id": "agent-205",
+            "title": "Semantic Kernel Agents",
+            "topics": [
+              "plugins",
+              "planners",
+              "native functions",
+              "prompt functions"
+            ]
+          },
+          {
+            "id": "agent-206",
+            "title": "Web Browsing & Code Execution Agents",
+            "topics": [
+              "headless browser control",
+              "DOM tree parsing",
+              "sandbox code runners",
+              "safety guardrails"
+            ]
+          }
+        ]
+      },
+      "advanced": {
+        "title": "Production Agent Engineering",
+        "lessons": [
+          {
+            "id": "agent-301",
+            "title": "Agent Evaluation & Benchmarking",
+            "topics": [
+              "SWE-bench",
+              "AgentBench",
+              "trajectory evaluation",
+              "task completion metrics"
+            ]
+          },
+          {
+            "id": "agent-302",
+            "title": "Guardrails & Safety in Agent Systems",
+            "topics": [
+              "jailbreak defense",
+              "unauthorized tool use prevention",
+              "output sanitization",
+              "human approval workflows"
+            ]
+          },
+          {
+            "id": "agent-303",
+            "title": "Observability for Autonomous Agents",
+            "topics": [
+              "trace visualization",
+              "token cost per task",
+              "trajectory replay",
+              "Langfuse / Arize"
+            ]
+          },
+          {
+            "id": "agent-304",
+            "title": "Autonomous Coding Agents",
+            "topics": [
+              "repository understanding",
+              "test-driven generation",
+              "git operations",
+              "patch generation"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "test_design": {
+    "name": "Test Design & Architecture",
+    "modules": {
+      "foundation": {
+        "title": "Test Design Foundations",
+        "lessons": [
+          {
+            "id": "tdesign-101",
+            "title": "Black-Box Test Design Techniques",
+            "topics": [
+              "equivalence partitioning",
+              "boundary value analysis",
+              "decision table testing",
+              "state transition testing"
+            ]
+          },
+          {
+            "id": "tdesign-102",
+            "title": "White-Box Test Design Techniques",
+            "topics": [
+              "statement coverage",
+              "decision/branch coverage",
+              "condition/path coverage",
+              "data flow testing"
+            ]
+          },
+          {
+            "id": "tdesign-103",
+            "title": "Specification by Example & BDD",
+            "topics": [
+              "Gherkin syntax (Given-When-Then)",
+              "living documentation",
+              "Cucumber / Behave",
+              "ubiquitous language"
+            ]
+          },
+          {
+            "id": "tdesign-104",
+            "title": "Test Architecture in Microservices",
+            "topics": [
+              "consumer-driven contract testing (Pact)",
+              "service virtualization",
+              "end-to-end vs contract trade-offs",
+              "test data management"
+            ]
+          },
+          {
+            "id": "tdesign-105",
+            "title": "Chaos Engineering & Resilience Testing",
+            "topics": [
+              "Chaos Monkey principles",
+              "blast radius control",
+              "latency injection",
+              "network partition simulation"
+            ]
+          },
+          {
+            "id": "tdesign-106",
+            "title": "Quality Metrics & Test Strategy Governance",
+            "topics": [
+              "test strategy documents",
+              "DORA metrics relation to QA",
+              "defect escape rate",
+              "continuous quality culture"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "debugging": {
+    "name": "Debugging & Performance",
+    "modules": {
+      "foundation": {
+        "title": "Debugging Methodology & Tooling",
+        "lessons": [
+          {
+            "id": "debug-101",
+            "title": "Systematic Debugging Methodology",
+            "topics": [
+              "scientific method in debugging",
+              "hypothesis testing",
+              "binary search bug isolation",
+              "minimal reproducible examples"
+            ]
+          },
+          {
+            "id": "debug-102",
+            "title": "Interactive Debuggers: GDB, LLDB & Chrome DevTools",
+            "topics": [
+              "breakpoints & watchpoints",
+              "call stack analysis",
+              "memory inspection",
+              "conditional breakpoints"
+            ]
+          },
+          {
+            "id": "debug-103",
+            "title": "Log Analysis & Distributed Tracing",
+            "topics": [
+              "structured logging",
+              "correlation IDs",
+              "OpenTelemetry spans",
+              "log aggregation (ELK/Loki)"
+            ]
+          },
+          {
+            "id": "debug-104",
+            "title": "Memory Leak Detection & Heap Profiling",
+            "topics": [
+              "heap snapshots",
+              "memory retention trees",
+              "valgrind / AddressSanitizer",
+              "garbage collection tuning"
+            ]
+          },
+          {
+            "id": "debug-105",
+            "title": "Debugging Concurrency & Deadlocks",
+            "topics": [
+              "race conditions",
+              "ThreadSanitizer",
+              "deadlock detection",
+              "lock contention profiling"
+            ]
+          },
+          {
+            "id": "debug-106",
+            "title": "Linux Performance Profiling (perf & eBPF)",
+            "topics": [
+              "CPU profiling",
+              "flamegraphs",
+              "perf record/report",
+              "eBPF tracepoints"
+            ]
+          }
+        ]
+      },
+      "performance": {
+        "title": "Application Performance Optimization",
+        "lessons": [
+          {
+            "id": "debug-201",
+            "title": "Web Vitals & Frontend Performance",
+            "topics": [
+              "LCP, INP, CLS",
+              "bundle size optimization",
+              "code splitting",
+              "rendering performance"
+            ]
+          },
+          {
+            "id": "debug-202",
+            "title": "Database Query Optimization & EXPLAIN",
+            "topics": [
+              "query plan analysis",
+              "index optimization",
+              "N+1 query elimination",
+              "connection pool tuning"
+            ]
+          },
+          {
+            "id": "debug-203",
+            "title": "Production Incident Management & Postmortems",
+            "topics": [
+              "triage & mitigation",
+              "SEV levels",
+              "blameless postmortems",
+              "root cause analysis (5 Whys)"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "testing": {
+    "name": "Software Testing & QA",
+    "modules": {
+      "foundation": {
+        "title": "Testing Foundations",
+        "lessons": [
+          {
+            "id": "test-101",
+            "title": "Software Testing Principles & Test Pyramid",
+            "topics": [
+              "unit vs integration vs E2E",
+              "test pyramid",
+              "cost of bugs",
+              "verification vs validation"
+            ]
+          },
+          {
+            "id": "test-102",
+            "title": "Unit Testing Fundamentals",
+            "topics": [
+              "AAA pattern (Arrange-Act-Assert)",
+              "test isolation",
+              "assertions",
+              "test runners (Vitest/Jest)"
+            ]
+          },
+          {
+            "id": "test-103",
+            "title": "Test Doubles: Mocks, Stubs, Spies, Fakes",
+            "topics": [
+              "mocks vs stubs",
+              "spies",
+              "dummy objects",
+              "fakes in-memory implementations"
+            ]
+          },
+          {
+            "id": "test-104",
+            "title": "Test-Driven Development (TDD) Workflow",
+            "topics": [
+              "Red-Green-Refactor",
+              "baby steps",
+              "emergent design",
+              "TDD anti-patterns"
+            ]
+          },
+          {
+            "id": "test-105",
+            "title": "Code Coverage & Quality Metrics",
+            "topics": [
+              "line coverage",
+              "branch coverage",
+              "mutation testing",
+              "meaningful coverage"
+            ]
+          },
+          {
+            "id": "test-106",
+            "title": "Integration Testing Strategies",
+            "topics": [
+              "API contract tests",
+              "database integration testing",
+              "testcontainers",
+              "wiremock"
+            ]
+          }
+        ]
+      },
+      "advanced_testing": {
+        "title": "Modern QA & End-to-End Testing",
+        "lessons": [
+          {
+            "id": "test-201",
+            "title": "End-to-End Testing with Playwright",
+            "topics": [
+              "page object model",
+              "locators & assertions",
+              "network mocking",
+              "visual regression"
+            ]
+          },
+          {
+            "id": "test-202",
+            "title": "Property-Based Testing",
+            "topics": [
+              "hypothesis testing",
+              "fast-check / proptest",
+              "shrinking failures",
+              "invariant discovery"
+            ]
+          },
+          {
+            "id": "test-203",
+            "title": "API Testing & Performance Testing",
+            "topics": [
+              "REST/GraphQL testing",
+              "k6 load testing",
+              "stress testing",
+              "latency percentiles"
+            ]
+          },
+          {
+            "id": "test-204",
+            "title": "Continuous Testing in CI/CD",
+            "topics": [
+              "test parallelization",
+              "flaky test detection",
+              "test reporting",
+              "gated deployments"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

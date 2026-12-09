@@ -1,0 +1,34 @@
+{
+  "test-design": {
+    "name": "Test Design & Architecture",
+    "modules": {
+      "foundation": {
+        "title": "Test Architecture Foundations",
+        "lessons": [
+          { "id": "test-design-101", "title": "Test Strategy & Architecture", "topics": ["test strategy vs plan", "architecture decisions", "quality attributes", "risk-based architecture"] },
+          { "id": "test-design-102", "title": "Testability by Design", "topics": ["dependency injection", "ports & adapters", "pure functions", "seams", "architecture for testability"] },
+          { "id": "test-design-103", "title": "Test Doubles Architecture", "topics": ["fake vs mock vs stub", "contract tests for doubles", "test double lifecycle", "shared test infrastructure"] },
+          { "id": "test-design-104", "title": "Test Data Architecture", "topics": ["builders", "object mothers", "fixture libraries", "database seeding", "data generation", "anonymization"] }
+        ]
+      },
+      "patterns": {
+        "title": "Test Design Patterns",
+        "lessons": [
+          { "id": "test-design-201", "title": "Page Object & Screenplay", "topics": ["page objects", "screenplay pattern", "journey tests", "fluent builders", "composition over inheritance"] },
+          { "id": "test-design-202", "title": "Arrange-Act-Assert at Scale", "topics": ["given-when-then", "test fixtures", "auto-fixture", "test data builders", "scenario outlines"] },
+          { "id": "test-design-203", "title": "Property-Based Test Design", "topics": ["model-based testing", "state machine models", "invariant discovery", "generator composition"] },
+          { "id": "test-design-204", "title": "Contract Test Architecture", "topics": ["provider vs consumer", "pact broker", "versioning", "verification", "can-i-deploy"] }
+        ]
+      },
+      "automation": {
+        "title": "Test Automation Architecture",
+        "lessons": [
+          { "id": "test-design-301", "title": "Test Automation Framework", "topics": ["framework layers", "driver abstraction", "configuration", "reporting", "parallel execution", "retry logic"] },
+          { "id": "test-design-302", "title": "CI/CD Integration", "topics": ["pipeline design", "test stages", "quality gates", "artifact management", "environment provisioning"] },
+          { "id": "test-design-303", "title": "Test Environment Management", "topics": ["ephemeral environments", "testcontainers", "kubernetes namespaces", "service virtualization", "data seeding"] },
+          { "id": "test-design-304", "title": "Flaky Test Management", "topics": ["detection algorithms", "quarantine pipeline", "root cause analysis", "prevention patterns", "auto-healing"] }
+        ]
+      }
+    }
+  }
+}

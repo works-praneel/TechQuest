@@ -1,0 +1,7 @@
+{
+  "merkle patricia tries": "Ethereum uses Merkle Patricia Trie for state, storage, receipts. Combines Merkle tree (verification) with Patricia trie (key-value storage). Enables efficient proofs.",
+  "state trees": "Global state trie maps addresses to account state (nonce, balance, storageRoot, codeHash). Storage tries per contract. Enables light client verification.",
+  "receipt trees": "Transaction receipts stored in trie. Contains logs, status, gas used, bloom filter. Enables efficient event querying and light client verification.",
+  "block headers": "Block header: parentHash, ommersHash, beneficiary, stateRoot, transactionsRoot, receiptsRoot, logsBloom, difficulty, number, gasLimit, gasUsed, timestamp, extraData, mixHash, nonce.",
+  "light client verification": "Light clients verify block headers only. Use Merkle proofs to verify state, storage, receipts. Trust-minimized access without full node."
+}

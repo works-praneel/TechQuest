@@ -1,0 +1,47 @@
+{
+  "blockchain": {
+    "modules": {}
+  },
+  "iot": {
+    "modules": {}
+  },
+  "cybersecurity": {
+    "modules": {}
+  },
+  "devops": {
+    "modules": {}
+  },
+  "agile": {
+    "modules": {}
+  },
+  "dsa": {
+    "modules": {}
+  },
+  "oops": {
+    "modules": {}
+  },
+  "networks": {
+    "modules": {}
+  },
+  "system-design": {
+    "modules": {}
+  },
+  "languages": {
+    "modules": {}
+  },
+  "genai": {
+    "modules": {}
+  },
+  "agentic-ai": {
+    "modules": {}
+  },
+  "testing": {
+    "modules": {}
+  },
+  "debugging": {
+    "modules": {}
+  },
+  "test-design": {
+    "modules": {}
+  }
+}

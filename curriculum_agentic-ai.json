@@ -1,0 +1,38 @@
+{
+  "agentic-ai": {
+    "name": "Agentic AI",
+    "modules": {
+      "foundation": {
+        "title": "Agent Foundations",
+        "lessons": [
+          { "id": "agentic-ai-101", "title": "What are AI Agents?", "topics": ["autonomy", "goal-directed", "environment", "perception", "action", "learning"] },
+          { "id": "agentic-ai-102", "title": "Agent Architectures", "topics": ["ReAct", "Plan-and-Execute", "Reflexion", "Self-Ask", "Tree of Thoughts", "Language Agent Tree Search"] },
+          { "id": "agentic-ai-103", "title": "Memory Systems", "topics": ["short-term", "long-term", "episodic", "semantic", "procedural", "vector memory", "knowledge graphs"] },
+          { "id": "agentic-ai-104", "title": "Tool Use & Function Calling", "topics": ["API integration", "code execution", "web browsing", "file operations", "database queries", "sandboxing"] },
+          { "id": "agentic-ai-105", "title": "Planning & Reasoning", "topics": ["task decomposition", "hierarchical planning", "MCTS", "beam search", "self-reflection", "critique"] },
+          { "id": "agentic-ai-106", "title": "Evaluation & Benchmarks", "topics": ["AgentBench", "WebShop", "ALFWorld", "SWE-bench", "τ-bench", "custom evals"] }
+        ]
+      },
+      "frameworks": {
+        "title": "Agent Frameworks",
+        "lessons": [
+          { "id": "agentic-ai-201", "title": "LangChain & LangGraph", "topics": ["chains", "agents", "tools", "memory", "LangGraph", "state machines", "human-in-the-loop"] },
+          { "id": "agentic-ai-202", "title": "AutoGen & Multi-Agent", "topics": ["conversable agents", "group chat", "nested chat", "agent alignment", "code execution", "teachable agents"] },
+          { "id": "agentic-ai-203", "title": "CrewAI & Role-Based Agents", "topics": ["crews", "tasks", "roles", "processes", "delegation", "collaboration", "hierarchical"] },
+          { "id": "agentic-ai-204", "title": "Semantic Kernel & Planners", "topics": ["planners", "skills", "memories", "connectors", "native functions", "prompt templates"] },
+          { "id": "agentic-ai-205", "title": "Custom Framework Design", "topics": ["agent loop", "state management", "event sourcing", "observability", "testing", "deployment"] }
+        ]
+      },
+      "advanced": {
+        "title": "Advanced Agent Topics",
+        "lessons": [
+          { "id": "agentic-ai-301", "title": "Multi-Agent Systems", "topics": ["cooperation", "competition", "negotiation", "consensus", "swarm intelligence", "emergent behavior"] },
+          { "id": "agentic-ai-302", "title": "Agent Communication Protocols", "topics": ["A2A", "MCP", "agent discovery", "capability negotiation", "secure communication"] },
+          { "id": "agentic-ai-303", "title": "Long-Running Agents", "topics": ["persistence", "checkpointing", "human-in-the-loop", "approval workflows", "timeouts", "recovery"] },
+          { "id": "agentic-ai-304", "title": "Agent Safety & Alignment", "topics": ["constitutional AI", "reward modeling", "interpretability", "oversight", "corrigibility", "sandboxing"] },
+          { "id": "agentic-ai-305", "title": "Agents for Code Generation", "topics": ["SWE-bench", "repository understanding", "test generation", "refactoring", "migration", "code review"] }
+        ]
+      }
+    }
+  }
+}

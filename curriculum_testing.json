@@ -1,0 +1,39 @@
+{
+  "testing": {
+    "name": "Software Testing & QA",
+    "modules": {
+      "foundation": {
+        "title": "Testing Foundations",
+        "lessons": [
+          { "id": "testing-101", "title": "Testing Principles", "topics": ["testing pyramid", "test levels", "test types", "risk-based testing", "testability", "quality attributes"] },
+          { "id": "testing-102", "title": "Unit Testing Mastery", "topics": ["AAA pattern", "test doubles", "mocks vs stubs", "parameterized tests", "property-based testing", "mutation testing"] },
+          { "id": "testing-103", "title": "Integration Testing", "topics": ["testcontainers", "contract testing", "database testing", "API testing", "message queue testing"] },
+          { "id": "testing-104", "title": "Test-Driven Development", "topics": ["red-green-refactor", "TDD cycles", "outside-in vs inside-out", "London vs Chicago school", "legacy code"] },
+          { "id": "testing-105", "title": "Behavior-Driven Development", "topics": ["Gherkin", "Cucumber", "SpecFlow", "living documentation", "three amigos", "example mapping"] },
+          { "id": "testing-106", "title": "Testing in CI/CD", "topics": ["pipeline stages", "flaky tests", "parallel execution", "test reporting", "quality gates", "deployment blocking"] }
+        ]
+      },
+      "web": {
+        "title": "Web & API Testing",
+        "lessons": [
+          { "id": "testing-201", "title": "Playwright Deep Dive", "topics": ["selectors", "auto-waiting", "trace viewer", "visual testing", "API testing", "authentication", "parallelism"] },
+          { "id": "testing-202", "title": "Cypress & Modern E2E", "topics": ["architecture", "time travel", "stubbing", "component testing", "experimental features"] },
+          { "id": "testing-203", "title": "API Testing Strategies", "topics": ["REST", "GraphQL", "gRPC", "contract testing", "Pact", "schemathesis", "property-based API testing"] },
+          { "id": "testing-204", "title": "Visual Regression Testing", "topics": ["pixel comparison", "DOM comparison", "AI-powered", "Storybook", "Chromatic", "Percy", "Applitools"] },
+          { "id": "testing-205", "title": "Performance Testing", "topics": ["k6", "JMeter", "Locust", "load testing", "stress testing", "soak testing", "spike testing", "thresholds"] }
+        ]
+      },
+      "advanced": {
+        "title": "Advanced Testing",
+        "lessons": [
+          { "id": "testing-301", "title": "Property-Based Testing", "topics": ["QuickCheck", "hypothesis", "fast-check", "generators", "shrinking", "state machine testing"] },
+          { "id": "testing-302", "title": "Mutation Testing", "topics": ["Stryker", "PIT", "mutants", "equivalent mutants", "survival rate", "integration in CI"] },
+          { "id": "testing-303", "title": "Contract Testing", "topics": ["consumer-driven", "provider-driven", "Pact", "Spring Cloud Contract", "bidirectional", "versioning"] },
+          { "id": "testing-304", "title": "Chaos Testing", "topics": ["failure injection", "LitmusChaos", "Chaos Mesh", "game days", "resilience validation"] },
+          { "id": "testing-305", "title": "Security Testing", "topics": ["SAST", "DAST", "IAST", "SCA", "secrets scanning", "dependency scanning", "penetration testing"] },
+          { "id": "testing-306", "title": "Accessibility Testing", "topics": ["WCAG", "axe-core", "Lighthouse", "automated a11y", "manual testing", "screen readers"] }
+        ]
+      }
+    }
+  }
+}

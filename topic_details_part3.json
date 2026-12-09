@@ -1,0 +1,12 @@
+{
+  "pow vs pos": "PoW secures through computational work. PoS secures through economic stake. PoS more energy-efficient, enables slashing, faster finality. Ethereum transitioned in 2022 (The Merge).",
+  "delegated pos": "DPoS uses elected delegates to produce blocks. Token holders vote for delegates. Higher throughput but more centralized. Used by EOS, Tron, BSC.",
+  "proof of authority": "PoA uses known, permissioned validators. High throughput, low latency. Suitable for private/consortium chains. No economic stake required.",
+  "finality": "Finality means a transaction cannot be reverted. Probabilistic finality (PoW): more confirmations = more certain. Deterministic finality (PoS): immediate after checkpoint.",
+  "fork choice rules": "Rules for choosing canonical chain. Bitcoin: longest chain (most work). Ethereum PoS: LMD-GHOST (latest message driven). Critical for consensus safety.",
+  "elliptic curve cryptography": "ECC uses elliptic curves over finite fields. secp256k1 (Bitcoin/Ethereum) and secp256r1 (WebAuthn). Smaller keys than RSA for equivalent security.",
+  "digital signatures": "ECDSA signatures prove ownership without revealing private key. Components: r, s, v (recovery). Used for transaction authentication and message signing.",
+  "hash functions": "Cryptographic hash functions: SHA-256 (Bitcoin), Keccak-256 (Ethereum), BLAKE2/3. Properties: deterministic, fast, preimage-resistant, collision-resistant, avalanche effect.",
+  "key derivation": "BIP32: hierarchical deterministic wallets from seed. BIP39: mnemonic phrases (12-24 words). BIP44: multi-account, multi-coin structure. Enables backup and recovery.",
+  "bip32/39/44": "BIP32: HD wallet derivation paths (m/44'/60'/0'/0/0). BIP39: seed phrase generation. BIP44: standard derivation for multi-coin wallets. Industry standard for wallets."
+}

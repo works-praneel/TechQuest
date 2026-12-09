@@ -1,7 +1,6 @@
 import React from 'react';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
-import { Input } from '@/components/ui/Input';
 
 export const SettingsPage: React.FC = () => {
   return (

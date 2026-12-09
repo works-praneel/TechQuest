@@ -2,6 +2,7 @@ import { Menu, Bell, Search, Moon, Sun, LogOut, ChevronDown, Settings, User } fr
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
+import type { User as UserType } from '@techquest/shared';
 
 export function TopBar({ onMenuClick }: { onMenuClick: () => void }) {
   const [showNotifications, setShowNotifications] = useState(false);
@@ -97,7 +98,7 @@ function NotificationsBell({ showNotifications, setShowNotifications }: { showNo
   );
 }
 
-function UserMenu({ user, showUserMenu, setShowUserMenu, onLogout }: { user: any; showUserMenu: boolean; setShowUserMenu: (v: boolean) => void; onLogout: () => void }) {
+function UserMenu({ user, showUserMenu, setShowUserMenu, onLogout }: { user: UserType | null; showUserMenu: boolean; setShowUserMenu: (v: boolean) => void; onLogout: () => void }) {
   return (
     <div className="relative">
       <button

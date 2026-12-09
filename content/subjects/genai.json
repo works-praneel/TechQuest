@@ -1,0 +1,1281 @@
+{
+  "id": "genai",
+  "name": "Generative AI & LLMs",
+  "version": "1.0.0",
+  "description": "Build with LLMs, master prompt engineering, RAG, and fine-tuning",
+  "icon": "🤖",
+  "color": "from-pink-500 to-rose-600",
+  "estimated_hours": 70,
+  "difficulty": "Advanced",
+  "tags": [
+    "llms",
+    "prompt-engineering",
+    "rag",
+    "fine-tuning",
+    "langchain",
+    "vector-databases"
+  ],
+  "prerequisites": [
+    "python-basics"
+  ],
+  "nodes": [
+    {
+      "id": "genai-101",
+      "title": "LLM Fundamentals - Module 101",
+      "type": "lesson",
+      "description": "Learn llm fundamentals concepts and techniques",
+      "xp_reward": 106,
+      "currency_rewards": {
+        "xp": 106,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 46,
+      "difficulty": 1,
+      "prerequisites": [],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/genai-101.md"
+      },
+      "tags": [
+        "llm-fundamentals"
+      ],
+      "position": {
+        "x": 250,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "genai-102",
+      "title": "LLM Fundamentals - Module 102",
+      "type": "lesson",
+      "description": "Learn llm fundamentals concepts and techniques",
+      "xp_reward": 143,
+      "currency_rewards": {
+        "xp": 143,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 36,
+      "difficulty": 1,
+      "prerequisites": [
+        "genai-101"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/genai-102.md"
+      },
+      "tags": [
+        "llm-fundamentals"
+      ],
+      "position": {
+        "x": 400,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "genai-103",
+      "title": "LLM Fundamentals - Module 103",
+      "type": "lesson",
+      "description": "Learn llm fundamentals concepts and techniques",
+      "xp_reward": 126,
+      "currency_rewards": {
+        "xp": 126,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 35,
+      "difficulty": 1,
+      "prerequisites": [
+        "genai-102"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/genai-103.md"
+      },
+      "tags": [
+        "llm-fundamentals"
+      ],
+      "position": {
+        "x": 550,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "genai-104",
+      "title": "LLM Fundamentals - Module 104",
+      "type": "lesson",
+      "description": "Learn llm fundamentals concepts and techniques",
+      "xp_reward": 132,
+      "currency_rewards": {
+        "xp": 132,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 35,
+      "difficulty": 1,
+      "prerequisites": [
+        "genai-103"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/genai-104.md"
+      },
+      "tags": [
+        "llm-fundamentals"
+      ],
+      "position": {
+        "x": 700,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "genai-105",
+      "title": "LLM Fundamentals - Module 105",
+      "type": "lesson",
+      "description": "Learn llm fundamentals concepts and techniques",
+      "xp_reward": 124,
+      "currency_rewards": {
+        "xp": 124,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 52,
+      "difficulty": 1,
+      "prerequisites": [
+        "genai-104"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/genai-105.md"
+      },
+      "tags": [
+        "llm-fundamentals"
+      ],
+      "position": {
+        "x": 850,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "genai-106",
+      "title": "LLM Fundamentals - Module 106",
+      "type": "lesson",
+      "description": "Learn llm fundamentals concepts and techniques",
+      "xp_reward": 141,
+      "currency_rewards": {
+        "xp": 141,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 45,
+      "difficulty": 1,
+      "prerequisites": [
+        "genai-105"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/genai-106.md"
+      },
+      "tags": [
+        "llm-fundamentals"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "prompt-201",
+      "title": "Prompt Engineering - Module 201",
+      "type": "lesson",
+      "description": "Learn prompt engineering concepts and techniques",
+      "xp_reward": 144,
+      "currency_rewards": {
+        "xp": 144,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 48,
+      "difficulty": 1,
+      "prerequisites": [
+        "genai-106"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/prompt-201.md"
+      },
+      "tags": [
+        "prompt-engineering"
+      ],
+      "position": {
+        "x": 250,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "prompt-202",
+      "title": "Prompt Engineering - Module 202",
+      "type": "lesson",
+      "description": "Learn prompt engineering concepts and techniques",
+      "xp_reward": 142,
+      "currency_rewards": {
+        "xp": 142,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 48,
+      "difficulty": 1,
+      "prerequisites": [
+        "prompt-201"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/prompt-202.md"
+      },
+      "tags": [
+        "prompt-engineering"
+      ],
+      "position": {
+        "x": 400,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "prompt-203",
+      "title": "Prompt Engineering - Module 203",
+      "type": "lesson",
+      "description": "Learn prompt engineering concepts and techniques",
+      "xp_reward": 138,
+      "currency_rewards": {
+        "xp": 138,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 55,
+      "difficulty": 1,
+      "prerequisites": [
+        "prompt-202"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/prompt-203.md"
+      },
+      "tags": [
+        "prompt-engineering"
+      ],
+      "position": {
+        "x": 550,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "prompt-204",
+      "title": "Prompt Engineering - Module 204",
+      "type": "lesson",
+      "description": "Learn prompt engineering concepts and techniques",
+      "xp_reward": 122,
+      "currency_rewards": {
+        "xp": 122,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 38,
+      "difficulty": 1,
+      "prerequisites": [
+        "prompt-203"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/prompt-204.md"
+      },
+      "tags": [
+        "prompt-engineering"
+      ],
+      "position": {
+        "x": 700,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "prompt-205",
+      "title": "Prompt Engineering - Module 205",
+      "type": "lesson",
+      "description": "Learn prompt engineering concepts and techniques",
+      "xp_reward": 101,
+      "currency_rewards": {
+        "xp": 101,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 50,
+      "difficulty": 1,
+      "prerequisites": [
+        "prompt-204"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/prompt-205.md"
+      },
+      "tags": [
+        "prompt-engineering"
+      ],
+      "position": {
+        "x": 850,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "prompt-206",
+      "title": "Prompt Engineering - Module 206",
+      "type": "lesson",
+      "description": "Learn prompt engineering concepts and techniques",
+      "xp_reward": 123,
+      "currency_rewards": {
+        "xp": 123,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 33,
+      "difficulty": 1,
+      "prerequisites": [
+        "prompt-205"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/prompt-206.md"
+      },
+      "tags": [
+        "prompt-engineering"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "rag-301",
+      "title": "RAG & Vector Databases - Module 301",
+      "type": "lesson",
+      "description": "Learn rag & vector databases concepts and techniques",
+      "xp_reward": 122,
+      "currency_rewards": {
+        "xp": 122,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 43,
+      "difficulty": 1,
+      "prerequisites": [
+        "prompt-206"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/rag-301.md"
+      },
+      "tags": [
+        "rag-&-vector-databases"
+      ],
+      "position": {
+        "x": 250,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "rag-302",
+      "title": "RAG & Vector Databases - Module 302",
+      "type": "lesson",
+      "description": "Learn rag & vector databases concepts and techniques",
+      "xp_reward": 130,
+      "currency_rewards": {
+        "xp": 130,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 56,
+      "difficulty": 1,
+      "prerequisites": [
+        "rag-301"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/rag-302.md"
+      },
+      "tags": [
+        "rag-&-vector-databases"
+      ],
+      "position": {
+        "x": 400,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "rag-303",
+      "title": "RAG & Vector Databases - Module 303",
+      "type": "lesson",
+      "description": "Learn rag & vector databases concepts and techniques",
+      "xp_reward": 149,
+      "currency_rewards": {
+        "xp": 149,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 31,
+      "difficulty": 1,
+      "prerequisites": [
+        "rag-302"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/rag-303.md"
+      },
+      "tags": [
+        "rag-&-vector-databases"
+      ],
+      "position": {
+        "x": 550,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "rag-304",
+      "title": "RAG & Vector Databases - Module 304",
+      "type": "lesson",
+      "description": "Learn rag & vector databases concepts and techniques",
+      "xp_reward": 112,
+      "currency_rewards": {
+        "xp": 112,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 42,
+      "difficulty": 1,
+      "prerequisites": [
+        "rag-303"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/rag-304.md"
+      },
+      "tags": [
+        "rag-&-vector-databases"
+      ],
+      "position": {
+        "x": 700,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "rag-305",
+      "title": "RAG & Vector Databases - Module 305",
+      "type": "lesson",
+      "description": "Learn rag & vector databases concepts and techniques",
+      "xp_reward": 101,
+      "currency_rewards": {
+        "xp": 101,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 43,
+      "difficulty": 1,
+      "prerequisites": [
+        "rag-304"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/rag-305.md"
+      },
+      "tags": [
+        "rag-&-vector-databases"
+      ],
+      "position": {
+        "x": 850,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "rag-306",
+      "title": "RAG & Vector Databases - Module 306",
+      "type": "lesson",
+      "description": "Learn rag & vector databases concepts and techniques",
+      "xp_reward": 137,
+      "currency_rewards": {
+        "xp": 137,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 47,
+      "difficulty": 1,
+      "prerequisites": [
+        "rag-305"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/rag-306.md"
+      },
+      "tags": [
+        "rag-&-vector-databases"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "rag-307",
+      "title": "RAG & Vector Databases - Module 307",
+      "type": "lesson",
+      "description": "Learn rag & vector databases concepts and techniques",
+      "xp_reward": 109,
+      "currency_rewards": {
+        "xp": 109,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 31,
+      "difficulty": 1,
+      "prerequisites": [
+        "rag-306"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/rag-307.md"
+      },
+      "tags": [
+        "rag-&-vector-databases"
+      ],
+      "position": {
+        "x": 1150,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "rag-308",
+      "title": "RAG & Vector Databases - Module 308",
+      "type": "lesson",
+      "description": "Learn rag & vector databases concepts and techniques",
+      "xp_reward": 101,
+      "currency_rewards": {
+        "xp": 101,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 41,
+      "difficulty": 1,
+      "prerequisites": [
+        "rag-307"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/rag-308.md"
+      },
+      "tags": [
+        "rag-&-vector-databases"
+      ],
+      "position": {
+        "x": 1300,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "agents-401",
+      "title": "AI Agents - Module 401",
+      "type": "lesson",
+      "description": "Learn ai agents concepts and techniques",
+      "xp_reward": 103,
+      "currency_rewards": {
+        "xp": 103,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 46,
+      "difficulty": 1,
+      "prerequisites": [
+        "rag-308"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/agents-401.md"
+      },
+      "tags": [
+        "ai-agents"
+      ],
+      "position": {
+        "x": 250,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "agents-402",
+      "title": "AI Agents - Module 402",
+      "type": "lesson",
+      "description": "Learn ai agents concepts and techniques",
+      "xp_reward": 113,
+      "currency_rewards": {
+        "xp": 113,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 48,
+      "difficulty": 1,
+      "prerequisites": [
+        "agents-401"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/agents-402.md"
+      },
+      "tags": [
+        "ai-agents"
+      ],
+      "position": {
+        "x": 400,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "agents-403",
+      "title": "AI Agents - Module 403",
+      "type": "lesson",
+      "description": "Learn ai agents concepts and techniques",
+      "xp_reward": 149,
+      "currency_rewards": {
+        "xp": 149,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 35,
+      "difficulty": 1,
+      "prerequisites": [
+        "agents-402"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/agents-403.md"
+      },
+      "tags": [
+        "ai-agents"
+      ],
+      "position": {
+        "x": 550,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "agents-404",
+      "title": "AI Agents - Module 404",
+      "type": "lesson",
+      "description": "Learn ai agents concepts and techniques",
+      "xp_reward": 125,
+      "currency_rewards": {
+        "xp": 125,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 54,
+      "difficulty": 1,
+      "prerequisites": [
+        "agents-403"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/agents-404.md"
+      },
+      "tags": [
+        "ai-agents"
+      ],
+      "position": {
+        "x": 700,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "agents-405",
+      "title": "AI Agents - Module 405",
+      "type": "lesson",
+      "description": "Learn ai agents concepts and techniques",
+      "xp_reward": 148,
+      "currency_rewards": {
+        "xp": 148,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 35,
+      "difficulty": 1,
+      "prerequisites": [
+        "agents-404"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/agents-405.md"
+      },
+      "tags": [
+        "ai-agents"
+      ],
+      "position": {
+        "x": 850,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "agents-406",
+      "title": "AI Agents - Module 406",
+      "type": "lesson",
+      "description": "Learn ai agents concepts and techniques",
+      "xp_reward": 124,
+      "currency_rewards": {
+        "xp": 124,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 48,
+      "difficulty": 1,
+      "prerequisites": [
+        "agents-405"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/agents-406.md"
+      },
+      "tags": [
+        "ai-agents"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "agents-407",
+      "title": "AI Agents - Module 407",
+      "type": "lesson",
+      "description": "Learn ai agents concepts and techniques",
+      "xp_reward": 141,
+      "currency_rewards": {
+        "xp": 141,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 50,
+      "difficulty": 1,
+      "prerequisites": [
+        "agents-406"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/agents-407.md"
+      },
+      "tags": [
+        "ai-agents"
+      ],
+      "position": {
+        "x": 1150,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "agents-408",
+      "title": "AI Agents - Module 408",
+      "type": "lesson",
+      "description": "Learn ai agents concepts and techniques",
+      "xp_reward": 133,
+      "currency_rewards": {
+        "xp": 133,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 55,
+      "difficulty": 1,
+      "prerequisites": [
+        "agents-407"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/agents-408.md"
+      },
+      "tags": [
+        "ai-agents"
+      ],
+      "position": {
+        "x": 1300,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "ft-501",
+      "title": "Fine-tuning & Training - Module 501",
+      "type": "lesson",
+      "description": "Learn fine-tuning & training concepts and techniques",
+      "xp_reward": 145,
+      "currency_rewards": {
+        "xp": 145,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 45,
+      "difficulty": 1,
+      "prerequisites": [
+        "agents-408"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/ft-501.md"
+      },
+      "tags": [
+        "fine-tuning-&-training"
+      ],
+      "position": {
+        "x": 250,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "ft-502",
+      "title": "Fine-tuning & Training - Module 502",
+      "type": "lesson",
+      "description": "Learn fine-tuning & training concepts and techniques",
+      "xp_reward": 147,
+      "currency_rewards": {
+        "xp": 147,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 47,
+      "difficulty": 1,
+      "prerequisites": [
+        "ft-501"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/ft-502.md"
+      },
+      "tags": [
+        "fine-tuning-&-training"
+      ],
+      "position": {
+        "x": 400,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "ft-503",
+      "title": "Fine-tuning & Training - Module 503",
+      "type": "lesson",
+      "description": "Learn fine-tuning & training concepts and techniques",
+      "xp_reward": 127,
+      "currency_rewards": {
+        "xp": 127,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 57,
+      "difficulty": 1,
+      "prerequisites": [
+        "ft-502"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/ft-503.md"
+      },
+      "tags": [
+        "fine-tuning-&-training"
+      ],
+      "position": {
+        "x": 550,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "ft-504",
+      "title": "Fine-tuning & Training - Module 504",
+      "type": "lesson",
+      "description": "Learn fine-tuning & training concepts and techniques",
+      "xp_reward": 141,
+      "currency_rewards": {
+        "xp": 141,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 48,
+      "difficulty": 1,
+      "prerequisites": [
+        "ft-503"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/ft-504.md"
+      },
+      "tags": [
+        "fine-tuning-&-training"
+      ],
+      "position": {
+        "x": 700,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "ft-505",
+      "title": "Fine-tuning & Training - Module 505",
+      "type": "lesson",
+      "description": "Learn fine-tuning & training concepts and techniques",
+      "xp_reward": 146,
+      "currency_rewards": {
+        "xp": 146,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 41,
+      "difficulty": 1,
+      "prerequisites": [
+        "ft-504"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/ft-505.md"
+      },
+      "tags": [
+        "fine-tuning-&-training"
+      ],
+      "position": {
+        "x": 850,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "ft-506",
+      "title": "Fine-tuning & Training - Module 506",
+      "type": "lesson",
+      "description": "Learn fine-tuning & training concepts and techniques",
+      "xp_reward": 146,
+      "currency_rewards": {
+        "xp": 146,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 41,
+      "difficulty": 1,
+      "prerequisites": [
+        "ft-505"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/ft-506.md"
+      },
+      "tags": [
+        "fine-tuning-&-training"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "prod-601",
+      "title": "Production LLMs - Module 601",
+      "type": "lesson",
+      "description": "Learn production llms concepts and techniques",
+      "xp_reward": 102,
+      "currency_rewards": {
+        "xp": 102,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 40,
+      "difficulty": 1,
+      "prerequisites": [
+        "ft-506"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/prod-601.md"
+      },
+      "tags": [
+        "production-llms"
+      ],
+      "position": {
+        "x": 250,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "prod-602",
+      "title": "Production LLMs - Module 602",
+      "type": "lesson",
+      "description": "Learn production llms concepts and techniques",
+      "xp_reward": 123,
+      "currency_rewards": {
+        "xp": 123,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 50,
+      "difficulty": 1,
+      "prerequisites": [
+        "prod-601"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/prod-602.md"
+      },
+      "tags": [
+        "production-llms"
+      ],
+      "position": {
+        "x": 400,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "prod-603",
+      "title": "Production LLMs - Module 603",
+      "type": "lesson",
+      "description": "Learn production llms concepts and techniques",
+      "xp_reward": 103,
+      "currency_rewards": {
+        "xp": 103,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 49,
+      "difficulty": 1,
+      "prerequisites": [
+        "prod-602"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/prod-603.md"
+      },
+      "tags": [
+        "production-llms"
+      ],
+      "position": {
+        "x": 550,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "prod-604",
+      "title": "Production LLMs - Module 604",
+      "type": "lesson",
+      "description": "Learn production llms concepts and techniques",
+      "xp_reward": 111,
+      "currency_rewards": {
+        "xp": 111,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 35,
+      "difficulty": 1,
+      "prerequisites": [
+        "prod-603"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/prod-604.md"
+      },
+      "tags": [
+        "production-llms"
+      ],
+      "position": {
+        "x": 700,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "boss-701",
+      "title": "Module - Boss Battle",
+      "type": "boss",
+      "description": "Prove your mastery of module in this comprehensive challenge",
+      "xp_reward": 540,
+      "currency_rewards": {
+        "xp": 540,
+        "hint_tokens": 10,
+        "continue_tokens": 1
+      },
+      "estimated_minutes": 125,
+      "difficulty": 4,
+      "prerequisites": [
+        "prod-604"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/boss-701.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 250,
+        "y": 10600
+      },
+      "is_boss": true,
+      "is_checkpoint": true
+    },
+    {
+      "id": "boss-702",
+      "title": "Module - Boss Battle",
+      "type": "boss",
+      "description": "Prove your mastery of module in this comprehensive challenge",
+      "xp_reward": 510,
+      "currency_rewards": {
+        "xp": 510,
+        "hint_tokens": 10,
+        "continue_tokens": 1
+      },
+      "estimated_minutes": 120,
+      "difficulty": 4,
+      "prerequisites": [
+        "boss-701"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/boss-702.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 400,
+        "y": 10600
+      },
+      "is_boss": true,
+      "is_checkpoint": true
+    },
+    {
+      "id": "project-801",
+      "title": "Module - Capstone Project",
+      "type": "project",
+      "description": "Apply module knowledge to build a real-world project",
+      "xp_reward": 1027,
+      "currency_rewards": {
+        "xp": 1027,
+        "hint_tokens": 20,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 244,
+      "difficulty": 5,
+      "prerequisites": [
+        "boss-702"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/project-801.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 250,
+        "y": 12100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "project-802",
+      "title": "Module - Capstone Project",
+      "type": "project",
+      "description": "Apply module knowledge to build a real-world project",
+      "xp_reward": 1035,
+      "currency_rewards": {
+        "xp": 1035,
+        "hint_tokens": 20,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 257,
+      "difficulty": 5,
+      "prerequisites": [
+        "project-801"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/project-802.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 400,
+        "y": 12100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    }
+  ]
+}

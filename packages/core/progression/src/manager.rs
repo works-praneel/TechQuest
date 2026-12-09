@@ -2,80 +2,89 @@
 use wasm_bindgen::prelude::*;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use crate::{ProgressionError, Result, XpCurve, SkillTree, SkillTreeState, CurrencyType, DailyLoginReward};
+use crate::{ProgressionError, XpCurve, SkillTree, SkillTreeState, CurrencyType, DailyLoginReward, NodeStatus, MasteryLevel};
 
-#[derive(Debug, Clone)]
+fn is_node_completed(state: &SkillTreeState, node_id: &str) -> bool {
+    state.node_progress.get(node_id)
+        .map(|p| p.status == NodeStatus::Completed || p.status == NodeStatus::Mastered)
+        .unwrap_or(false)
+}
+
+#[wasm_bindgen]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ProgressionManager {
     xp_curve: XpCurve,
     skill_trees: HashMap<String, SkillTree>,
 }
 
+#[wasm_bindgen]
 impl ProgressionManager {
-    pub fn new(xp_curve: XpCurve) -> Self {
-        Self { xp_curve, skill_trees: HashMap::new() }
+    #[wasm_bindgen(constructor)]
+    pub fn new() -> ProgressionManager {
+        ProgressionManager {
+            xp_curve: XpCurve::default(),
+            skill_trees: HashMap::new(),
+        }
     }
 
-    pub fn register_skill_tree(&mut self, tree: SkillTree) {
+    #[wasm_bindgen(js_name = "registerSkillTree")]
+    pub fn register_skill_tree(&mut self, tree_json: &str) -> Result<(), JsValue> {
+        let tree: SkillTree = serde_json::from_str(tree_json)
+            .map_err(|e| JsValue::from_str(&format!("Invalid skill tree JSON: {}", e)))?;
         self.skill_trees.insert(tree.subject_id.clone(), tree);
+        Ok(())
     }
 
-    pub fn get_skill_tree(&self, subject_id: &str) -> Option<&SkillTree> {
-        self.skill_trees.get(subject_id)
+    #[wasm_bindgen(js_name = "createInitialState")]
+    pub fn create_initial_state(&self, subject_id: &str) -> Result<String, JsValue> {
+        let state = SkillTreeState::new(subject_id.to_string());
+        serde_json::to_string(&state)
+            .map_err(|e| JsValue::from_str(&e.to_string()))
     }
-
-    pub fn calculate_level(&self, total_xp: u64) -> u32 {
-        self.xp_curve.level_from_xp(total_xp as u32)
-    }
-
-    pub fn xp_for_next_level(&self, current_level: u32) -> u32 {
-        self.xp_curve.xp_for_level(current_level + 1)
-    }
-
-    pub fn total_xp_for_level(&self, level: u32) -> u32 {
-        self.xp_curve.total_xp_for_level(level)
-    }
-
-// Progression manager implementation - Part 2
-fn is_node_completed(state: &SkillTreeState, node_id: &str) -> bool {
-    state.node_progress.get(node_id)
-        .map(|p| p.status == crate::NodeStatus::Completed || p.status == crate::NodeStatus::Mastered)
-        .unwrap_or(false)
 }
 
+// Progression manager implementation - Part 2
+#[wasm_bindgen]
 impl ProgressionManager {
+    #[wasm_bindgen(js_name = "completeNode")]
     pub fn complete_node(
         &self,
-        state: &mut SkillTreeState,
-        tree: &SkillTree,
+        state_json: &str,
+        tree_json: &str,
         node_id: &str,
         score: u32,
         lives_lost: u32,
         hints_used: u32,
         time_spent_seconds: u64,
-    ) -> Result<()> {
+    ) -> Result<String, JsValue> {
+        let mut state: SkillTreeState = serde_json::from_str(state_json)
+            .map_err(|e| JsValue::from_str(&e.to_string()))?;
+        let tree: SkillTree = serde_json::from_str(tree_json)
+            .map_err(|e| JsValue::from_str(&e.to_string()))?;
+
         let node = tree.get_node(node_id)
-            .ok_or(ProgressionError::NodeNotFound(node_id.to_string()))?;
+            .ok_or_else(|| ProgressionError::NodeNotFound(node_id.to_string()))?;
 
         for prereq in &node.prerequisites {
-            if !is_node_completed(state, prereq) {
-                return Err(ProgressionError::PrerequisitesNotMet(prereq.clone()));
+            if !is_node_completed(&state, prereq) {
+                return Err(ProgressionError::PrerequisitesNotMet(prereq.clone()).into());
             }
         }
 
-        if is_node_completed(state, node_id) {
-            return Err(ProgressionError::AlreadyCompleted(node_id.to_string()));
+        if is_node_completed(&state, node_id) {
+            return Err(ProgressionError::AlreadyCompleted(node_id.to_string()).into());
         }
 
         let progress = state.node_progress.entry(node_id.to_string()).or_insert(crate::NodeProgress {
             node_id: node_id.to_string(),
-            status: crate::NodeStatus::InProgress,
+            status: NodeStatus::InProgress,
             attempts: 0,
             best_score: 0,
             lives_lost: 0,
             hints_used: 0,
             time_spent_seconds: 0,
             completed_at: None,
-            mastery_level: crate::MasteryLevel::None,
+            mastery_level: MasteryLevel::None,
         });
 
         progress.attempts += 1;
@@ -85,7 +94,7 @@ impl ProgressionManager {
         progress.time_spent_seconds += time_spent_seconds;
 
         if score >= 70 {
-            progress.status = crate::NodeStatus::Completed;
+            progress.status = NodeStatus::Completed;
             progress.completed_at = Some(chrono::Utc::now());
             
             state.total_xp += node.xp_reward as u64;
@@ -95,38 +104,60 @@ impl ProgressionManager {
                 state.wallet.add(*currency, *amount);
             }
 
-            state.current_level = self.calculate_level(state.total_xp);
+            state.current_level = self.xp_curve.level_from_xp(state.total_xp as u32);
             
             if score == 100 && hints_used == 0 && lives_lost == 0 {
-                progress.mastery_level = crate::MasteryLevel::Mastered;
-                progress.status = crate::NodeStatus::Mastered;
+                progress.mastery_level = MasteryLevel::Mastered;
+                progress.status = NodeStatus::Mastered;
             } else if score >= 90 && hints_used <= 1 {
-                progress.mastery_level = crate::MasteryLevel::Proficient;
+                progress.mastery_level = MasteryLevel::Proficient;
             } else {
-                progress.mastery_level = crate::MasteryLevel::Basic;
+                progress.mastery_level = MasteryLevel::Basic;
             }
         }
 
         state.version += 1;
         state.last_active = chrono::Utc::now();
-        Ok(())
+        
+        serde_json::to_string(&state)
+            .map_err(|e| JsValue::from_str(&e.to_string()))
     }
 
-    pub fn spend_hint_tokens(&self, state: &mut SkillTreeState, amount: u32) -> bool {
+    #[wasm_bindgen(js_name = "spendHintTokens")]
+    pub fn spend_hint_tokens(&self, state_json: &str, amount: u32) -> Result<String, JsValue> {
+        let mut state: SkillTreeState = serde_json::from_str(state_json)
+            .map_err(|e| JsValue::from_str(&e.to_string()))?;
+        
         if state.wallet.spend(CurrencyType::HintTokens, amount) {
             state.version += 1;
-            true
-        } else { false }
+        }
+        
+        serde_json::to_string(&state)
+            .map_err(|e| JsValue::from_str(&e.to_string()))
     }
 
-    pub fn spend_continue_tokens(&self, state: &mut SkillTreeState, amount: u32) -> bool {
+    #[wasm_bindgen(js_name = "spendContinueTokens")]
+    pub fn spend_continue_tokens(&self, state_json: &str, amount: u32) -> Result<String, JsValue> {
+        let mut state: SkillTreeState = serde_json::from_str(state_json)
+            .map_err(|e| JsValue::from_str(&e.to_string()))?;
+        
         if state.wallet.spend(CurrencyType::ContinueTokens, amount) {
             state.version += 1;
-            true
-        } else { false }
+        }
+        
+        serde_json::to_string(&state)
+            .map_err(|e| JsValue::from_str(&e.to_string()))
     }
+}
 
-    pub fn award_daily_login(&self, state: &mut SkillTreeState) -> DailyLoginReward {
+// Progression manager implementation - Part 3
+#[wasm_bindgen]
+impl ProgressionManager {
+    #[wasm_bindgen(js_name = "awardDailyLogin")]
+    pub fn award_daily_login(&self, state_json: &str) -> Result<String, JsValue> {
+        let mut state: SkillTreeState = serde_json::from_str(state_json)
+            .map_err(|e| JsValue::from_str(&e.to_string()))?;
+        
         let now = chrono::Utc::now();
         let last = state.last_active;
         let days_diff = (now.date_naive() - last.date_naive()).num_days();
@@ -154,98 +185,29 @@ impl ProgressionManager {
 
         state.last_active = now;
         state.version += 1;
-        reward
-    }
-
-// WASM bindings
-#[wasm_bindgen]
-impl ProgressionManager {
-    #[wasm_bindgen(constructor)]
-    pub fn new_wasm() -> ProgressionManager {
-        ProgressionManager::new(XpCurve::default())
-    }
-
-    #[wasm_bindgen(js_name = "registerSkillTree")]
-    pub fn register_skill_tree_wasm(&mut self, tree_json: &str) -> Result<(), JsValue> {
-        let tree: SkillTree = serde_json::from_str(tree_json)
-            .map_err(|e| JsValue::from_str(&format!("Invalid skill tree JSON: {}", e)))?;
-        self.register_skill_tree(tree);
-        Ok(())
-    }
-
-    #[wasm_bindgen(js_name = "createInitialState")]
-    pub fn create_initial_state(&self, subject_id: &str) -> Result<String, JsValue> {
-        let state = SkillTreeState::new(subject_id.to_string());
-        serde_json::to_string(&state)
-            .map_err(|e| JsValue::from_str(&e.to_string()))
-    }
-
-    #[wasm_bindgen(js_name = "completeNode")]
-    pub fn complete_node_wasm(
-        &self,
-        state_json: &str,
-        tree_json: &str,
-        node_id: &str,
-        score: u32,
-        lives_lost: u32,
-        hints_used: u32,
-        time_spent_seconds: u64,
-    ) -> Result<String, JsValue> {
-        let mut state: SkillTreeState = serde_json::from_str(state_json)
-            .map_err(|e| JsValue::from_str(&e.to_string()))?;
-        let tree: SkillTree = serde_json::from_str(tree_json)
-            .map_err(|e| JsValue::from_str(&e.to_string()))?;
-
-        self.complete_node(&mut state, &tree, node_id, score, lives_lost, hints_used, time_spent_seconds)
-            .map_err(|e| JsValue::from_str(&e.to_string()))?;
-
-        serde_json::to_string(&state)
-            .map_err(|e| JsValue::from_str(&e.to_string()))
-    }
-
-    #[wasm_bindgen(js_name = "spendHintTokens")]
-    pub fn spend_hint_tokens_wasm(&self, state_json: &str, amount: u32) -> Result<String, JsValue> {
-        let mut state: SkillTreeState = serde_json::from_str(state_json)
-            .map_err(|e| JsValue::from_str(&e.to_string()))?;
-        self.spend_hint_tokens(&mut state, amount);
-        serde_json::to_string(&state)
-            .map_err(|e| JsValue::from_str(&e.to_string()))
-    }
-
-    #[wasm_bindgen(js_name = "spendContinueTokens")]
-    pub fn spend_continue_tokens_wasm(&self, state_json: &str, amount: u32) -> Result<String, JsValue> {
-        let mut state: SkillTreeState = serde_json::from_str(state_json)
-            .map_err(|e| JsValue::from_str(&e.to_string()))?;
-        self.spend_continue_tokens(&mut state, amount);
-        serde_json::to_string(&state)
-            .map_err(|e| JsValue::from_str(&e.to_string()))
-    }
-
-    #[wasm_bindgen(js_name = "awardDailyLogin")]
-    pub fn award_daily_login_wasm(&self, state_json: &str) -> Result<String, JsValue> {
-        let mut state: SkillTreeState = serde_json::from_str(state_json)
-            .map_err(|e| JsValue::from_str(&e.to_string()))?;
-        let reward = self.award_daily_login(&mut state);
         
         #[derive(Serialize)]
-        struct Result { state: SkillTreeState, reward: DailyLoginReward }
+        struct ResultWrapper {
+            state: SkillTreeState,
+            reward: DailyLoginReward,
+        }
         
-        serde_json::to_string(&Result { state, reward })
+        serde_json::to_string(&ResultWrapper { state, reward })
             .map_err(|e| JsValue::from_str(&e.to_string()))
     }
 
     #[wasm_bindgen(js_name = "calculateLevel")]
-    pub fn calculate_level_wasm(&self, total_xp: u64) -> u32 {
-        self.calculate_level(total_xp)
+    pub fn calculate_level(&self, total_xp: u64) -> u32 {
+        self.xp_curve.level_from_xp(total_xp as u32)
     }
 
     #[wasm_bindgen(js_name = "xpForNextLevel")]
-    pub fn xp_for_next_level_wasm(&self, current_level: u32) -> u32 {
-        self.xp_for_next_level(current_level)
+    pub fn xp_for_next_level(&self, current_level: u32) -> u32 {
+        self.xp_curve.xp_for_level(current_level + 1)
     }
 
     #[wasm_bindgen(js_name = "getAvailableNodes")]
-    pub fn get_available_nodes_wasm(&self, state_json: &str, tree_json: &str) -> Result<String, JsValue> {
+    pub fn get_available_nodes(&self, state_json: &str, tree_json: &str) -> Result<String, JsValue> {
         let state: SkillTreeState = serde_json::from_str(state_json)
             .map_err(|e| JsValue::from_str(&e.to_string()))?;
         let tree: SkillTree = serde_json::from_str(tree_json)
@@ -259,5 +221,4 @@ impl ProgressionManager {
 #[wasm_bindgen(start)]
 pub fn init() {
     console_error_panic_hook::set_once();
-}
 }

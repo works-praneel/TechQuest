@@ -22,5 +22,11 @@ uuid = { version = "1.6", features = ["v4", "serde"] }
 anyhow = "1.0"
 thiserror = "1.0"
 
+# Core crates as dependencies
+techquest-progression = { path = "../../../packages/core/progression" }
+techquest-lives = { path = "../../../packages/core/lives" }
+techquest-hints = { path = "../../../packages/core/hints" }
+techquest-session = { path = "../../../packages/core/session" }
+
 [build-dependencies]
 tauri-build = { version = "2.4", features = [] }

@@ -1,0 +1,1458 @@
+{
+  "id": "system-design",
+  "name": "System Design & Architecture",
+  "version": "1.0.0",
+  "description": "Design scalable systems, master distributed systems, and ace system design interviews",
+  "icon": "⚙️",
+  "color": "from-amber-500 to-orange-600",
+  "estimated_hours": 85,
+  "difficulty": "Advanced",
+  "tags": [
+    "distributed-systems",
+    "scalability",
+    "microservices",
+    "databases",
+    "caching"
+  ],
+  "prerequisites": [],
+  "nodes": [
+    {
+      "id": "sys-101",
+      "title": "System Design Fundamentals - Module 101",
+      "type": "lesson",
+      "description": "Learn system design fundamentals concepts and techniques",
+      "xp_reward": 109,
+      "currency_rewards": {
+        "xp": 109,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 58,
+      "difficulty": 1,
+      "prerequisites": [],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/sys-101.md"
+      },
+      "tags": [
+        "system-design-fundamentals"
+      ],
+      "position": {
+        "x": 250,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "sys-102",
+      "title": "System Design Fundamentals - Module 102",
+      "type": "lesson",
+      "description": "Learn system design fundamentals concepts and techniques",
+      "xp_reward": 149,
+      "currency_rewards": {
+        "xp": 149,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 34,
+      "difficulty": 1,
+      "prerequisites": [
+        "sys-101"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/sys-102.md"
+      },
+      "tags": [
+        "system-design-fundamentals"
+      ],
+      "position": {
+        "x": 400,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "sys-103",
+      "title": "System Design Fundamentals - Module 103",
+      "type": "lesson",
+      "description": "Learn system design fundamentals concepts and techniques",
+      "xp_reward": 108,
+      "currency_rewards": {
+        "xp": 108,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 55,
+      "difficulty": 1,
+      "prerequisites": [
+        "sys-102"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/sys-103.md"
+      },
+      "tags": [
+        "system-design-fundamentals"
+      ],
+      "position": {
+        "x": 550,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "sys-104",
+      "title": "System Design Fundamentals - Module 104",
+      "type": "lesson",
+      "description": "Learn system design fundamentals concepts and techniques",
+      "xp_reward": 137,
+      "currency_rewards": {
+        "xp": 137,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 57,
+      "difficulty": 1,
+      "prerequisites": [
+        "sys-103"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/sys-104.md"
+      },
+      "tags": [
+        "system-design-fundamentals"
+      ],
+      "position": {
+        "x": 700,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "sys-105",
+      "title": "System Design Fundamentals - Module 105",
+      "type": "lesson",
+      "description": "Learn system design fundamentals concepts and techniques",
+      "xp_reward": 105,
+      "currency_rewards": {
+        "xp": 105,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 56,
+      "difficulty": 1,
+      "prerequisites": [
+        "sys-104"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/sys-105.md"
+      },
+      "tags": [
+        "system-design-fundamentals"
+      ],
+      "position": {
+        "x": 850,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "sys-106",
+      "title": "System Design Fundamentals - Module 106",
+      "type": "lesson",
+      "description": "Learn system design fundamentals concepts and techniques",
+      "xp_reward": 102,
+      "currency_rewards": {
+        "xp": 102,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 35,
+      "difficulty": 1,
+      "prerequisites": [
+        "sys-105"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/sys-106.md"
+      },
+      "tags": [
+        "system-design-fundamentals"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "sys-107",
+      "title": "System Design Fundamentals - Module 107",
+      "type": "lesson",
+      "description": "Learn system design fundamentals concepts and techniques",
+      "xp_reward": 133,
+      "currency_rewards": {
+        "xp": 133,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 40,
+      "difficulty": 1,
+      "prerequisites": [
+        "sys-106"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/sys-107.md"
+      },
+      "tags": [
+        "system-design-fundamentals"
+      ],
+      "position": {
+        "x": 1150,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "sys-108",
+      "title": "System Design Fundamentals - Module 108",
+      "type": "lesson",
+      "description": "Learn system design fundamentals concepts and techniques",
+      "xp_reward": 103,
+      "currency_rewards": {
+        "xp": 103,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 32,
+      "difficulty": 1,
+      "prerequisites": [
+        "sys-107"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/sys-108.md"
+      },
+      "tags": [
+        "system-design-fundamentals"
+      ],
+      "position": {
+        "x": 1300,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "dist-201",
+      "title": "Distributed Systems - Module 201",
+      "type": "lesson",
+      "description": "Learn distributed systems concepts and techniques",
+      "xp_reward": 115,
+      "currency_rewards": {
+        "xp": 115,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 32,
+      "difficulty": 1,
+      "prerequisites": [
+        "sys-108"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/dist-201.md"
+      },
+      "tags": [
+        "distributed-systems"
+      ],
+      "position": {
+        "x": 250,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "dist-202",
+      "title": "Distributed Systems - Module 202",
+      "type": "lesson",
+      "description": "Learn distributed systems concepts and techniques",
+      "xp_reward": 107,
+      "currency_rewards": {
+        "xp": 107,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 35,
+      "difficulty": 1,
+      "prerequisites": [
+        "dist-201"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/dist-202.md"
+      },
+      "tags": [
+        "distributed-systems"
+      ],
+      "position": {
+        "x": 400,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "dist-203",
+      "title": "Distributed Systems - Module 203",
+      "type": "lesson",
+      "description": "Learn distributed systems concepts and techniques",
+      "xp_reward": 139,
+      "currency_rewards": {
+        "xp": 139,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 51,
+      "difficulty": 1,
+      "prerequisites": [
+        "dist-202"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/dist-203.md"
+      },
+      "tags": [
+        "distributed-systems"
+      ],
+      "position": {
+        "x": 550,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "dist-204",
+      "title": "Distributed Systems - Module 204",
+      "type": "lesson",
+      "description": "Learn distributed systems concepts and techniques",
+      "xp_reward": 110,
+      "currency_rewards": {
+        "xp": 110,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 50,
+      "difficulty": 1,
+      "prerequisites": [
+        "dist-203"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/dist-204.md"
+      },
+      "tags": [
+        "distributed-systems"
+      ],
+      "position": {
+        "x": 700,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "dist-205",
+      "title": "Distributed Systems - Module 205",
+      "type": "lesson",
+      "description": "Learn distributed systems concepts and techniques",
+      "xp_reward": 114,
+      "currency_rewards": {
+        "xp": 114,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 58,
+      "difficulty": 1,
+      "prerequisites": [
+        "dist-204"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/dist-205.md"
+      },
+      "tags": [
+        "distributed-systems"
+      ],
+      "position": {
+        "x": 850,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "dist-206",
+      "title": "Distributed Systems - Module 206",
+      "type": "lesson",
+      "description": "Learn distributed systems concepts and techniques",
+      "xp_reward": 132,
+      "currency_rewards": {
+        "xp": 132,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 30,
+      "difficulty": 1,
+      "prerequisites": [
+        "dist-205"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/dist-206.md"
+      },
+      "tags": [
+        "distributed-systems"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "dist-207",
+      "title": "Distributed Systems - Module 207",
+      "type": "lesson",
+      "description": "Learn distributed systems concepts and techniques",
+      "xp_reward": 139,
+      "currency_rewards": {
+        "xp": 139,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 51,
+      "difficulty": 1,
+      "prerequisites": [
+        "dist-206"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/dist-207.md"
+      },
+      "tags": [
+        "distributed-systems"
+      ],
+      "position": {
+        "x": 1150,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "dist-208",
+      "title": "Distributed Systems - Module 208",
+      "type": "lesson",
+      "description": "Learn distributed systems concepts and techniques",
+      "xp_reward": 123,
+      "currency_rewards": {
+        "xp": 123,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 34,
+      "difficulty": 1,
+      "prerequisites": [
+        "dist-207"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/dist-208.md"
+      },
+      "tags": [
+        "distributed-systems"
+      ],
+      "position": {
+        "x": 1300,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "data-301",
+      "title": "Data Storage & Databases - Module 301",
+      "type": "lesson",
+      "description": "Learn data storage & databases concepts and techniques",
+      "xp_reward": 102,
+      "currency_rewards": {
+        "xp": 102,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 58,
+      "difficulty": 1,
+      "prerequisites": [
+        "dist-208"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/data-301.md"
+      },
+      "tags": [
+        "data-storage-&-databases"
+      ],
+      "position": {
+        "x": 250,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "data-302",
+      "title": "Data Storage & Databases - Module 302",
+      "type": "lesson",
+      "description": "Learn data storage & databases concepts and techniques",
+      "xp_reward": 128,
+      "currency_rewards": {
+        "xp": 128,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 54,
+      "difficulty": 1,
+      "prerequisites": [
+        "data-301"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/data-302.md"
+      },
+      "tags": [
+        "data-storage-&-databases"
+      ],
+      "position": {
+        "x": 400,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "data-303",
+      "title": "Data Storage & Databases - Module 303",
+      "type": "lesson",
+      "description": "Learn data storage & databases concepts and techniques",
+      "xp_reward": 137,
+      "currency_rewards": {
+        "xp": 137,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 34,
+      "difficulty": 1,
+      "prerequisites": [
+        "data-302"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/data-303.md"
+      },
+      "tags": [
+        "data-storage-&-databases"
+      ],
+      "position": {
+        "x": 550,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "data-304",
+      "title": "Data Storage & Databases - Module 304",
+      "type": "lesson",
+      "description": "Learn data storage & databases concepts and techniques",
+      "xp_reward": 141,
+      "currency_rewards": {
+        "xp": 141,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 46,
+      "difficulty": 1,
+      "prerequisites": [
+        "data-303"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/data-304.md"
+      },
+      "tags": [
+        "data-storage-&-databases"
+      ],
+      "position": {
+        "x": 700,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "data-305",
+      "title": "Data Storage & Databases - Module 305",
+      "type": "lesson",
+      "description": "Learn data storage & databases concepts and techniques",
+      "xp_reward": 106,
+      "currency_rewards": {
+        "xp": 106,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 33,
+      "difficulty": 1,
+      "prerequisites": [
+        "data-304"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/data-305.md"
+      },
+      "tags": [
+        "data-storage-&-databases"
+      ],
+      "position": {
+        "x": 850,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "data-306",
+      "title": "Data Storage & Databases - Module 306",
+      "type": "lesson",
+      "description": "Learn data storage & databases concepts and techniques",
+      "xp_reward": 118,
+      "currency_rewards": {
+        "xp": 118,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 31,
+      "difficulty": 1,
+      "prerequisites": [
+        "data-305"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/data-306.md"
+      },
+      "tags": [
+        "data-storage-&-databases"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "data-307",
+      "title": "Data Storage & Databases - Module 307",
+      "type": "lesson",
+      "description": "Learn data storage & databases concepts and techniques",
+      "xp_reward": 147,
+      "currency_rewards": {
+        "xp": 147,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 38,
+      "difficulty": 1,
+      "prerequisites": [
+        "data-306"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/data-307.md"
+      },
+      "tags": [
+        "data-storage-&-databases"
+      ],
+      "position": {
+        "x": 1150,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "data-308",
+      "title": "Data Storage & Databases - Module 308",
+      "type": "lesson",
+      "description": "Learn data storage & databases concepts and techniques",
+      "xp_reward": 118,
+      "currency_rewards": {
+        "xp": 118,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 44,
+      "difficulty": 1,
+      "prerequisites": [
+        "data-307"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/data-308.md"
+      },
+      "tags": [
+        "data-storage-&-databases"
+      ],
+      "position": {
+        "x": 1300,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "scale-401",
+      "title": "Scalability Patterns - Module 401",
+      "type": "lesson",
+      "description": "Learn scalability patterns concepts and techniques",
+      "xp_reward": 138,
+      "currency_rewards": {
+        "xp": 138,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 44,
+      "difficulty": 1,
+      "prerequisites": [
+        "data-308"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/scale-401.md"
+      },
+      "tags": [
+        "scalability-patterns"
+      ],
+      "position": {
+        "x": 250,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "scale-402",
+      "title": "Scalability Patterns - Module 402",
+      "type": "lesson",
+      "description": "Learn scalability patterns concepts and techniques",
+      "xp_reward": 141,
+      "currency_rewards": {
+        "xp": 141,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 48,
+      "difficulty": 1,
+      "prerequisites": [
+        "scale-401"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/scale-402.md"
+      },
+      "tags": [
+        "scalability-patterns"
+      ],
+      "position": {
+        "x": 400,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "scale-403",
+      "title": "Scalability Patterns - Module 403",
+      "type": "lesson",
+      "description": "Learn scalability patterns concepts and techniques",
+      "xp_reward": 136,
+      "currency_rewards": {
+        "xp": 136,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 45,
+      "difficulty": 1,
+      "prerequisites": [
+        "scale-402"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/scale-403.md"
+      },
+      "tags": [
+        "scalability-patterns"
+      ],
+      "position": {
+        "x": 550,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "scale-404",
+      "title": "Scalability Patterns - Module 404",
+      "type": "lesson",
+      "description": "Learn scalability patterns concepts and techniques",
+      "xp_reward": 115,
+      "currency_rewards": {
+        "xp": 115,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 53,
+      "difficulty": 1,
+      "prerequisites": [
+        "scale-403"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/scale-404.md"
+      },
+      "tags": [
+        "scalability-patterns"
+      ],
+      "position": {
+        "x": 700,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "scale-405",
+      "title": "Scalability Patterns - Module 405",
+      "type": "lesson",
+      "description": "Learn scalability patterns concepts and techniques",
+      "xp_reward": 119,
+      "currency_rewards": {
+        "xp": 119,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 55,
+      "difficulty": 1,
+      "prerequisites": [
+        "scale-404"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/scale-405.md"
+      },
+      "tags": [
+        "scalability-patterns"
+      ],
+      "position": {
+        "x": 850,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "scale-406",
+      "title": "Scalability Patterns - Module 406",
+      "type": "lesson",
+      "description": "Learn scalability patterns concepts and techniques",
+      "xp_reward": 132,
+      "currency_rewards": {
+        "xp": 132,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 46,
+      "difficulty": 1,
+      "prerequisites": [
+        "scale-405"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/scale-406.md"
+      },
+      "tags": [
+        "scalability-patterns"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "scale-407",
+      "title": "Scalability Patterns - Module 407",
+      "type": "lesson",
+      "description": "Learn scalability patterns concepts and techniques",
+      "xp_reward": 132,
+      "currency_rewards": {
+        "xp": 132,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 59,
+      "difficulty": 1,
+      "prerequisites": [
+        "scale-406"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/scale-407.md"
+      },
+      "tags": [
+        "scalability-patterns"
+      ],
+      "position": {
+        "x": 1150,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "scale-408",
+      "title": "Scalability Patterns - Module 408",
+      "type": "lesson",
+      "description": "Learn scalability patterns concepts and techniques",
+      "xp_reward": 138,
+      "currency_rewards": {
+        "xp": 138,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 50,
+      "difficulty": 1,
+      "prerequisites": [
+        "scale-407"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/scale-408.md"
+      },
+      "tags": [
+        "scalability-patterns"
+      ],
+      "position": {
+        "x": 1300,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "micro-501",
+      "title": "Microservices - Module 501",
+      "type": "lesson",
+      "description": "Learn microservices concepts and techniques",
+      "xp_reward": 100,
+      "currency_rewards": {
+        "xp": 100,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 52,
+      "difficulty": 1,
+      "prerequisites": [
+        "scale-408"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/micro-501.md"
+      },
+      "tags": [
+        "microservices"
+      ],
+      "position": {
+        "x": 250,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "micro-502",
+      "title": "Microservices - Module 502",
+      "type": "lesson",
+      "description": "Learn microservices concepts and techniques",
+      "xp_reward": 114,
+      "currency_rewards": {
+        "xp": 114,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 59,
+      "difficulty": 1,
+      "prerequisites": [
+        "micro-501"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/micro-502.md"
+      },
+      "tags": [
+        "microservices"
+      ],
+      "position": {
+        "x": 400,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "micro-503",
+      "title": "Microservices - Module 503",
+      "type": "lesson",
+      "description": "Learn microservices concepts and techniques",
+      "xp_reward": 147,
+      "currency_rewards": {
+        "xp": 147,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 40,
+      "difficulty": 1,
+      "prerequisites": [
+        "micro-502"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/micro-503.md"
+      },
+      "tags": [
+        "microservices"
+      ],
+      "position": {
+        "x": 550,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "micro-504",
+      "title": "Microservices - Module 504",
+      "type": "lesson",
+      "description": "Learn microservices concepts and techniques",
+      "xp_reward": 120,
+      "currency_rewards": {
+        "xp": 120,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 56,
+      "difficulty": 1,
+      "prerequisites": [
+        "micro-503"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/micro-504.md"
+      },
+      "tags": [
+        "microservices"
+      ],
+      "position": {
+        "x": 700,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "micro-505",
+      "title": "Microservices - Module 505",
+      "type": "lesson",
+      "description": "Learn microservices concepts and techniques",
+      "xp_reward": 128,
+      "currency_rewards": {
+        "xp": 128,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 31,
+      "difficulty": 1,
+      "prerequisites": [
+        "micro-504"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/micro-505.md"
+      },
+      "tags": [
+        "microservices"
+      ],
+      "position": {
+        "x": 850,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "micro-506",
+      "title": "Microservices - Module 506",
+      "type": "lesson",
+      "description": "Learn microservices concepts and techniques",
+      "xp_reward": 117,
+      "currency_rewards": {
+        "xp": 117,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 36,
+      "difficulty": 1,
+      "prerequisites": [
+        "micro-505"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/micro-506.md"
+      },
+      "tags": [
+        "microservices"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "resilience-601",
+      "title": "Resilience & Reliability - Module 601",
+      "type": "lesson",
+      "description": "Learn resilience & reliability concepts and techniques",
+      "xp_reward": 101,
+      "currency_rewards": {
+        "xp": 101,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 34,
+      "difficulty": 1,
+      "prerequisites": [
+        "micro-506"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/resilience-601.md"
+      },
+      "tags": [
+        "resilience-&-reliability"
+      ],
+      "position": {
+        "x": 250,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "resilience-602",
+      "title": "Resilience & Reliability - Module 602",
+      "type": "lesson",
+      "description": "Learn resilience & reliability concepts and techniques",
+      "xp_reward": 118,
+      "currency_rewards": {
+        "xp": 118,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 57,
+      "difficulty": 1,
+      "prerequisites": [
+        "resilience-601"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/resilience-602.md"
+      },
+      "tags": [
+        "resilience-&-reliability"
+      ],
+      "position": {
+        "x": 400,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "resilience-603",
+      "title": "Resilience & Reliability - Module 603",
+      "type": "lesson",
+      "description": "Learn resilience & reliability concepts and techniques",
+      "xp_reward": 136,
+      "currency_rewards": {
+        "xp": 136,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 53,
+      "difficulty": 1,
+      "prerequisites": [
+        "resilience-602"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/resilience-603.md"
+      },
+      "tags": [
+        "resilience-&-reliability"
+      ],
+      "position": {
+        "x": 550,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "resilience-604",
+      "title": "Resilience & Reliability - Module 604",
+      "type": "lesson",
+      "description": "Learn resilience & reliability concepts and techniques",
+      "xp_reward": 125,
+      "currency_rewards": {
+        "xp": 125,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 37,
+      "difficulty": 1,
+      "prerequisites": [
+        "resilience-603"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/resilience-604.md"
+      },
+      "tags": [
+        "resilience-&-reliability"
+      ],
+      "position": {
+        "x": 700,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "resilience-605",
+      "title": "Resilience & Reliability - Module 605",
+      "type": "lesson",
+      "description": "Learn resilience & reliability concepts and techniques",
+      "xp_reward": 145,
+      "currency_rewards": {
+        "xp": 145,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 58,
+      "difficulty": 1,
+      "prerequisites": [
+        "resilience-604"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/resilience-605.md"
+      },
+      "tags": [
+        "resilience-&-reliability"
+      ],
+      "position": {
+        "x": 850,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "resilience-606",
+      "title": "Resilience & Reliability - Module 606",
+      "type": "lesson",
+      "description": "Learn resilience & reliability concepts and techniques",
+      "xp_reward": 106,
+      "currency_rewards": {
+        "xp": 106,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 58,
+      "difficulty": 1,
+      "prerequisites": [
+        "resilience-605"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/resilience-606.md"
+      },
+      "tags": [
+        "resilience-&-reliability"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "boss-701",
+      "title": "Module - Boss Battle",
+      "type": "boss",
+      "description": "Prove your mastery of module in this comprehensive challenge",
+      "xp_reward": 514,
+      "currency_rewards": {
+        "xp": 514,
+        "hint_tokens": 10,
+        "continue_tokens": 1
+      },
+      "estimated_minutes": 149,
+      "difficulty": 4,
+      "prerequisites": [
+        "resilience-606"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/boss-701.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 250,
+        "y": 10600
+      },
+      "is_boss": true,
+      "is_checkpoint": true
+    },
+    {
+      "id": "boss-702",
+      "title": "Module - Boss Battle",
+      "type": "boss",
+      "description": "Prove your mastery of module in this comprehensive challenge",
+      "xp_reward": 534,
+      "currency_rewards": {
+        "xp": 534,
+        "hint_tokens": 10,
+        "continue_tokens": 1
+      },
+      "estimated_minutes": 128,
+      "difficulty": 4,
+      "prerequisites": [
+        "boss-701"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/boss-702.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 400,
+        "y": 10600
+      },
+      "is_boss": true,
+      "is_checkpoint": true
+    },
+    {
+      "id": "project-801",
+      "title": "Module - Capstone Project",
+      "type": "project",
+      "description": "Apply module knowledge to build a real-world project",
+      "xp_reward": 1019,
+      "currency_rewards": {
+        "xp": 1019,
+        "hint_tokens": 20,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 256,
+      "difficulty": 5,
+      "prerequisites": [
+        "boss-702"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/project-801.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 250,
+        "y": 12100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "project-802",
+      "title": "Module - Capstone Project",
+      "type": "project",
+      "description": "Apply module knowledge to build a real-world project",
+      "xp_reward": 1005,
+      "currency_rewards": {
+        "xp": 1005,
+        "hint_tokens": 20,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 253,
+      "difficulty": 5,
+      "prerequisites": [
+        "project-801"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/project-802.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 400,
+        "y": 12100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    }
+  ]
+}

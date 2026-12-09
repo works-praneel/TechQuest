@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import type { User, UserPreferences, AuthProvider } from '@techquest/shared';
+import type { User, UserPreferences } from '@techquest/shared';
 
 interface AuthState {
   user: User | null;

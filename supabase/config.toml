@@ -1,0 +1,76 @@
+project_id = "your-project-id"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+api_url = "http://localhost:54321"
+
+[inbucket]
+enabled = true
+port = 54324
+pop3_port = 54325
+
+[auth]
+enabled = true
+port = 54326
+max_rows = 1000
+jwt_expiry = 3600
+enable_signup = true
+enable_confirmations = false
+enable_email_autoconfirm = true
+enable_anonymous_sign_ins = false
+enable_phone_signup = true
+enable_phone_autoconfirm = true
+enable_reCAPTCHA = false
+rate_limit_otp_request = 3600
+rate_limit_otp_request_email = 3600
+rate_limit_otp_request_phone = 3600
+rate_limit_email_sent = 3600
+rate_limit_sms_sent = 3600
+rate_limit_verify = 3600
+rate_limit_token_refresh = 3600
+external_email_enabled = false
+external_phone_enabled = false
+external_apple_enabled = false
+external_google_enabled = true
+external_microsoft_enabled = true
+external_github_enabled = true
+external_discord_enabled = true
+external_twitter_enabled = false
+external_github_client_id = ""
+external_github_secret = ""
+external_google_client_id = ""
+external_google_secret = ""
+external_microsoft_client_id = ""
+external_microsoft_secret = ""
+external_discord_client_id = ""
+external_discord_secret = ""
+smtp_admin_email = ""
+smtp_host = "localhost"
+smtp_port = 2525
+smtp_user = ""
+smtp_pass = ""
+smtp_sender_name = "TechQuest"
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["tauri://localhost", "capacitor://localhost"]
+
+[functions]
+enabled = true
+port = 54327
+
+[storage]
+enabled = true
+port = 54328
+file_size_limit = "50MiB"

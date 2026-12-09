@@ -1,0 +1,40 @@
+{
+  "dsa": {
+    "name": "Data Structures & Algorithms",
+    "modules": {
+      "foundation": {
+        "title": "Foundations",
+        "lessons": [
+          { "id": "dsa-101", "title": "Complexity Analysis", "topics": ["Big O", "time/space complexity", "best/average/worst case", "amortized analysis", "master theorem"] },
+          { "id": "dsa-102", "title": "Arrays & Strings", "topics": ["two pointers", "sliding window", "prefix sums", "difference array", "string algorithms"] },
+          { "id": "dsa-103", "title": "Linked Lists", "topics": ["singly/doubly", "fast/slow pointers", "cycle detection", "reversal", "merge"] },
+          { "id": "dsa-104", "title": "Stacks & Queues", "topics": ["monotonic stack", "monotonic queue", "expression evaluation", "bracket matching", "sliding window max"] },
+          { "id": "dsa-105", "title": "Hash Tables & Sets", "topics": ["collision resolution", "load factor", "custom hash", "bloom filters", "consistent hashing"] },
+          { "id": "dsa-106", "title": "Recursion & Backtracking", "topics": ["call stack", "memoization", "divide and conquer", "permutations", "combinations", "subsets"] }
+        ]
+      },
+      "trees": {
+        "title": "Tree Structures",
+        "lessons": [
+          { "id": "dsa-201", "title": "Binary Trees", "topics": ["traversals", "height", "diameter", "LCA", "serialization", "BST operations"] },
+          { "id": "dsa-202", "title": "Balanced BSTs", "topics": ["AVL", "Red-Black", "treap", "splay tree", "augmented trees", "order statistics"] },
+          { "id": "dsa-203", "title": "Heaps & Priority Queues", "topics": ["binary heap", "fibonacci heap", "pairing heap", "heap operations", "median maintenance"] },
+          { "id": "dsa-204", "title": "Tries & String Trees", "topics": ["trie", "compressed trie", "suffix tree", "suffix array", "Aho-Corasick", "autocomplete"] },
+          { "id": "dsa-205", "title": "Segment Trees & Fenwick", "topics": ["range queries", "point updates", "range updates", "lazy propagation", "2D segment tree"] },
+          { "id": "dsa-206", "title": "Advanced Tree Structures", "topics": ["B-trees", "B+ trees", "LSM trees", "R-trees", "quad trees", "k-d trees"] }
+        ]
+      },
+      "graphs": {
+        "title": "Graph Algorithms",
+        "lessons": [
+          { "id": "dsa-301", "title": "Graph Representations", "topics": ["adjacency list/matrix", "edge list", "implicit graphs", "graph traversal", "connected components"] },
+          { "id": "dsa-302", "title": "Shortest Path Algorithms", "topics": ["Dijkstra", "Bellman-Ford", "SPFA", "A*", "Johnson", "constrained shortest path"] },
+          { "id": "dsa-303", "title": "Minimum Spanning Tree", "topics": ["Prim", "Kruskal", "Boruvka", "MST properties", "second best MST", "online MST"] },
+          { "id": "dsa-304", "title": "Network Flow", "topics": ["Ford-Fulkerson", "Edmonds-Karp", "Dinic", "min-cost max-flow", "matching", "circulation"] },
+          { "id": "dsa-305", "title": "Advanced Graph Algorithms", "topics": ["topological sort", "SCC (Kosaraju/Tarjan)", "2-SAT", "LCA", "centroid decomposition"] },
+          { "id": "dsa-306", "title": "Graph Problems & Patterns", "topics": ["traveling salesman", "graph coloring", "independent set", "clique", "treewidth"] }
+        ]
+      }
+    }
+  }
+}

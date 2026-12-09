@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import type { HintState, HintTier, Hint, NodeHints, HintTrigger } from '@techquest/shared';
+import type { HintState, Hint, NodeHints } from '@techquest/shared';
+import { HintTier, HintTrigger } from '@techquest/shared';
 
 interface HintsStateStore {
   hintStates: Record<string, HintState>;
@@ -120,7 +121,7 @@ export const useHintsStore = create<HintsStateStore>()(
         const newFailureCount = hintState.failure_count + 1;
         
         const hints = state.registeredHints[nodeId];
-        let newUnlockedTiers = [...hintState.unlocked_tiers];
+        const newUnlockedTiers = [...hintState.unlocked_tiers];
         
         if (hints) {
           hints.hints.forEach(hint => {
@@ -151,7 +152,7 @@ export const useHintsStore = create<HintsStateStore>()(
         const newTimeSpent = hintState.time_spent_seconds + seconds;
         
         const hints = state.registeredHints[nodeId];
-        let newUnlockedTiers = [...hintState.unlocked_tiers];
+        const newUnlockedTiers = [...hintState.unlocked_tiers];
         
         if (hints) {
           hints.hints.forEach(hint => {

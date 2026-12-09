@@ -1,0 +1,1369 @@
+{
+  "id": "languages",
+  "name": "Programming Languages Deep Dive",
+  "version": "1.0.0",
+  "description": "Master multiple paradigms: Rust, Go, Python, TypeScript, and functional programming",
+  "icon": "💻",
+  "color": "from-violet-500 to-purple-600",
+  "estimated_hours": 80,
+  "difficulty": "Intermediate",
+  "tags": [
+    "rust",
+    "go",
+    "python",
+    "typescript",
+    "functional-programming",
+    "compilers"
+  ],
+  "prerequisites": [],
+  "nodes": [
+    {
+      "id": "lang-101",
+      "title": "Language Theory - Module 101",
+      "type": "lesson",
+      "description": "Learn language theory concepts and techniques",
+      "xp_reward": 146,
+      "currency_rewards": {
+        "xp": 146,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 49,
+      "difficulty": 1,
+      "prerequisites": [],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/lang-101.md"
+      },
+      "tags": [
+        "language-theory"
+      ],
+      "position": {
+        "x": 250,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "lang-102",
+      "title": "Language Theory - Module 102",
+      "type": "lesson",
+      "description": "Learn language theory concepts and techniques",
+      "xp_reward": 130,
+      "currency_rewards": {
+        "xp": 130,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 36,
+      "difficulty": 1,
+      "prerequisites": [
+        "lang-101"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/lang-102.md"
+      },
+      "tags": [
+        "language-theory"
+      ],
+      "position": {
+        "x": 400,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "lang-103",
+      "title": "Language Theory - Module 103",
+      "type": "lesson",
+      "description": "Learn language theory concepts and techniques",
+      "xp_reward": 139,
+      "currency_rewards": {
+        "xp": 139,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 33,
+      "difficulty": 1,
+      "prerequisites": [
+        "lang-102"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/lang-103.md"
+      },
+      "tags": [
+        "language-theory"
+      ],
+      "position": {
+        "x": 550,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "lang-104",
+      "title": "Language Theory - Module 104",
+      "type": "lesson",
+      "description": "Learn language theory concepts and techniques",
+      "xp_reward": 142,
+      "currency_rewards": {
+        "xp": 142,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 50,
+      "difficulty": 1,
+      "prerequisites": [
+        "lang-103"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/lang-104.md"
+      },
+      "tags": [
+        "language-theory"
+      ],
+      "position": {
+        "x": 700,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "lang-105",
+      "title": "Language Theory - Module 105",
+      "type": "lesson",
+      "description": "Learn language theory concepts and techniques",
+      "xp_reward": 133,
+      "currency_rewards": {
+        "xp": 133,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 46,
+      "difficulty": 1,
+      "prerequisites": [
+        "lang-104"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/lang-105.md"
+      },
+      "tags": [
+        "language-theory"
+      ],
+      "position": {
+        "x": 850,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "lang-106",
+      "title": "Language Theory - Module 106",
+      "type": "lesson",
+      "description": "Learn language theory concepts and techniques",
+      "xp_reward": 133,
+      "currency_rewards": {
+        "xp": 133,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 32,
+      "difficulty": 1,
+      "prerequisites": [
+        "lang-105"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/lang-106.md"
+      },
+      "tags": [
+        "language-theory"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "rust-201",
+      "title": "Rust - Module 201",
+      "type": "lesson",
+      "description": "Learn rust concepts and techniques",
+      "xp_reward": 122,
+      "currency_rewards": {
+        "xp": 122,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 53,
+      "difficulty": 1,
+      "prerequisites": [
+        "lang-106"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/rust-201.md"
+      },
+      "tags": [
+        "rust"
+      ],
+      "position": {
+        "x": 250,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "rust-202",
+      "title": "Rust - Module 202",
+      "type": "lesson",
+      "description": "Learn rust concepts and techniques",
+      "xp_reward": 125,
+      "currency_rewards": {
+        "xp": 125,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 51,
+      "difficulty": 1,
+      "prerequisites": [
+        "rust-201"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/rust-202.md"
+      },
+      "tags": [
+        "rust"
+      ],
+      "position": {
+        "x": 400,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "rust-203",
+      "title": "Rust - Module 203",
+      "type": "lesson",
+      "description": "Learn rust concepts and techniques",
+      "xp_reward": 107,
+      "currency_rewards": {
+        "xp": 107,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 55,
+      "difficulty": 1,
+      "prerequisites": [
+        "rust-202"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/rust-203.md"
+      },
+      "tags": [
+        "rust"
+      ],
+      "position": {
+        "x": 550,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "rust-204",
+      "title": "Rust - Module 204",
+      "type": "lesson",
+      "description": "Learn rust concepts and techniques",
+      "xp_reward": 117,
+      "currency_rewards": {
+        "xp": 117,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 36,
+      "difficulty": 1,
+      "prerequisites": [
+        "rust-203"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/rust-204.md"
+      },
+      "tags": [
+        "rust"
+      ],
+      "position": {
+        "x": 700,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "rust-205",
+      "title": "Rust - Module 205",
+      "type": "lesson",
+      "description": "Learn rust concepts and techniques",
+      "xp_reward": 123,
+      "currency_rewards": {
+        "xp": 123,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 58,
+      "difficulty": 1,
+      "prerequisites": [
+        "rust-204"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/rust-205.md"
+      },
+      "tags": [
+        "rust"
+      ],
+      "position": {
+        "x": 850,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "rust-206",
+      "title": "Rust - Module 206",
+      "type": "lesson",
+      "description": "Learn rust concepts and techniques",
+      "xp_reward": 139,
+      "currency_rewards": {
+        "xp": 139,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 52,
+      "difficulty": 1,
+      "prerequisites": [
+        "rust-205"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/rust-206.md"
+      },
+      "tags": [
+        "rust"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "rust-207",
+      "title": "Rust - Module 207",
+      "type": "lesson",
+      "description": "Learn rust concepts and techniques",
+      "xp_reward": 109,
+      "currency_rewards": {
+        "xp": 109,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 33,
+      "difficulty": 1,
+      "prerequisites": [
+        "rust-206"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/rust-207.md"
+      },
+      "tags": [
+        "rust"
+      ],
+      "position": {
+        "x": 1150,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "rust-208",
+      "title": "Rust - Module 208",
+      "type": "lesson",
+      "description": "Learn rust concepts and techniques",
+      "xp_reward": 127,
+      "currency_rewards": {
+        "xp": 127,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 46,
+      "difficulty": 1,
+      "prerequisites": [
+        "rust-207"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/rust-208.md"
+      },
+      "tags": [
+        "rust"
+      ],
+      "position": {
+        "x": 1300,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "go-301",
+      "title": "Go - Module 301",
+      "type": "lesson",
+      "description": "Learn go concepts and techniques",
+      "xp_reward": 118,
+      "currency_rewards": {
+        "xp": 118,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 56,
+      "difficulty": 1,
+      "prerequisites": [
+        "rust-208"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/go-301.md"
+      },
+      "tags": [
+        "go"
+      ],
+      "position": {
+        "x": 250,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "go-302",
+      "title": "Go - Module 302",
+      "type": "lesson",
+      "description": "Learn go concepts and techniques",
+      "xp_reward": 132,
+      "currency_rewards": {
+        "xp": 132,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 59,
+      "difficulty": 1,
+      "prerequisites": [
+        "go-301"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/go-302.md"
+      },
+      "tags": [
+        "go"
+      ],
+      "position": {
+        "x": 400,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "go-303",
+      "title": "Go - Module 303",
+      "type": "lesson",
+      "description": "Learn go concepts and techniques",
+      "xp_reward": 108,
+      "currency_rewards": {
+        "xp": 108,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 33,
+      "difficulty": 1,
+      "prerequisites": [
+        "go-302"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/go-303.md"
+      },
+      "tags": [
+        "go"
+      ],
+      "position": {
+        "x": 550,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "go-304",
+      "title": "Go - Module 304",
+      "type": "lesson",
+      "description": "Learn go concepts and techniques",
+      "xp_reward": 114,
+      "currency_rewards": {
+        "xp": 114,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 59,
+      "difficulty": 1,
+      "prerequisites": [
+        "go-303"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/go-304.md"
+      },
+      "tags": [
+        "go"
+      ],
+      "position": {
+        "x": 700,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "go-305",
+      "title": "Go - Module 305",
+      "type": "lesson",
+      "description": "Learn go concepts and techniques",
+      "xp_reward": 108,
+      "currency_rewards": {
+        "xp": 108,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 31,
+      "difficulty": 1,
+      "prerequisites": [
+        "go-304"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/go-305.md"
+      },
+      "tags": [
+        "go"
+      ],
+      "position": {
+        "x": 850,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "go-306",
+      "title": "Go - Module 306",
+      "type": "lesson",
+      "description": "Learn go concepts and techniques",
+      "xp_reward": 124,
+      "currency_rewards": {
+        "xp": 124,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 53,
+      "difficulty": 1,
+      "prerequisites": [
+        "go-305"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/go-306.md"
+      },
+      "tags": [
+        "go"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "go-307",
+      "title": "Go - Module 307",
+      "type": "lesson",
+      "description": "Learn go concepts and techniques",
+      "xp_reward": 107,
+      "currency_rewards": {
+        "xp": 107,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 34,
+      "difficulty": 1,
+      "prerequisites": [
+        "go-306"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/go-307.md"
+      },
+      "tags": [
+        "go"
+      ],
+      "position": {
+        "x": 1150,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "go-308",
+      "title": "Go - Module 308",
+      "type": "lesson",
+      "description": "Learn go concepts and techniques",
+      "xp_reward": 109,
+      "currency_rewards": {
+        "xp": 109,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 42,
+      "difficulty": 1,
+      "prerequisites": [
+        "go-307"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/go-308.md"
+      },
+      "tags": [
+        "go"
+      ],
+      "position": {
+        "x": 1300,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "python-401",
+      "title": "Python Advanced - Module 401",
+      "type": "lesson",
+      "description": "Learn python advanced concepts and techniques",
+      "xp_reward": 136,
+      "currency_rewards": {
+        "xp": 136,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 54,
+      "difficulty": 1,
+      "prerequisites": [
+        "go-308"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/python-401.md"
+      },
+      "tags": [
+        "python-advanced"
+      ],
+      "position": {
+        "x": 250,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "python-402",
+      "title": "Python Advanced - Module 402",
+      "type": "lesson",
+      "description": "Learn python advanced concepts and techniques",
+      "xp_reward": 120,
+      "currency_rewards": {
+        "xp": 120,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 36,
+      "difficulty": 1,
+      "prerequisites": [
+        "python-401"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/python-402.md"
+      },
+      "tags": [
+        "python-advanced"
+      ],
+      "position": {
+        "x": 400,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "python-403",
+      "title": "Python Advanced - Module 403",
+      "type": "lesson",
+      "description": "Learn python advanced concepts and techniques",
+      "xp_reward": 143,
+      "currency_rewards": {
+        "xp": 143,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 38,
+      "difficulty": 1,
+      "prerequisites": [
+        "python-402"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/python-403.md"
+      },
+      "tags": [
+        "python-advanced"
+      ],
+      "position": {
+        "x": 550,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "python-404",
+      "title": "Python Advanced - Module 404",
+      "type": "lesson",
+      "description": "Learn python advanced concepts and techniques",
+      "xp_reward": 149,
+      "currency_rewards": {
+        "xp": 149,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 32,
+      "difficulty": 1,
+      "prerequisites": [
+        "python-403"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/python-404.md"
+      },
+      "tags": [
+        "python-advanced"
+      ],
+      "position": {
+        "x": 700,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "python-405",
+      "title": "Python Advanced - Module 405",
+      "type": "lesson",
+      "description": "Learn python advanced concepts and techniques",
+      "xp_reward": 111,
+      "currency_rewards": {
+        "xp": 111,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 43,
+      "difficulty": 1,
+      "prerequisites": [
+        "python-404"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/python-405.md"
+      },
+      "tags": [
+        "python-advanced"
+      ],
+      "position": {
+        "x": 850,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "python-406",
+      "title": "Python Advanced - Module 406",
+      "type": "lesson",
+      "description": "Learn python advanced concepts and techniques",
+      "xp_reward": 122,
+      "currency_rewards": {
+        "xp": 122,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 56,
+      "difficulty": 1,
+      "prerequisites": [
+        "python-405"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/python-406.md"
+      },
+      "tags": [
+        "python-advanced"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "ts-501",
+      "title": "TypeScript Mastery - Module 501",
+      "type": "lesson",
+      "description": "Learn typescript mastery concepts and techniques",
+      "xp_reward": 103,
+      "currency_rewards": {
+        "xp": 103,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 46,
+      "difficulty": 1,
+      "prerequisites": [
+        "python-406"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/ts-501.md"
+      },
+      "tags": [
+        "typescript-mastery"
+      ],
+      "position": {
+        "x": 250,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "ts-502",
+      "title": "TypeScript Mastery - Module 502",
+      "type": "lesson",
+      "description": "Learn typescript mastery concepts and techniques",
+      "xp_reward": 123,
+      "currency_rewards": {
+        "xp": 123,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 34,
+      "difficulty": 1,
+      "prerequisites": [
+        "ts-501"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/ts-502.md"
+      },
+      "tags": [
+        "typescript-mastery"
+      ],
+      "position": {
+        "x": 400,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "ts-503",
+      "title": "TypeScript Mastery - Module 503",
+      "type": "lesson",
+      "description": "Learn typescript mastery concepts and techniques",
+      "xp_reward": 142,
+      "currency_rewards": {
+        "xp": 142,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 35,
+      "difficulty": 1,
+      "prerequisites": [
+        "ts-502"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/ts-503.md"
+      },
+      "tags": [
+        "typescript-mastery"
+      ],
+      "position": {
+        "x": 550,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "ts-504",
+      "title": "TypeScript Mastery - Module 504",
+      "type": "lesson",
+      "description": "Learn typescript mastery concepts and techniques",
+      "xp_reward": 111,
+      "currency_rewards": {
+        "xp": 111,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 42,
+      "difficulty": 1,
+      "prerequisites": [
+        "ts-503"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/ts-504.md"
+      },
+      "tags": [
+        "typescript-mastery"
+      ],
+      "position": {
+        "x": 700,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "ts-505",
+      "title": "TypeScript Mastery - Module 505",
+      "type": "lesson",
+      "description": "Learn typescript mastery concepts and techniques",
+      "xp_reward": 112,
+      "currency_rewards": {
+        "xp": 112,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 31,
+      "difficulty": 1,
+      "prerequisites": [
+        "ts-504"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/ts-505.md"
+      },
+      "tags": [
+        "typescript-mastery"
+      ],
+      "position": {
+        "x": 850,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "ts-506",
+      "title": "TypeScript Mastery - Module 506",
+      "type": "lesson",
+      "description": "Learn typescript mastery concepts and techniques",
+      "xp_reward": 121,
+      "currency_rewards": {
+        "xp": 121,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 33,
+      "difficulty": 1,
+      "prerequisites": [
+        "ts-505"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/ts-506.md"
+      },
+      "tags": [
+        "typescript-mastery"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "ts-507",
+      "title": "TypeScript Mastery - Module 507",
+      "type": "lesson",
+      "description": "Learn typescript mastery concepts and techniques",
+      "xp_reward": 128,
+      "currency_rewards": {
+        "xp": 128,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 50,
+      "difficulty": 1,
+      "prerequisites": [
+        "ts-506"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/ts-507.md"
+      },
+      "tags": [
+        "typescript-mastery"
+      ],
+      "position": {
+        "x": 1150,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "func-601",
+      "title": "Functional Programming - Module 601",
+      "type": "lesson",
+      "description": "Learn functional programming concepts and techniques",
+      "xp_reward": 119,
+      "currency_rewards": {
+        "xp": 119,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 31,
+      "difficulty": 1,
+      "prerequisites": [
+        "ts-507"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/func-601.md"
+      },
+      "tags": [
+        "functional-programming"
+      ],
+      "position": {
+        "x": 250,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "func-602",
+      "title": "Functional Programming - Module 602",
+      "type": "lesson",
+      "description": "Learn functional programming concepts and techniques",
+      "xp_reward": 111,
+      "currency_rewards": {
+        "xp": 111,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 56,
+      "difficulty": 1,
+      "prerequisites": [
+        "func-601"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/func-602.md"
+      },
+      "tags": [
+        "functional-programming"
+      ],
+      "position": {
+        "x": 400,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "func-603",
+      "title": "Functional Programming - Module 603",
+      "type": "lesson",
+      "description": "Learn functional programming concepts and techniques",
+      "xp_reward": 103,
+      "currency_rewards": {
+        "xp": 103,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 36,
+      "difficulty": 1,
+      "prerequisites": [
+        "func-602"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/func-603.md"
+      },
+      "tags": [
+        "functional-programming"
+      ],
+      "position": {
+        "x": 550,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "func-604",
+      "title": "Functional Programming - Module 604",
+      "type": "lesson",
+      "description": "Learn functional programming concepts and techniques",
+      "xp_reward": 124,
+      "currency_rewards": {
+        "xp": 124,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 32,
+      "difficulty": 1,
+      "prerequisites": [
+        "func-603"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/func-604.md"
+      },
+      "tags": [
+        "functional-programming"
+      ],
+      "position": {
+        "x": 700,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "func-605",
+      "title": "Functional Programming - Module 605",
+      "type": "lesson",
+      "description": "Learn functional programming concepts and techniques",
+      "xp_reward": 101,
+      "currency_rewards": {
+        "xp": 101,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 44,
+      "difficulty": 1,
+      "prerequisites": [
+        "func-604"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/func-605.md"
+      },
+      "tags": [
+        "functional-programming"
+      ],
+      "position": {
+        "x": 850,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "func-606",
+      "title": "Functional Programming - Module 606",
+      "type": "lesson",
+      "description": "Learn functional programming concepts and techniques",
+      "xp_reward": 105,
+      "currency_rewards": {
+        "xp": 105,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 53,
+      "difficulty": 1,
+      "prerequisites": [
+        "func-605"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/func-606.md"
+      },
+      "tags": [
+        "functional-programming"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "boss-701",
+      "title": "Module - Boss Battle",
+      "type": "boss",
+      "description": "Prove your mastery of module in this comprehensive challenge",
+      "xp_reward": 546,
+      "currency_rewards": {
+        "xp": 546,
+        "hint_tokens": 10,
+        "continue_tokens": 1
+      },
+      "estimated_minutes": 141,
+      "difficulty": 4,
+      "prerequisites": [
+        "func-606"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/boss-701.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 250,
+        "y": 10600
+      },
+      "is_boss": true,
+      "is_checkpoint": true
+    },
+    {
+      "id": "boss-702",
+      "title": "Module - Boss Battle",
+      "type": "boss",
+      "description": "Prove your mastery of module in this comprehensive challenge",
+      "xp_reward": 533,
+      "currency_rewards": {
+        "xp": 533,
+        "hint_tokens": 10,
+        "continue_tokens": 1
+      },
+      "estimated_minutes": 143,
+      "difficulty": 4,
+      "prerequisites": [
+        "boss-701"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/boss-702.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 400,
+        "y": 10600
+      },
+      "is_boss": true,
+      "is_checkpoint": true
+    },
+    {
+      "id": "project-801",
+      "title": "Module - Capstone Project",
+      "type": "project",
+      "description": "Apply module knowledge to build a real-world project",
+      "xp_reward": 1006,
+      "currency_rewards": {
+        "xp": 1006,
+        "hint_tokens": 20,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 262,
+      "difficulty": 5,
+      "prerequisites": [
+        "boss-702"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/project-801.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 250,
+        "y": 12100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "project-802",
+      "title": "Module - Capstone Project",
+      "type": "project",
+      "description": "Apply module knowledge to build a real-world project",
+      "xp_reward": 1025,
+      "currency_rewards": {
+        "xp": 1025,
+        "hint_tokens": 20,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 241,
+      "difficulty": 5,
+      "prerequisites": [
+        "project-801"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/project-802.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 400,
+        "y": 12100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    }
+  ]
+}

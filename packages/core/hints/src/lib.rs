@@ -17,6 +17,18 @@ pub enum HintsError {
     InvalidTier(u8),
 }
 
+impl From<HintsError> for JsValue {
+    fn from(err: HintsError) -> Self {
+        JsValue::from_str(&err.to_string())
+    }
+}
+
+impl From<serde_json::Error> for HintsError {
+    fn from(err: serde_json::Error) -> Self {
+        HintsError::HintNotFound(err.to_string())
+    }
+}
+
 pub type Result<T> = std::result::Result<T, HintsError>;
 
 /// Hint tier levels
@@ -175,18 +187,24 @@ impl HintsManager {
         Ok(())
     }
 
-    pub fn use_hint(&mut self, node_id: &str, tier: HintTier, hint_tokens: &mut u32) -> Result<&Hint> {
+    pub fn use_hint(&mut self, node_id: &str, tier: HintTier, hint_tokens: &mut u32) -> Result<Hint> {
+        let cost = tier.cost();
+        
+        // Check tokens first
+        if *hint_tokens < cost {
+            return Err(HintsError::InsufficientTokens { needed: cost, have: *hint_tokens });
+        }
+
+        // Get hint info (we need to clone it to avoid borrow issues)
         let hints = self.node_hints.get(node_id)
             .ok_or(HintsError::HintNotFound(node_id.to_string()))?;
         
         let hint = hints.hints.iter().find(|h| h.tier == tier)
             .ok_or(HintsError::HintNotFound(format!("{} tier {:?}", node_id, tier)))?;
-
-        let cost = tier.cost();
-        if *hint_tokens < cost {
-            return Err(HintsError::InsufficientTokens { needed: cost, have: *hint_tokens });
-        }
-
+        
+        let hint_clone = hint.clone();
+        
+        // Now update state
         let state = self.get_state(node_id);
         if !state.is_unlocked(tier) {
             state.unlock_tier(tier);
@@ -194,17 +212,19 @@ impl HintsManager {
         state.use_hint(tier);
         *hint_tokens -= cost;
         
-        Ok(hint)
+        Ok(hint_clone)
     }
 
     pub fn record_failure(&mut self, node_id: &str) {
         let state = self.get_state(node_id);
         state.record_failure();
         
-        if let Some(hints) = self.node_hints.get(node_id) {
+        // Get hints to check for auto-unlock - clone to avoid borrow issues
+        if let Some(hints) = self.node_hints.get(node_id).cloned() {
             for hint in &hints.hints {
                 if hint.trigger == HintTrigger::AutoAfterFailures {
                     if let Some(threshold) = hint.auto_unlock_after_failures {
+                        let state = self.get_state(node_id);
                         if state.failure_count >= threshold && !state.is_unlocked(hint.tier) {
                             state.unlock_tier(hint.tier);
                         }
@@ -218,12 +238,14 @@ impl HintsManager {
         let state = self.get_state(node_id);
         state.add_time_spent(seconds);
         
-        if let Some(hints) = self.node_hints.get(node_id) {
+        // Get hints to check for time-based unlock - clone to avoid borrow issues
+        if let Some(hints) = self.node_hints.get(node_id).cloned() {
             for hint in &hints.hints {
                 if hint.trigger == HintTrigger::TimeBased {
                     if let Some(condition) = &hint.unlock_condition {
                         if condition.starts_with("time_spent_") {
                             if let Ok(threshold_secs) = condition["time_spent_".len()..].parse::<u64>() {
+                                let state = self.get_state(node_id);
                                 if state.time_spent_seconds >= threshold_secs && !state.is_unlocked(hint.tier) {
                                     state.unlock_tier(hint.tier);
                                 }
@@ -250,67 +272,112 @@ impl HintsManager {
     }
 }
 
-// WASM bindings
+// WASM bindings - Use standalone functions instead of impl HintsManager
+// because HashMap doesn't implement wasm_bindgen traits
+
 #[wasm_bindgen]
-impl HintsManager {
-    #[wasm_bindgen(constructor)]
-    pub fn new_wasm() -> HintsManager {
-        HintsManager::new()
-    }
+pub fn hints_manager_new() -> *mut HintsManager {
+    Box::into_raw(Box::new(HintsManager::new()))
+}
 
-    #[wasm_bindgen(js_name = "registerHints")]
-    pub fn register_hints_wasm(&mut self, hints_json: &str) -> Result<(), JsValue> {
-        let hints: NodeHints = serde_json::from_str(hints_json)
-            .map_err(|e| JsValue::from_str(&e.to_string()))?;
-        self.register_hints(hints);
-        Ok(())
+#[wasm_bindgen]
+pub fn hints_manager_free(ptr: *mut HintsManager) {
+    if !ptr.is_null() {
+        unsafe { Box::from_raw(ptr); }
     }
+}
 
-    #[wasm_bindgen(js_name = "getHints")]
-    pub fn get_hints_wasm(&self, node_id: &str) -> Result<String, JsValue> {
-        if let Some(hints) = self.get_hints(node_id) {
-            serde_json::to_string(hints)
-                .map_err(|e| JsValue::from_str(&e.to_string()))
-        } else {
-            Err(JsValue::from_str("Hints not found"))
-        }
+#[wasm_bindgen]
+pub fn hints_manager_register_hints(ptr: *mut HintsManager, hints_json: &str) -> std::result::Result<(), JsValue> {
+    if ptr.is_null() {
+        return Err(JsValue::from_str("Null pointer"));
     }
+    let manager = unsafe { &mut *ptr };
+    let hints: NodeHints = serde_json::from_str(hints_json)
+        .map_err(|e| JsValue::from_str(&e.to_string()))?;
+    manager.register_hints(hints);
+    Ok(())
+}
 
-    #[wasm_bindgen(js_name = "useHint")]
-    pub fn use_hint_wasm(&mut self, node_id: &str, tier: u8, hint_tokens: &mut u32) -> Result<String, JsValue> {
-        let tier = HintTier::from_u8(tier)
-            .map_err(|e| JsValue::from_str(&e.to_string()))?;
-        
-        let hint = self.use_hint(node_id, tier, hint_tokens)
-            .map_err(|e| JsValue::from_str(&e.to_string()))?;
-        
-        serde_json::to_string(hint)
+#[wasm_bindgen]
+pub fn hints_manager_get_hints(ptr: *mut HintsManager, node_id: &str) -> std::result::Result<String, JsValue> {
+    if ptr.is_null() {
+        return Err(JsValue::from_str("Null pointer"));
+    }
+    let manager = unsafe { &mut *ptr };
+    if let Some(hints) = manager.get_hints(node_id) {
+        serde_json::to_string(hints)
             .map_err(|e| JsValue::from_str(&e.to_string()))
+    } else {
+        Err(JsValue::from_str("Hints not found"))
     }
+}
 
-    #[wasm_bindgen(js_name = "recordFailure")]
-    pub fn record_failure_wasm(&mut self, node_id: &str) {
-        self.record_failure(node_id);
+#[wasm_bindgen]
+pub fn hints_manager_use_hint(ptr: *mut HintsManager, node_id: &str, tier: u8, hint_tokens: u32) -> std::result::Result<String, JsValue> {
+    if ptr.is_null() {
+        return Err(JsValue::from_str("Null pointer"));
     }
+    let manager = unsafe { &mut *ptr };
+    let tier = HintTier::from_u8(tier)
+        .map_err(|e| JsValue::from_str(&e.to_string()))?;
+    
+    let mut tokens = hint_tokens;
+    let hint = manager.use_hint(node_id, tier, &mut tokens)
+        .map_err(|e| JsValue::from_str(&e.to_string()))?;
+    
+    // Return JSON with both hint and remaining tokens
+    #[derive(Serialize)]
+    struct UseHintResult {
+        hint: Hint,
+        remaining_tokens: u32,
+    }
+    
+    serde_json::to_string(&UseHintResult {
+        hint,
+        remaining_tokens: tokens,
+    })
+        .map_err(|e| JsValue::from_str(&e.to_string()))
+}
 
-    #[wasm_bindgen(js_name = "addTimeSpent")]
-    pub fn add_time_spent_wasm(&mut self, node_id: &str, seconds: u64) {
-        self.add_time_spent(node_id, seconds);
+#[wasm_bindgen]
+pub fn hints_manager_record_failure(ptr: *mut HintsManager, node_id: &str) {
+    if ptr.is_null() {
+        return;
     }
+    let manager = unsafe { &mut *ptr };
+    manager.record_failure(node_id);
+}
 
-    #[wasm_bindgen(js_name = "getAvailableHints")]
-    pub fn get_available_hints_wasm(&self, node_id: &str) -> Result<String, JsValue> {
-        let hints = self.get_available_hints(node_id);
-        serde_json::to_string(&hints)
-            .map_err(|e| JsValue::from_str(&e.to_string()))
+#[wasm_bindgen]
+pub fn hints_manager_add_time_spent(ptr: *mut HintsManager, node_id: &str, seconds: u64) {
+    if ptr.is_null() {
+        return;
     }
+    let manager = unsafe { &mut *ptr };
+    manager.add_time_spent(node_id, seconds);
+}
 
-    #[wasm_bindgen(js_name = "getState")]
-    pub fn get_state_wasm(&mut self, node_id: &str) -> Result<String, JsValue> {
-        let state = self.get_state(node_id);
-        serde_json::to_string(state)
-            .map_err(|e| JsValue::from_str(&e.to_string()))
+#[wasm_bindgen]
+pub fn hints_manager_get_available_hints(ptr: *mut HintsManager, node_id: &str) -> std::result::Result<String, JsValue> {
+    if ptr.is_null() {
+        return Err(JsValue::from_str("Null pointer"));
     }
+    let manager = unsafe { &mut *ptr };
+    let hints = manager.get_available_hints(node_id);
+    serde_json::to_string(&hints)
+        .map_err(|e| JsValue::from_str(&e.to_string()))
+}
+
+#[wasm_bindgen]
+pub fn hints_manager_get_state(ptr: *mut HintsManager, node_id: &str) -> std::result::Result<String, JsValue> {
+    if ptr.is_null() {
+        return Err(JsValue::from_str("Null pointer"));
+    }
+    let manager = unsafe { &mut *ptr };
+    let state = manager.get_state(node_id);
+    serde_json::to_string(state)
+        .map_err(|e| JsValue::from_str(&e.to_string()))
 }
 
 #[wasm_bindgen(start)]

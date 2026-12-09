@@ -1,0 +1,1098 @@
+{
+  "id": "debugging",
+  "name": "Debugging & Performance Optimization",
+  "version": "1.0.0",
+  "description": "Master debugging techniques, profiling, memory analysis, and performance tuning",
+  "icon": "🔍",
+  "color": "from-yellow-500 to-amber-600",
+  "estimated_hours": 50,
+  "difficulty": "Intermediate",
+  "tags": [
+    "debugging",
+    "profiling",
+    "memory-leaks",
+    "performance",
+    "observability"
+  ],
+  "prerequisites": [],
+  "nodes": [
+    {
+      "id": "debug-101",
+      "title": "Debugging Fundamentals - Module 101",
+      "type": "lesson",
+      "description": "Learn debugging fundamentals concepts and techniques",
+      "xp_reward": 118,
+      "currency_rewards": {
+        "xp": 118,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 51,
+      "difficulty": 1,
+      "prerequisites": [],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/debug-101.md"
+      },
+      "tags": [
+        "debugging-fundamentals"
+      ],
+      "position": {
+        "x": 250,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "debug-102",
+      "title": "Debugging Fundamentals - Module 102",
+      "type": "lesson",
+      "description": "Learn debugging fundamentals concepts and techniques",
+      "xp_reward": 127,
+      "currency_rewards": {
+        "xp": 127,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 53,
+      "difficulty": 1,
+      "prerequisites": [
+        "debug-101"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/debug-102.md"
+      },
+      "tags": [
+        "debugging-fundamentals"
+      ],
+      "position": {
+        "x": 400,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "debug-103",
+      "title": "Debugging Fundamentals - Module 103",
+      "type": "lesson",
+      "description": "Learn debugging fundamentals concepts and techniques",
+      "xp_reward": 128,
+      "currency_rewards": {
+        "xp": 128,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 38,
+      "difficulty": 1,
+      "prerequisites": [
+        "debug-102"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/debug-103.md"
+      },
+      "tags": [
+        "debugging-fundamentals"
+      ],
+      "position": {
+        "x": 550,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "debug-104",
+      "title": "Debugging Fundamentals - Module 104",
+      "type": "lesson",
+      "description": "Learn debugging fundamentals concepts and techniques",
+      "xp_reward": 106,
+      "currency_rewards": {
+        "xp": 106,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 31,
+      "difficulty": 1,
+      "prerequisites": [
+        "debug-103"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/debug-104.md"
+      },
+      "tags": [
+        "debugging-fundamentals"
+      ],
+      "position": {
+        "x": 700,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "debug-105",
+      "title": "Debugging Fundamentals - Module 105",
+      "type": "lesson",
+      "description": "Learn debugging fundamentals concepts and techniques",
+      "xp_reward": 147,
+      "currency_rewards": {
+        "xp": 147,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 37,
+      "difficulty": 1,
+      "prerequisites": [
+        "debug-104"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/debug-105.md"
+      },
+      "tags": [
+        "debugging-fundamentals"
+      ],
+      "position": {
+        "x": 850,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "debug-106",
+      "title": "Debugging Fundamentals - Module 106",
+      "type": "lesson",
+      "description": "Learn debugging fundamentals concepts and techniques",
+      "xp_reward": 128,
+      "currency_rewards": {
+        "xp": 128,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 40,
+      "difficulty": 1,
+      "prerequisites": [
+        "debug-105"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/debug-106.md"
+      },
+      "tags": [
+        "debugging-fundamentals"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "tools-201",
+      "title": "Debugging Tools - Module 201",
+      "type": "lesson",
+      "description": "Learn debugging tools concepts and techniques",
+      "xp_reward": 100,
+      "currency_rewards": {
+        "xp": 100,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 36,
+      "difficulty": 1,
+      "prerequisites": [
+        "debug-106"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/tools-201.md"
+      },
+      "tags": [
+        "debugging-tools"
+      ],
+      "position": {
+        "x": 250,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "tools-202",
+      "title": "Debugging Tools - Module 202",
+      "type": "lesson",
+      "description": "Learn debugging tools concepts and techniques",
+      "xp_reward": 105,
+      "currency_rewards": {
+        "xp": 105,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 59,
+      "difficulty": 1,
+      "prerequisites": [
+        "tools-201"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/tools-202.md"
+      },
+      "tags": [
+        "debugging-tools"
+      ],
+      "position": {
+        "x": 400,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "tools-203",
+      "title": "Debugging Tools - Module 203",
+      "type": "lesson",
+      "description": "Learn debugging tools concepts and techniques",
+      "xp_reward": 110,
+      "currency_rewards": {
+        "xp": 110,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 48,
+      "difficulty": 1,
+      "prerequisites": [
+        "tools-202"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/tools-203.md"
+      },
+      "tags": [
+        "debugging-tools"
+      ],
+      "position": {
+        "x": 550,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "tools-204",
+      "title": "Debugging Tools - Module 204",
+      "type": "lesson",
+      "description": "Learn debugging tools concepts and techniques",
+      "xp_reward": 143,
+      "currency_rewards": {
+        "xp": 143,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 51,
+      "difficulty": 1,
+      "prerequisites": [
+        "tools-203"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/tools-204.md"
+      },
+      "tags": [
+        "debugging-tools"
+      ],
+      "position": {
+        "x": 700,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "tools-205",
+      "title": "Debugging Tools - Module 205",
+      "type": "lesson",
+      "description": "Learn debugging tools concepts and techniques",
+      "xp_reward": 127,
+      "currency_rewards": {
+        "xp": 127,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 43,
+      "difficulty": 1,
+      "prerequisites": [
+        "tools-204"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/tools-205.md"
+      },
+      "tags": [
+        "debugging-tools"
+      ],
+      "position": {
+        "x": 850,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "tools-206",
+      "title": "Debugging Tools - Module 206",
+      "type": "lesson",
+      "description": "Learn debugging tools concepts and techniques",
+      "xp_reward": 128,
+      "currency_rewards": {
+        "xp": 128,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 55,
+      "difficulty": 1,
+      "prerequisites": [
+        "tools-205"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/tools-206.md"
+      },
+      "tags": [
+        "debugging-tools"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "mem-301",
+      "title": "Memory Analysis - Module 301",
+      "type": "lesson",
+      "description": "Learn memory analysis concepts and techniques",
+      "xp_reward": 140,
+      "currency_rewards": {
+        "xp": 140,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 47,
+      "difficulty": 1,
+      "prerequisites": [
+        "tools-206"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/mem-301.md"
+      },
+      "tags": [
+        "memory-analysis"
+      ],
+      "position": {
+        "x": 250,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "mem-302",
+      "title": "Memory Analysis - Module 302",
+      "type": "lesson",
+      "description": "Learn memory analysis concepts and techniques",
+      "xp_reward": 144,
+      "currency_rewards": {
+        "xp": 144,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 33,
+      "difficulty": 1,
+      "prerequisites": [
+        "mem-301"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/mem-302.md"
+      },
+      "tags": [
+        "memory-analysis"
+      ],
+      "position": {
+        "x": 400,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "mem-303",
+      "title": "Memory Analysis - Module 303",
+      "type": "lesson",
+      "description": "Learn memory analysis concepts and techniques",
+      "xp_reward": 131,
+      "currency_rewards": {
+        "xp": 131,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 49,
+      "difficulty": 1,
+      "prerequisites": [
+        "mem-302"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/mem-303.md"
+      },
+      "tags": [
+        "memory-analysis"
+      ],
+      "position": {
+        "x": 550,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "mem-304",
+      "title": "Memory Analysis - Module 304",
+      "type": "lesson",
+      "description": "Learn memory analysis concepts and techniques",
+      "xp_reward": 117,
+      "currency_rewards": {
+        "xp": 117,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 57,
+      "difficulty": 1,
+      "prerequisites": [
+        "mem-303"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/mem-304.md"
+      },
+      "tags": [
+        "memory-analysis"
+      ],
+      "position": {
+        "x": 700,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "mem-305",
+      "title": "Memory Analysis - Module 305",
+      "type": "lesson",
+      "description": "Learn memory analysis concepts and techniques",
+      "xp_reward": 109,
+      "currency_rewards": {
+        "xp": 109,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 52,
+      "difficulty": 1,
+      "prerequisites": [
+        "mem-304"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/mem-305.md"
+      },
+      "tags": [
+        "memory-analysis"
+      ],
+      "position": {
+        "x": 850,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "mem-306",
+      "title": "Memory Analysis - Module 306",
+      "type": "lesson",
+      "description": "Learn memory analysis concepts and techniques",
+      "xp_reward": 140,
+      "currency_rewards": {
+        "xp": 140,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 52,
+      "difficulty": 1,
+      "prerequisites": [
+        "mem-305"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/mem-306.md"
+      },
+      "tags": [
+        "memory-analysis"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "perf-401",
+      "title": "Performance Profiling - Module 401",
+      "type": "lesson",
+      "description": "Learn performance profiling concepts and techniques",
+      "xp_reward": 141,
+      "currency_rewards": {
+        "xp": 141,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 35,
+      "difficulty": 1,
+      "prerequisites": [
+        "mem-306"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/perf-401.md"
+      },
+      "tags": [
+        "performance-profiling"
+      ],
+      "position": {
+        "x": 250,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "perf-402",
+      "title": "Performance Profiling - Module 402",
+      "type": "lesson",
+      "description": "Learn performance profiling concepts and techniques",
+      "xp_reward": 116,
+      "currency_rewards": {
+        "xp": 116,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 43,
+      "difficulty": 1,
+      "prerequisites": [
+        "perf-401"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/perf-402.md"
+      },
+      "tags": [
+        "performance-profiling"
+      ],
+      "position": {
+        "x": 400,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "perf-403",
+      "title": "Performance Profiling - Module 403",
+      "type": "lesson",
+      "description": "Learn performance profiling concepts and techniques",
+      "xp_reward": 140,
+      "currency_rewards": {
+        "xp": 140,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 45,
+      "difficulty": 1,
+      "prerequisites": [
+        "perf-402"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/perf-403.md"
+      },
+      "tags": [
+        "performance-profiling"
+      ],
+      "position": {
+        "x": 550,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "perf-404",
+      "title": "Performance Profiling - Module 404",
+      "type": "lesson",
+      "description": "Learn performance profiling concepts and techniques",
+      "xp_reward": 121,
+      "currency_rewards": {
+        "xp": 121,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 43,
+      "difficulty": 1,
+      "prerequisites": [
+        "perf-403"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/perf-404.md"
+      },
+      "tags": [
+        "performance-profiling"
+      ],
+      "position": {
+        "x": 700,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "perf-405",
+      "title": "Performance Profiling - Module 405",
+      "type": "lesson",
+      "description": "Learn performance profiling concepts and techniques",
+      "xp_reward": 124,
+      "currency_rewards": {
+        "xp": 124,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 41,
+      "difficulty": 1,
+      "prerequisites": [
+        "perf-404"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/perf-405.md"
+      },
+      "tags": [
+        "performance-profiling"
+      ],
+      "position": {
+        "x": 850,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "perf-406",
+      "title": "Performance Profiling - Module 406",
+      "type": "lesson",
+      "description": "Learn performance profiling concepts and techniques",
+      "xp_reward": 132,
+      "currency_rewards": {
+        "xp": 132,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 51,
+      "difficulty": 1,
+      "prerequisites": [
+        "perf-405"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/perf-406.md"
+      },
+      "tags": [
+        "performance-profiling"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "prod-501",
+      "title": "Production Debugging - Module 501",
+      "type": "lesson",
+      "description": "Learn production debugging concepts and techniques",
+      "xp_reward": 120,
+      "currency_rewards": {
+        "xp": 120,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 56,
+      "difficulty": 1,
+      "prerequisites": [
+        "perf-406"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/prod-501.md"
+      },
+      "tags": [
+        "production-debugging"
+      ],
+      "position": {
+        "x": 250,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "prod-502",
+      "title": "Production Debugging - Module 502",
+      "type": "lesson",
+      "description": "Learn production debugging concepts and techniques",
+      "xp_reward": 128,
+      "currency_rewards": {
+        "xp": 128,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 48,
+      "difficulty": 1,
+      "prerequisites": [
+        "prod-501"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/prod-502.md"
+      },
+      "tags": [
+        "production-debugging"
+      ],
+      "position": {
+        "x": 400,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "prod-503",
+      "title": "Production Debugging - Module 503",
+      "type": "lesson",
+      "description": "Learn production debugging concepts and techniques",
+      "xp_reward": 119,
+      "currency_rewards": {
+        "xp": 119,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 54,
+      "difficulty": 1,
+      "prerequisites": [
+        "prod-502"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/prod-503.md"
+      },
+      "tags": [
+        "production-debugging"
+      ],
+      "position": {
+        "x": 550,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "prod-504",
+      "title": "Production Debugging - Module 504",
+      "type": "lesson",
+      "description": "Learn production debugging concepts and techniques",
+      "xp_reward": 144,
+      "currency_rewards": {
+        "xp": 144,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 57,
+      "difficulty": 1,
+      "prerequisites": [
+        "prod-503"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/prod-504.md"
+      },
+      "tags": [
+        "production-debugging"
+      ],
+      "position": {
+        "x": 700,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "prod-505",
+      "title": "Production Debugging - Module 505",
+      "type": "lesson",
+      "description": "Learn production debugging concepts and techniques",
+      "xp_reward": 125,
+      "currency_rewards": {
+        "xp": 125,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 30,
+      "difficulty": 1,
+      "prerequisites": [
+        "prod-504"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/prod-505.md"
+      },
+      "tags": [
+        "production-debugging"
+      ],
+      "position": {
+        "x": 850,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "prod-506",
+      "title": "Production Debugging - Module 506",
+      "type": "lesson",
+      "description": "Learn production debugging concepts and techniques",
+      "xp_reward": 130,
+      "currency_rewards": {
+        "xp": 130,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 30,
+      "difficulty": 1,
+      "prerequisites": [
+        "prod-505"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/prod-506.md"
+      },
+      "tags": [
+        "production-debugging"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "adv-601",
+      "title": "Advanced Techniques - Module 601",
+      "type": "lesson",
+      "description": "Learn advanced techniques concepts and techniques",
+      "xp_reward": 123,
+      "currency_rewards": {
+        "xp": 123,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 49,
+      "difficulty": 1,
+      "prerequisites": [
+        "prod-506"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/adv-601.md"
+      },
+      "tags": [
+        "advanced-techniques"
+      ],
+      "position": {
+        "x": 250,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "adv-602",
+      "title": "Advanced Techniques - Module 602",
+      "type": "lesson",
+      "description": "Learn advanced techniques concepts and techniques",
+      "xp_reward": 141,
+      "currency_rewards": {
+        "xp": 141,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 53,
+      "difficulty": 1,
+      "prerequisites": [
+        "adv-601"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/adv-602.md"
+      },
+      "tags": [
+        "advanced-techniques"
+      ],
+      "position": {
+        "x": 400,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "adv-603",
+      "title": "Advanced Techniques - Module 603",
+      "type": "lesson",
+      "description": "Learn advanced techniques concepts and techniques",
+      "xp_reward": 139,
+      "currency_rewards": {
+        "xp": 139,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 42,
+      "difficulty": 1,
+      "prerequisites": [
+        "adv-602"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/adv-603.md"
+      },
+      "tags": [
+        "advanced-techniques"
+      ],
+      "position": {
+        "x": 550,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "adv-604",
+      "title": "Advanced Techniques - Module 604",
+      "type": "lesson",
+      "description": "Learn advanced techniques concepts and techniques",
+      "xp_reward": 102,
+      "currency_rewards": {
+        "xp": 102,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 38,
+      "difficulty": 1,
+      "prerequisites": [
+        "adv-603"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/adv-604.md"
+      },
+      "tags": [
+        "advanced-techniques"
+      ],
+      "position": {
+        "x": 700,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "boss-701",
+      "title": "Module - Boss Battle",
+      "type": "boss",
+      "description": "Prove your mastery of module in this comprehensive challenge",
+      "xp_reward": 528,
+      "currency_rewards": {
+        "xp": 528,
+        "hint_tokens": 10,
+        "continue_tokens": 1
+      },
+      "estimated_minutes": 130,
+      "difficulty": 4,
+      "prerequisites": [
+        "adv-604"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/boss-701.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 250,
+        "y": 10600
+      },
+      "is_boss": true,
+      "is_checkpoint": true
+    },
+    {
+      "id": "project-801",
+      "title": "Module - Capstone Project",
+      "type": "project",
+      "description": "Apply module knowledge to build a real-world project",
+      "xp_reward": 1034,
+      "currency_rewards": {
+        "xp": 1034,
+        "hint_tokens": 20,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 264,
+      "difficulty": 5,
+      "prerequisites": [
+        "boss-701"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/project-801.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 250,
+        "y": 12100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    }
+  ]
+}

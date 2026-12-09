@@ -8,22 +8,11 @@ interface LivesStateStore {
   createSession: (config: LivesConfig) => void;
   loseLife: (amount: number) => boolean;
   gainLife: (amount: number) => number;
-  useContinue: (hintTokens: number) => { success: boolean; hintTokens: number };
+  continueSession: (hintTokens: number) => { success: boolean; hintTokens: number };
   reset: () => void;
   isGameOver: () => boolean;
   getLivesRemaining: () => number;
 }
-
-const defaultConfig: LivesConfig = {
-  initial_lives: 3,
-  max_lives: 5,
-  earn_on_level_up: 1,
-  earn_on_perfect_score: 1,
-  lose_on_wrong_answer: 1,
-  lose_on_hint_tier2: 0,
-  lose_on_hint_tier3: 1,
-  continue_token_cost: 10,
-};
 
 export const useLivesStore = create<LivesStateStore>()(
   persist(
@@ -76,7 +65,7 @@ export const useLivesStore = create<LivesStateStore>()(
         return gained;
       },
 
-      useContinue: (hintTokens) => {
+      continueSession: (hintTokens) => {
         const state = get();
         if (!state.currentLives) return { success: false, hintTokens };
         

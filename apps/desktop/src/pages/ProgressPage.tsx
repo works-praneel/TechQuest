@@ -1,21 +1,7 @@
 import React from 'react';
-import { Button } from '@/components/ui/Button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
 
 export const ProgressPage: React.FC = () => {
   const [timeRange, setTimeRange] = React.useState<'week' | 'month' | 'year' | 'all'>('month');
-
-  const stats = {
-    totalXP: 12500,
-    totalTime: '47h 32m',
-    nodesCompleted: 60,
-    subjectsStarted: 5,
-    currentStreak: 7,
-    longestStreak: 14,
-    avgSessionTime: '32m',
-    masteryAchieved: 12,
-  };
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900">
@@ -27,15 +13,17 @@ export const ProgressPage: React.FC = () => {
           </div>
           <div className="flex gap-2">
             {['week', 'month', 'year', 'all'].map((range) => (
-              <Button
+              <button
                 key={range}
-                variant={timeRange === range ? 'default' : 'outline'}
-                size="sm"
-                onClick={() => setTimeRange(range as any)}
-                className="capitalize"
+                onClick={() => setTimeRange(range as 'week' | 'month' | 'year' | 'all')}
+                className={`px-3 py-1.5 text-sm font-medium rounded-lg transition-colors ${
+                  timeRange === range
+                    ? 'bg-blue-600 text-white'
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`}
               >
                 {range}
-              </Button>
+              </button>
             ))}
           </div>
         </div>

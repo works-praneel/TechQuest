@@ -1,0 +1,25 @@
+{
+  "test-design": {
+    "modules": {
+      "specialized": {
+        "title": "Specialized Test Architectures",
+        "lessons": [
+          { "id": "test-design-401", "title": "Microservices Test Architecture", "topics": ["contract testing", "consumer-driven", "test pyramids per service", "integration test scope", "chaos testing"] },
+          { "id": "test-design-402", "title": "Mobile Test Architecture", "topics": ["device farms", "Appium/Espresso/XCUITest", "parallel execution", "visual testing", "network simulation"] },
+          { "id": "test-design-403", "title": "AI/ML Test Architecture", "topics": ["model testing", "data validation", "bias testing", "drift detection", "A/B test infrastructure", "shadow mode"] },
+          { "id": "test-design-404", "title": "Security Test Architecture", "topics": ["SAST/DAST integration", "threat modeling", "penetration test automation", "compliance automation"] }
+        ]
+      },
+      "capstone": {
+        "title": "Capstone Projects",
+        "lessons": [
+          { "id": "test-design-501", "title": "Boss Battle: Enterprise Test Platform", "type": "boss", "description": "Build test platform serving 500 engineers with self-service, analytics, governance" },
+          { "id": "test-design-502", "title": "Boss Battle: Test Architecture Migration", "type": "boss", "description": "Migrate monolithic test suite to modern architecture with zero downtime" },
+          { "id": "test-design-503", "title": "Boss Battle: Quality Dashboard", "type": "boss", "description": "Executive quality dashboard with predictive analytics and risk scoring" },
+          { "id": "test-design-601", "title": "Project: Test Framework", "type": "project", "description": "Open-source test framework with plugin architecture" },
+          { "id": "test-design-602", "title": "Project: Flaky Test Detector", "type": "project", "description": "ML-powered flaky test prediction and auto-quarantine" }
+        ]
+      }
+    }
+  }
+}

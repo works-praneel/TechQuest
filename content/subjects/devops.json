@@ -1,0 +1,1339 @@
+{
+  "id": "devops",
+  "name": "DevOps & Cloud",
+  "version": "1.0.0",
+  "description": "Automate deployments, master CI/CD, container orchestration, and cloud infrastructure",
+  "icon": "☁️",
+  "color": "from-purple-500 to-indigo-600",
+  "estimated_hours": 75,
+  "difficulty": "Intermediate",
+  "tags": [
+    "ci-cd",
+    "docker",
+    "kubernetes",
+    "terraform",
+    "aws",
+    "monitoring"
+  ],
+  "prerequisites": [],
+  "nodes": [
+    {
+      "id": "devops-101",
+      "title": "DevOps Culture & Basics - Module 101",
+      "type": "lesson",
+      "description": "Learn devops culture & basics concepts and techniques",
+      "xp_reward": 115,
+      "currency_rewards": {
+        "xp": 115,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 36,
+      "difficulty": 1,
+      "prerequisites": [],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/devops-101.md"
+      },
+      "tags": [
+        "devops-culture-&-basics"
+      ],
+      "position": {
+        "x": 250,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "devops-102",
+      "title": "DevOps Culture & Basics - Module 102",
+      "type": "lesson",
+      "description": "Learn devops culture & basics concepts and techniques",
+      "xp_reward": 127,
+      "currency_rewards": {
+        "xp": 127,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 46,
+      "difficulty": 1,
+      "prerequisites": [
+        "devops-101"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/devops-102.md"
+      },
+      "tags": [
+        "devops-culture-&-basics"
+      ],
+      "position": {
+        "x": 400,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "devops-103",
+      "title": "DevOps Culture & Basics - Module 103",
+      "type": "lesson",
+      "description": "Learn devops culture & basics concepts and techniques",
+      "xp_reward": 139,
+      "currency_rewards": {
+        "xp": 139,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 58,
+      "difficulty": 1,
+      "prerequisites": [
+        "devops-102"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/devops-103.md"
+      },
+      "tags": [
+        "devops-culture-&-basics"
+      ],
+      "position": {
+        "x": 550,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "devops-104",
+      "title": "DevOps Culture & Basics - Module 104",
+      "type": "lesson",
+      "description": "Learn devops culture & basics concepts and techniques",
+      "xp_reward": 131,
+      "currency_rewards": {
+        "xp": 131,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 55,
+      "difficulty": 1,
+      "prerequisites": [
+        "devops-103"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/devops-104.md"
+      },
+      "tags": [
+        "devops-culture-&-basics"
+      ],
+      "position": {
+        "x": 700,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "devops-105",
+      "title": "DevOps Culture & Basics - Module 105",
+      "type": "lesson",
+      "description": "Learn devops culture & basics concepts and techniques",
+      "xp_reward": 116,
+      "currency_rewards": {
+        "xp": 116,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 51,
+      "difficulty": 1,
+      "prerequisites": [
+        "devops-104"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/devops-105.md"
+      },
+      "tags": [
+        "devops-culture-&-basics"
+      ],
+      "position": {
+        "x": 850,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "devops-106",
+      "title": "DevOps Culture & Basics - Module 106",
+      "type": "lesson",
+      "description": "Learn devops culture & basics concepts and techniques",
+      "xp_reward": 126,
+      "currency_rewards": {
+        "xp": 126,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 44,
+      "difficulty": 1,
+      "prerequisites": [
+        "devops-105"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/devops-106.md"
+      },
+      "tags": [
+        "devops-culture-&-basics"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "ci-201",
+      "title": "Continuous Integration - Module 201",
+      "type": "lesson",
+      "description": "Learn continuous integration concepts and techniques",
+      "xp_reward": 135,
+      "currency_rewards": {
+        "xp": 135,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 57,
+      "difficulty": 1,
+      "prerequisites": [
+        "devops-106"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/ci-201.md"
+      },
+      "tags": [
+        "continuous-integration"
+      ],
+      "position": {
+        "x": 250,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "ci-202",
+      "title": "Continuous Integration - Module 202",
+      "type": "lesson",
+      "description": "Learn continuous integration concepts and techniques",
+      "xp_reward": 110,
+      "currency_rewards": {
+        "xp": 110,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 50,
+      "difficulty": 1,
+      "prerequisites": [
+        "ci-201"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/ci-202.md"
+      },
+      "tags": [
+        "continuous-integration"
+      ],
+      "position": {
+        "x": 400,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "ci-203",
+      "title": "Continuous Integration - Module 203",
+      "type": "lesson",
+      "description": "Learn continuous integration concepts and techniques",
+      "xp_reward": 130,
+      "currency_rewards": {
+        "xp": 130,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 49,
+      "difficulty": 1,
+      "prerequisites": [
+        "ci-202"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/ci-203.md"
+      },
+      "tags": [
+        "continuous-integration"
+      ],
+      "position": {
+        "x": 550,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "ci-204",
+      "title": "Continuous Integration - Module 204",
+      "type": "lesson",
+      "description": "Learn continuous integration concepts and techniques",
+      "xp_reward": 134,
+      "currency_rewards": {
+        "xp": 134,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 37,
+      "difficulty": 1,
+      "prerequisites": [
+        "ci-203"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/ci-204.md"
+      },
+      "tags": [
+        "continuous-integration"
+      ],
+      "position": {
+        "x": 700,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "ci-205",
+      "title": "Continuous Integration - Module 205",
+      "type": "lesson",
+      "description": "Learn continuous integration concepts and techniques",
+      "xp_reward": 133,
+      "currency_rewards": {
+        "xp": 133,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 37,
+      "difficulty": 1,
+      "prerequisites": [
+        "ci-204"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/ci-205.md"
+      },
+      "tags": [
+        "continuous-integration"
+      ],
+      "position": {
+        "x": 850,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "ci-206",
+      "title": "Continuous Integration - Module 206",
+      "type": "lesson",
+      "description": "Learn continuous integration concepts and techniques",
+      "xp_reward": 119,
+      "currency_rewards": {
+        "xp": 119,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 43,
+      "difficulty": 1,
+      "prerequisites": [
+        "ci-205"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/ci-206.md"
+      },
+      "tags": [
+        "continuous-integration"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "ci-207",
+      "title": "Continuous Integration - Module 207",
+      "type": "lesson",
+      "description": "Learn continuous integration concepts and techniques",
+      "xp_reward": 102,
+      "currency_rewards": {
+        "xp": 102,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 44,
+      "difficulty": 1,
+      "prerequisites": [
+        "ci-206"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/ci-207.md"
+      },
+      "tags": [
+        "continuous-integration"
+      ],
+      "position": {
+        "x": 1150,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "ci-208",
+      "title": "Continuous Integration - Module 208",
+      "type": "lesson",
+      "description": "Learn continuous integration concepts and techniques",
+      "xp_reward": 108,
+      "currency_rewards": {
+        "xp": 108,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 56,
+      "difficulty": 1,
+      "prerequisites": [
+        "ci-207"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/ci-208.md"
+      },
+      "tags": [
+        "continuous-integration"
+      ],
+      "position": {
+        "x": 1300,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "cd-301",
+      "title": "Continuous Deployment - Module 301",
+      "type": "lesson",
+      "description": "Learn continuous deployment concepts and techniques",
+      "xp_reward": 111,
+      "currency_rewards": {
+        "xp": 111,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 38,
+      "difficulty": 1,
+      "prerequisites": [
+        "ci-208"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/cd-301.md"
+      },
+      "tags": [
+        "continuous-deployment"
+      ],
+      "position": {
+        "x": 250,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "cd-302",
+      "title": "Continuous Deployment - Module 302",
+      "type": "lesson",
+      "description": "Learn continuous deployment concepts and techniques",
+      "xp_reward": 110,
+      "currency_rewards": {
+        "xp": 110,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 34,
+      "difficulty": 1,
+      "prerequisites": [
+        "cd-301"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/cd-302.md"
+      },
+      "tags": [
+        "continuous-deployment"
+      ],
+      "position": {
+        "x": 400,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "cd-303",
+      "title": "Continuous Deployment - Module 303",
+      "type": "lesson",
+      "description": "Learn continuous deployment concepts and techniques",
+      "xp_reward": 130,
+      "currency_rewards": {
+        "xp": 130,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 49,
+      "difficulty": 1,
+      "prerequisites": [
+        "cd-302"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/cd-303.md"
+      },
+      "tags": [
+        "continuous-deployment"
+      ],
+      "position": {
+        "x": 550,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "cd-304",
+      "title": "Continuous Deployment - Module 304",
+      "type": "lesson",
+      "description": "Learn continuous deployment concepts and techniques",
+      "xp_reward": 115,
+      "currency_rewards": {
+        "xp": 115,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 42,
+      "difficulty": 1,
+      "prerequisites": [
+        "cd-303"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/cd-304.md"
+      },
+      "tags": [
+        "continuous-deployment"
+      ],
+      "position": {
+        "x": 700,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "cd-305",
+      "title": "Continuous Deployment - Module 305",
+      "type": "lesson",
+      "description": "Learn continuous deployment concepts and techniques",
+      "xp_reward": 106,
+      "currency_rewards": {
+        "xp": 106,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 32,
+      "difficulty": 1,
+      "prerequisites": [
+        "cd-304"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/cd-305.md"
+      },
+      "tags": [
+        "continuous-deployment"
+      ],
+      "position": {
+        "x": 850,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "cd-306",
+      "title": "Continuous Deployment - Module 306",
+      "type": "lesson",
+      "description": "Learn continuous deployment concepts and techniques",
+      "xp_reward": 138,
+      "currency_rewards": {
+        "xp": 138,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 38,
+      "difficulty": 1,
+      "prerequisites": [
+        "cd-305"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/cd-306.md"
+      },
+      "tags": [
+        "continuous-deployment"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "cd-307",
+      "title": "Continuous Deployment - Module 307",
+      "type": "lesson",
+      "description": "Learn continuous deployment concepts and techniques",
+      "xp_reward": 103,
+      "currency_rewards": {
+        "xp": 103,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 39,
+      "difficulty": 1,
+      "prerequisites": [
+        "cd-306"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/cd-307.md"
+      },
+      "tags": [
+        "continuous-deployment"
+      ],
+      "position": {
+        "x": 1150,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "cd-308",
+      "title": "Continuous Deployment - Module 308",
+      "type": "lesson",
+      "description": "Learn continuous deployment concepts and techniques",
+      "xp_reward": 106,
+      "currency_rewards": {
+        "xp": 106,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 34,
+      "difficulty": 1,
+      "prerequisites": [
+        "cd-307"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/cd-308.md"
+      },
+      "tags": [
+        "continuous-deployment"
+      ],
+      "position": {
+        "x": 1300,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "k8s-401",
+      "title": "Kubernetes - Module 401",
+      "type": "lesson",
+      "description": "Learn kubernetes concepts and techniques",
+      "xp_reward": 104,
+      "currency_rewards": {
+        "xp": 104,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 45,
+      "difficulty": 1,
+      "prerequisites": [
+        "cd-308"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/k8s-401.md"
+      },
+      "tags": [
+        "kubernetes"
+      ],
+      "position": {
+        "x": 250,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "k8s-402",
+      "title": "Kubernetes - Module 402",
+      "type": "lesson",
+      "description": "Learn kubernetes concepts and techniques",
+      "xp_reward": 120,
+      "currency_rewards": {
+        "xp": 120,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 38,
+      "difficulty": 1,
+      "prerequisites": [
+        "k8s-401"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/k8s-402.md"
+      },
+      "tags": [
+        "kubernetes"
+      ],
+      "position": {
+        "x": 400,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "k8s-403",
+      "title": "Kubernetes - Module 403",
+      "type": "lesson",
+      "description": "Learn kubernetes concepts and techniques",
+      "xp_reward": 103,
+      "currency_rewards": {
+        "xp": 103,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 46,
+      "difficulty": 1,
+      "prerequisites": [
+        "k8s-402"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/k8s-403.md"
+      },
+      "tags": [
+        "kubernetes"
+      ],
+      "position": {
+        "x": 550,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "k8s-404",
+      "title": "Kubernetes - Module 404",
+      "type": "lesson",
+      "description": "Learn kubernetes concepts and techniques",
+      "xp_reward": 139,
+      "currency_rewards": {
+        "xp": 139,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 37,
+      "difficulty": 1,
+      "prerequisites": [
+        "k8s-403"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/k8s-404.md"
+      },
+      "tags": [
+        "kubernetes"
+      ],
+      "position": {
+        "x": 700,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "k8s-405",
+      "title": "Kubernetes - Module 405",
+      "type": "lesson",
+      "description": "Learn kubernetes concepts and techniques",
+      "xp_reward": 120,
+      "currency_rewards": {
+        "xp": 120,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 36,
+      "difficulty": 1,
+      "prerequisites": [
+        "k8s-404"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/k8s-405.md"
+      },
+      "tags": [
+        "kubernetes"
+      ],
+      "position": {
+        "x": 850,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "k8s-406",
+      "title": "Kubernetes - Module 406",
+      "type": "lesson",
+      "description": "Learn kubernetes concepts and techniques",
+      "xp_reward": 141,
+      "currency_rewards": {
+        "xp": 141,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 47,
+      "difficulty": 1,
+      "prerequisites": [
+        "k8s-405"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/k8s-406.md"
+      },
+      "tags": [
+        "kubernetes"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "k8s-407",
+      "title": "Kubernetes - Module 407",
+      "type": "lesson",
+      "description": "Learn kubernetes concepts and techniques",
+      "xp_reward": 105,
+      "currency_rewards": {
+        "xp": 105,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 44,
+      "difficulty": 1,
+      "prerequisites": [
+        "k8s-406"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/k8s-407.md"
+      },
+      "tags": [
+        "kubernetes"
+      ],
+      "position": {
+        "x": 1150,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "k8s-408",
+      "title": "Kubernetes - Module 408",
+      "type": "lesson",
+      "description": "Learn kubernetes concepts and techniques",
+      "xp_reward": 112,
+      "currency_rewards": {
+        "xp": 112,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 52,
+      "difficulty": 1,
+      "prerequisites": [
+        "k8s-407"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/k8s-408.md"
+      },
+      "tags": [
+        "kubernetes"
+      ],
+      "position": {
+        "x": 1300,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "iac-501",
+      "title": "Infrastructure as Code - Module 501",
+      "type": "lesson",
+      "description": "Learn infrastructure as code concepts and techniques",
+      "xp_reward": 131,
+      "currency_rewards": {
+        "xp": 131,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 43,
+      "difficulty": 1,
+      "prerequisites": [
+        "k8s-408"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/iac-501.md"
+      },
+      "tags": [
+        "infrastructure-as-code"
+      ],
+      "position": {
+        "x": 250,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "iac-502",
+      "title": "Infrastructure as Code - Module 502",
+      "type": "lesson",
+      "description": "Learn infrastructure as code concepts and techniques",
+      "xp_reward": 133,
+      "currency_rewards": {
+        "xp": 133,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 38,
+      "difficulty": 1,
+      "prerequisites": [
+        "iac-501"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/iac-502.md"
+      },
+      "tags": [
+        "infrastructure-as-code"
+      ],
+      "position": {
+        "x": 400,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "iac-503",
+      "title": "Infrastructure as Code - Module 503",
+      "type": "lesson",
+      "description": "Learn infrastructure as code concepts and techniques",
+      "xp_reward": 142,
+      "currency_rewards": {
+        "xp": 142,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 32,
+      "difficulty": 1,
+      "prerequisites": [
+        "iac-502"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/iac-503.md"
+      },
+      "tags": [
+        "infrastructure-as-code"
+      ],
+      "position": {
+        "x": 550,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "iac-504",
+      "title": "Infrastructure as Code - Module 504",
+      "type": "lesson",
+      "description": "Learn infrastructure as code concepts and techniques",
+      "xp_reward": 130,
+      "currency_rewards": {
+        "xp": 130,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 49,
+      "difficulty": 1,
+      "prerequisites": [
+        "iac-503"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/iac-504.md"
+      },
+      "tags": [
+        "infrastructure-as-code"
+      ],
+      "position": {
+        "x": 700,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "iac-505",
+      "title": "Infrastructure as Code - Module 505",
+      "type": "lesson",
+      "description": "Learn infrastructure as code concepts and techniques",
+      "xp_reward": 135,
+      "currency_rewards": {
+        "xp": 135,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 40,
+      "difficulty": 1,
+      "prerequisites": [
+        "iac-504"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/iac-505.md"
+      },
+      "tags": [
+        "infrastructure-as-code"
+      ],
+      "position": {
+        "x": 850,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "iac-506",
+      "title": "Infrastructure as Code - Module 506",
+      "type": "lesson",
+      "description": "Learn infrastructure as code concepts and techniques",
+      "xp_reward": 141,
+      "currency_rewards": {
+        "xp": 141,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 52,
+      "difficulty": 1,
+      "prerequisites": [
+        "iac-505"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/iac-506.md"
+      },
+      "tags": [
+        "infrastructure-as-code"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "mon-601",
+      "title": "Monitoring & Observability - Module 601",
+      "type": "lesson",
+      "description": "Learn monitoring & observability concepts and techniques",
+      "xp_reward": 130,
+      "currency_rewards": {
+        "xp": 130,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 31,
+      "difficulty": 1,
+      "prerequisites": [
+        "iac-506"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/mon-601.md"
+      },
+      "tags": [
+        "monitoring-&-observability"
+      ],
+      "position": {
+        "x": 250,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "mon-602",
+      "title": "Monitoring & Observability - Module 602",
+      "type": "lesson",
+      "description": "Learn monitoring & observability concepts and techniques",
+      "xp_reward": 140,
+      "currency_rewards": {
+        "xp": 140,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 45,
+      "difficulty": 1,
+      "prerequisites": [
+        "mon-601"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/mon-602.md"
+      },
+      "tags": [
+        "monitoring-&-observability"
+      ],
+      "position": {
+        "x": 400,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "mon-603",
+      "title": "Monitoring & Observability - Module 603",
+      "type": "lesson",
+      "description": "Learn monitoring & observability concepts and techniques",
+      "xp_reward": 143,
+      "currency_rewards": {
+        "xp": 143,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 31,
+      "difficulty": 1,
+      "prerequisites": [
+        "mon-602"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/mon-603.md"
+      },
+      "tags": [
+        "monitoring-&-observability"
+      ],
+      "position": {
+        "x": 550,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "mon-604",
+      "title": "Monitoring & Observability - Module 604",
+      "type": "lesson",
+      "description": "Learn monitoring & observability concepts and techniques",
+      "xp_reward": 111,
+      "currency_rewards": {
+        "xp": 111,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 45,
+      "difficulty": 1,
+      "prerequisites": [
+        "mon-603"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/mon-604.md"
+      },
+      "tags": [
+        "monitoring-&-observability"
+      ],
+      "position": {
+        "x": 700,
+        "y": 9100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "boss-701",
+      "title": "Module - Boss Battle",
+      "type": "boss",
+      "description": "Prove your mastery of module in this comprehensive challenge",
+      "xp_reward": 543,
+      "currency_rewards": {
+        "xp": 543,
+        "hint_tokens": 10,
+        "continue_tokens": 1
+      },
+      "estimated_minutes": 135,
+      "difficulty": 4,
+      "prerequisites": [
+        "mon-604"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/boss-701.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 250,
+        "y": 10600
+      },
+      "is_boss": true,
+      "is_checkpoint": true
+    },
+    {
+      "id": "boss-702",
+      "title": "Module - Boss Battle",
+      "type": "boss",
+      "description": "Prove your mastery of module in this comprehensive challenge",
+      "xp_reward": 532,
+      "currency_rewards": {
+        "xp": 532,
+        "hint_tokens": 10,
+        "continue_tokens": 1
+      },
+      "estimated_minutes": 125,
+      "difficulty": 4,
+      "prerequisites": [
+        "boss-701"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/boss-702.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 400,
+        "y": 10600
+      },
+      "is_boss": true,
+      "is_checkpoint": true
+    },
+    {
+      "id": "project-801",
+      "title": "Module - Capstone Project",
+      "type": "project",
+      "description": "Apply module knowledge to build a real-world project",
+      "xp_reward": 1024,
+      "currency_rewards": {
+        "xp": 1024,
+        "hint_tokens": 20,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 241,
+      "difficulty": 5,
+      "prerequisites": [
+        "boss-702"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/project-801.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 250,
+        "y": 12100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "project-802",
+      "title": "Module - Capstone Project",
+      "type": "project",
+      "description": "Apply module knowledge to build a real-world project",
+      "xp_reward": 1032,
+      "currency_rewards": {
+        "xp": 1032,
+        "hint_tokens": 20,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 248,
+      "difficulty": 5,
+      "prerequisites": [
+        "project-801"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/project-802.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 400,
+        "y": 12100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    }
+  ]
+}

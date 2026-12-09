@@ -1,0 +1,36 @@
+{
+  "debugging": {
+    "name": "Debugging & Performance",
+    "modules": {
+      "foundation": {
+        "title": "Debugging Foundations",
+        "lessons": [
+          { "id": "debugging-101", "title": "Debugging Mindset", "topics": ["scientific method", "hypothesis testing", "divide and conquer", "rubber duck", "learning from failures"] },
+          { "id": "debugging-102", "title": "Debuggers & Tools", "topics": ["GDB/LLDB", "VS Code Debug", "Chrome DevTools", "React DevTools", "Redux DevTools", "remote debugging"] },
+          { "id": "debugging-103", "title": "Logging & Observability", "topics": ["structured logging", "log levels", "correlation IDs", "distributed tracing", "OpenTelemetry", "log aggregation"] },
+          { "id": "debugging-104", "title": "Core Dumps & Post-Mortem", "topics": ["core files", "crash analysis", "symbolication", "minidumps", "Windows Error Reporting"] },
+          { "id": "debugging-105", "title": "Print Debugging & Tracing", "topics": ["printf debugging", "tracepoints", "eBPF", "bpftrace", "systemtap", "dtrace", "perf"] },
+          { "id": "debugging-106", "title": "Reproducing Bugs", "topics": ["minimal reproduction", "deterministic replay", "record/replay", "rr", "time travel debugging"] }
+        ]
+      },
+      "memory": {
+        "title": "Memory Debugging",
+        "lessons": [
+          { "id": "debugging-201", "title": "Memory Leaks", "topics": ["heap analysis", "allocation tracking", "valgrind", "ASan", "LeakSanitizer", "heap profilers"] },
+          { "id": "debugging-202", "title": "Use-After-Free & Buffer Overflows", "topics": ["ASan", "MSan", "UBSan", "Hardening", "bounds checking", "fortify source"] },
+          { "id": "debugging-203", "title": "Garbage Collection Issues", "topics": ["GC pauses", "memory pressure", "object retention", "finalizers", "weak references", "GC tuning"] },
+          { "id": "debugging-204", "title": "Native Memory & Off-Heap", "topics": ["direct buffers", "JNI", "native leaks", "jemalloc", "tcmalloc", "malloc debugging"] }
+        ]
+      },
+      "concurrency": {
+        "title": "Concurrency Debugging",
+        "lessons": [
+          { "id": "debugging-301", "title": "Race Conditions", "topics": ["data races", "TSan", "Helgrind", "DRD", "happens-before", "lock ordering", "lock-free bugs"] },
+          { "id": "debugging-302", "title": "Deadlocks & Livelocks", "topics": ["detection", "prevention", "avoidance", "timeouts", "lock hierarchy", "wait-for graphs"] },
+          { "id": "debugging-303", "title": "Thread Starvation & Contention", "topics": ["thread pools", "blocking vs async", "completion ports", "virtual threads", "contention profiling"] },
+          { "id": "debugging-304", "title": "Distributed Systems Debugging", "topics": ["distributed tracing", "causal ordering", "vector clocks", "consistency bugs", "Jepsen testing"] }
+        ]
+      }
+    }
+  }
+}

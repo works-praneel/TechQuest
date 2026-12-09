@@ -1,6 +1,4 @@
 // Shared TypeScript types for TechQuest - Part 3: Session & Sync
-import { z } from 'zod';
-import { CurrencyType } from './types';
 
 // ============================================================================
 // Session Types

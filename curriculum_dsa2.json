@@ -1,0 +1,38 @@
+{
+  "dsa": {
+    "modules": {
+      "dp": {
+        "title": "Dynamic Programming",
+        "lessons": [
+          { "id": "dsa-401", "title": "DP Fundamentals", "topics": ["optimal substructure", "overlapping subproblems", "top-down vs bottom-up", "state definition", "transitions"] },
+          { "id": "dsa-402", "title": "Classic DP Patterns", "topics": ["0/1 knapsack", "unbounded knapsack", "LCS", "edit distance", "coin change", "house robber"] },
+          { "id": "dsa-403", "title": "DP on Strings", "topics": ["palindrome partitioning", "regex matching", "wildcard matching", "distinct subsequences"] },
+          { "id": "dsa-404", "title": "DP on Trees & Graphs", "topics": ["tree DP", "rerooting", "graph DP", "DAG DP", "bitmask DP", "Hamiltonian path"] },
+          { "id": "dsa-405", "title": "Advanced DP Techniques", "topics": ["divide & conquer optimization", "knuth optimization", "convex hull trick", "Aliens trick", "DP with monotonic queue"] },
+          { "id": "dsa-406", "title": "DP in Practice", "topics": ["competitive programming", "interview patterns", "real-world applications", "optimization problems"] }
+        ]
+      },
+      "advanced": {
+        "title": "Advanced Topics",
+        "lessons": [
+          { "id": "dsa-501", "title": "String Algorithms", "topics": ["KMP", "Z-algorithm", "Manacher", "suffix automaton", "rolling hash", "Rabin-Karp"] },
+          { "id": "dsa-502", "title": "Computational Geometry", "topics": ["convex hull", "line sweep", "closest pair", "polygon operations", "half-plane intersection"] },
+          { "id": "dsa-503", "title": "Number Theory", "topics": ["GCD/LCM", "modular arithmetic", "Chinese remainder", "Euler's totient", "primality testing", "factorization"] },
+          { "id": "dsa-504", "title": "Randomized Algorithms", "topics": ["Monte Carlo", "Las Vegas", "reservoir sampling", "Bloom filters", "HyperLogLog", "MinHash"] },
+          { "id": "dsa-505", "title": "Parallel & Distributed Algorithms", "topics": ["map-reduce", "parallel sorting", "consensus", "distributed hash tables", "consistent hashing"] }
+        ]
+      },
+      "capstone": {
+        "title": "Capstone Projects",
+        "lessons": [
+          { "id": "dsa-601", "title": "Boss Battle: Competitive Programming Marathon", "type": "boss", "description": "Solve 10 ICPC-style problems in 3 hours" },
+          { "id": "dsa-602", "title": "Boss Battle: System Design with Algorithms", "type": "boss", "description": "Design scalable systems using advanced algorithms" },
+          { "id": "dsa-603", "title": "Boss Battle: Algorithm Optimization", "type": "boss", "description": "Optimize O(n³) solution to O(n log n) for real dataset" },
+          { "id": "dsa-701", "title": "Project: Custom Database Engine", "type": "project", "description": "B+ tree storage + query planner + SQL parser" },
+          { "id": "dsa-702", "title": "Project: Graph Database", "type": "project", "description": "Property graph with Cypher-like query language" },
+          { "id": "dsa-703", "title": "Project: Compiler Optimization Pass", "type": "project", "description": "LLVM pass for automatic algorithmic optimization" }
+        ]
+      }
+    }
+  }
+}

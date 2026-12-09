@@ -1,0 +1,1068 @@
+{
+  "id": "agile",
+  "name": "Agile & Product Management",
+  "version": "1.0.0",
+  "description": "Master Scrum, Kanban, product discovery, and agile leadership",
+  "icon": "🎯",
+  "color": "from-green-500 to-emerald-600",
+  "estimated_hours": 50,
+  "difficulty": "Beginner",
+  "tags": [
+    "scrum",
+    "kanban",
+    "product-management",
+    "user-stories",
+    "retrospectives"
+  ],
+  "prerequisites": [],
+  "nodes": [
+    {
+      "id": "agile-101",
+      "title": "Agile Foundations - Module 101",
+      "type": "lesson",
+      "description": "Learn agile foundations concepts and techniques",
+      "xp_reward": 141,
+      "currency_rewards": {
+        "xp": 141,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 42,
+      "difficulty": 1,
+      "prerequisites": [],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/agile-101.md"
+      },
+      "tags": [
+        "agile-foundations"
+      ],
+      "position": {
+        "x": 250,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "agile-102",
+      "title": "Agile Foundations - Module 102",
+      "type": "lesson",
+      "description": "Learn agile foundations concepts and techniques",
+      "xp_reward": 127,
+      "currency_rewards": {
+        "xp": 127,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 58,
+      "difficulty": 1,
+      "prerequisites": [
+        "agile-101"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/agile-102.md"
+      },
+      "tags": [
+        "agile-foundations"
+      ],
+      "position": {
+        "x": 400,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "agile-103",
+      "title": "Agile Foundations - Module 103",
+      "type": "lesson",
+      "description": "Learn agile foundations concepts and techniques",
+      "xp_reward": 131,
+      "currency_rewards": {
+        "xp": 131,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 50,
+      "difficulty": 1,
+      "prerequisites": [
+        "agile-102"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/agile-103.md"
+      },
+      "tags": [
+        "agile-foundations"
+      ],
+      "position": {
+        "x": 550,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "agile-104",
+      "title": "Agile Foundations - Module 104",
+      "type": "lesson",
+      "description": "Learn agile foundations concepts and techniques",
+      "xp_reward": 120,
+      "currency_rewards": {
+        "xp": 120,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 41,
+      "difficulty": 1,
+      "prerequisites": [
+        "agile-103"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/agile-104.md"
+      },
+      "tags": [
+        "agile-foundations"
+      ],
+      "position": {
+        "x": 700,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "agile-105",
+      "title": "Agile Foundations - Module 105",
+      "type": "lesson",
+      "description": "Learn agile foundations concepts and techniques",
+      "xp_reward": 143,
+      "currency_rewards": {
+        "xp": 143,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 36,
+      "difficulty": 1,
+      "prerequisites": [
+        "agile-104"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/agile-105.md"
+      },
+      "tags": [
+        "agile-foundations"
+      ],
+      "position": {
+        "x": 850,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "agile-106",
+      "title": "Agile Foundations - Module 106",
+      "type": "lesson",
+      "description": "Learn agile foundations concepts and techniques",
+      "xp_reward": 136,
+      "currency_rewards": {
+        "xp": 136,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 38,
+      "difficulty": 1,
+      "prerequisites": [
+        "agile-105"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/agile-106.md"
+      },
+      "tags": [
+        "agile-foundations"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "agile-107",
+      "title": "Agile Foundations - Module 107",
+      "type": "lesson",
+      "description": "Learn agile foundations concepts and techniques",
+      "xp_reward": 104,
+      "currency_rewards": {
+        "xp": 104,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 52,
+      "difficulty": 1,
+      "prerequisites": [
+        "agile-106"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/agile-107.md"
+      },
+      "tags": [
+        "agile-foundations"
+      ],
+      "position": {
+        "x": 1150,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "agile-108",
+      "title": "Agile Foundations - Module 108",
+      "type": "lesson",
+      "description": "Learn agile foundations concepts and techniques",
+      "xp_reward": 115,
+      "currency_rewards": {
+        "xp": 115,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 38,
+      "difficulty": 1,
+      "prerequisites": [
+        "agile-107"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/agile-108.md"
+      },
+      "tags": [
+        "agile-foundations"
+      ],
+      "position": {
+        "x": 1300,
+        "y": 1600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "scrum-201",
+      "title": "Scrum Mastery - Module 201",
+      "type": "lesson",
+      "description": "Learn scrum mastery concepts and techniques",
+      "xp_reward": 138,
+      "currency_rewards": {
+        "xp": 138,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 57,
+      "difficulty": 1,
+      "prerequisites": [
+        "agile-108"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/scrum-201.md"
+      },
+      "tags": [
+        "scrum-mastery"
+      ],
+      "position": {
+        "x": 250,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "scrum-202",
+      "title": "Scrum Mastery - Module 202",
+      "type": "lesson",
+      "description": "Learn scrum mastery concepts and techniques",
+      "xp_reward": 139,
+      "currency_rewards": {
+        "xp": 139,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 53,
+      "difficulty": 1,
+      "prerequisites": [
+        "scrum-201"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/scrum-202.md"
+      },
+      "tags": [
+        "scrum-mastery"
+      ],
+      "position": {
+        "x": 400,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "scrum-203",
+      "title": "Scrum Mastery - Module 203",
+      "type": "lesson",
+      "description": "Learn scrum mastery concepts and techniques",
+      "xp_reward": 145,
+      "currency_rewards": {
+        "xp": 145,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 44,
+      "difficulty": 1,
+      "prerequisites": [
+        "scrum-202"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/scrum-203.md"
+      },
+      "tags": [
+        "scrum-mastery"
+      ],
+      "position": {
+        "x": 550,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "scrum-204",
+      "title": "Scrum Mastery - Module 204",
+      "type": "lesson",
+      "description": "Learn scrum mastery concepts and techniques",
+      "xp_reward": 122,
+      "currency_rewards": {
+        "xp": 122,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 58,
+      "difficulty": 1,
+      "prerequisites": [
+        "scrum-203"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/scrum-204.md"
+      },
+      "tags": [
+        "scrum-mastery"
+      ],
+      "position": {
+        "x": 700,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "scrum-205",
+      "title": "Scrum Mastery - Module 205",
+      "type": "lesson",
+      "description": "Learn scrum mastery concepts and techniques",
+      "xp_reward": 123,
+      "currency_rewards": {
+        "xp": 123,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 38,
+      "difficulty": 1,
+      "prerequisites": [
+        "scrum-204"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/scrum-205.md"
+      },
+      "tags": [
+        "scrum-mastery"
+      ],
+      "position": {
+        "x": 850,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "scrum-206",
+      "title": "Scrum Mastery - Module 206",
+      "type": "lesson",
+      "description": "Learn scrum mastery concepts and techniques",
+      "xp_reward": 123,
+      "currency_rewards": {
+        "xp": 123,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 31,
+      "difficulty": 1,
+      "prerequisites": [
+        "scrum-205"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/scrum-206.md"
+      },
+      "tags": [
+        "scrum-mastery"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "scrum-207",
+      "title": "Scrum Mastery - Module 207",
+      "type": "lesson",
+      "description": "Learn scrum mastery concepts and techniques",
+      "xp_reward": 136,
+      "currency_rewards": {
+        "xp": 136,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 52,
+      "difficulty": 1,
+      "prerequisites": [
+        "scrum-206"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/scrum-207.md"
+      },
+      "tags": [
+        "scrum-mastery"
+      ],
+      "position": {
+        "x": 1150,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "scrum-208",
+      "title": "Scrum Mastery - Module 208",
+      "type": "lesson",
+      "description": "Learn scrum mastery concepts and techniques",
+      "xp_reward": 109,
+      "currency_rewards": {
+        "xp": 109,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 51,
+      "difficulty": 1,
+      "prerequisites": [
+        "scrum-207"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/scrum-208.md"
+      },
+      "tags": [
+        "scrum-mastery"
+      ],
+      "position": {
+        "x": 1300,
+        "y": 3100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "kanban-301",
+      "title": "Kanban & Flow - Module 301",
+      "type": "lesson",
+      "description": "Learn kanban & flow concepts and techniques",
+      "xp_reward": 110,
+      "currency_rewards": {
+        "xp": 110,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 38,
+      "difficulty": 1,
+      "prerequisites": [
+        "scrum-208"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/kanban-301.md"
+      },
+      "tags": [
+        "kanban-&-flow"
+      ],
+      "position": {
+        "x": 250,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "kanban-302",
+      "title": "Kanban & Flow - Module 302",
+      "type": "lesson",
+      "description": "Learn kanban & flow concepts and techniques",
+      "xp_reward": 102,
+      "currency_rewards": {
+        "xp": 102,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 55,
+      "difficulty": 1,
+      "prerequisites": [
+        "kanban-301"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/kanban-302.md"
+      },
+      "tags": [
+        "kanban-&-flow"
+      ],
+      "position": {
+        "x": 400,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "kanban-303",
+      "title": "Kanban & Flow - Module 303",
+      "type": "lesson",
+      "description": "Learn kanban & flow concepts and techniques",
+      "xp_reward": 128,
+      "currency_rewards": {
+        "xp": 128,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 35,
+      "difficulty": 1,
+      "prerequisites": [
+        "kanban-302"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/kanban-303.md"
+      },
+      "tags": [
+        "kanban-&-flow"
+      ],
+      "position": {
+        "x": 550,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "kanban-304",
+      "title": "Kanban & Flow - Module 304",
+      "type": "lesson",
+      "description": "Learn kanban & flow concepts and techniques",
+      "xp_reward": 133,
+      "currency_rewards": {
+        "xp": 133,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 54,
+      "difficulty": 1,
+      "prerequisites": [
+        "kanban-303"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/kanban-304.md"
+      },
+      "tags": [
+        "kanban-&-flow"
+      ],
+      "position": {
+        "x": 700,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "kanban-305",
+      "title": "Kanban & Flow - Module 305",
+      "type": "lesson",
+      "description": "Learn kanban & flow concepts and techniques",
+      "xp_reward": 140,
+      "currency_rewards": {
+        "xp": 140,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 56,
+      "difficulty": 1,
+      "prerequisites": [
+        "kanban-304"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/kanban-305.md"
+      },
+      "tags": [
+        "kanban-&-flow"
+      ],
+      "position": {
+        "x": 850,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "kanban-306",
+      "title": "Kanban & Flow - Module 306",
+      "type": "lesson",
+      "description": "Learn kanban & flow concepts and techniques",
+      "xp_reward": 134,
+      "currency_rewards": {
+        "xp": 134,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 42,
+      "difficulty": 1,
+      "prerequisites": [
+        "kanban-305"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/kanban-306.md"
+      },
+      "tags": [
+        "kanban-&-flow"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 4600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "prod-401",
+      "title": "Product Management - Module 401",
+      "type": "lesson",
+      "description": "Learn product management concepts and techniques",
+      "xp_reward": 130,
+      "currency_rewards": {
+        "xp": 130,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 48,
+      "difficulty": 1,
+      "prerequisites": [
+        "kanban-306"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/prod-401.md"
+      },
+      "tags": [
+        "product-management"
+      ],
+      "position": {
+        "x": 250,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "prod-402",
+      "title": "Product Management - Module 402",
+      "type": "lesson",
+      "description": "Learn product management concepts and techniques",
+      "xp_reward": 121,
+      "currency_rewards": {
+        "xp": 121,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 36,
+      "difficulty": 1,
+      "prerequisites": [
+        "prod-401"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/prod-402.md"
+      },
+      "tags": [
+        "product-management"
+      ],
+      "position": {
+        "x": 400,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "prod-403",
+      "title": "Product Management - Module 403",
+      "type": "lesson",
+      "description": "Learn product management concepts and techniques",
+      "xp_reward": 125,
+      "currency_rewards": {
+        "xp": 125,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 43,
+      "difficulty": 1,
+      "prerequisites": [
+        "prod-402"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/prod-403.md"
+      },
+      "tags": [
+        "product-management"
+      ],
+      "position": {
+        "x": 550,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "prod-404",
+      "title": "Product Management - Module 404",
+      "type": "lesson",
+      "description": "Learn product management concepts and techniques",
+      "xp_reward": 111,
+      "currency_rewards": {
+        "xp": 111,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 59,
+      "difficulty": 1,
+      "prerequisites": [
+        "prod-403"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/prod-404.md"
+      },
+      "tags": [
+        "product-management"
+      ],
+      "position": {
+        "x": 700,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "prod-405",
+      "title": "Product Management - Module 405",
+      "type": "lesson",
+      "description": "Learn product management concepts and techniques",
+      "xp_reward": 133,
+      "currency_rewards": {
+        "xp": 133,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 57,
+      "difficulty": 1,
+      "prerequisites": [
+        "prod-404"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/prod-405.md"
+      },
+      "tags": [
+        "product-management"
+      ],
+      "position": {
+        "x": 850,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "prod-406",
+      "title": "Product Management - Module 406",
+      "type": "lesson",
+      "description": "Learn product management concepts and techniques",
+      "xp_reward": 148,
+      "currency_rewards": {
+        "xp": 148,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 40,
+      "difficulty": 1,
+      "prerequisites": [
+        "prod-405"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/prod-406.md"
+      },
+      "tags": [
+        "product-management"
+      ],
+      "position": {
+        "x": 1000,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "prod-407",
+      "title": "Product Management - Module 407",
+      "type": "lesson",
+      "description": "Learn product management concepts and techniques",
+      "xp_reward": 100,
+      "currency_rewards": {
+        "xp": 100,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 43,
+      "difficulty": 1,
+      "prerequisites": [
+        "prod-406"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/prod-407.md"
+      },
+      "tags": [
+        "product-management"
+      ],
+      "position": {
+        "x": 1150,
+        "y": 6100
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "scale-501",
+      "title": "Scaling Agile - Module 501",
+      "type": "lesson",
+      "description": "Learn scaling agile concepts and techniques",
+      "xp_reward": 127,
+      "currency_rewards": {
+        "xp": 127,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 41,
+      "difficulty": 1,
+      "prerequisites": [
+        "prod-407"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/scale-501.md"
+      },
+      "tags": [
+        "scaling-agile"
+      ],
+      "position": {
+        "x": 250,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "scale-502",
+      "title": "Scaling Agile - Module 502",
+      "type": "lesson",
+      "description": "Learn scaling agile concepts and techniques",
+      "xp_reward": 123,
+      "currency_rewards": {
+        "xp": 123,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 43,
+      "difficulty": 1,
+      "prerequisites": [
+        "scale-501"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/scale-502.md"
+      },
+      "tags": [
+        "scaling-agile"
+      ],
+      "position": {
+        "x": 400,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "scale-503",
+      "title": "Scaling Agile - Module 503",
+      "type": "lesson",
+      "description": "Learn scaling agile concepts and techniques",
+      "xp_reward": 103,
+      "currency_rewards": {
+        "xp": 103,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 38,
+      "difficulty": 1,
+      "prerequisites": [
+        "scale-502"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/scale-503.md"
+      },
+      "tags": [
+        "scaling-agile"
+      ],
+      "position": {
+        "x": 550,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": false
+    },
+    {
+      "id": "scale-504",
+      "title": "Scaling Agile - Module 504",
+      "type": "lesson",
+      "description": "Learn scaling agile concepts and techniques",
+      "xp_reward": 121,
+      "currency_rewards": {
+        "xp": 121,
+        "hint_tokens": 2,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 31,
+      "difficulty": 1,
+      "prerequisites": [
+        "scale-503"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/scale-504.md"
+      },
+      "tags": [
+        "scaling-agile"
+      ],
+      "position": {
+        "x": 700,
+        "y": 7600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    },
+    {
+      "id": "boss-601",
+      "title": "Module - Boss Battle",
+      "type": "boss",
+      "description": "Prove your mastery of module in this comprehensive challenge",
+      "xp_reward": 516,
+      "currency_rewards": {
+        "xp": 516,
+        "hint_tokens": 10,
+        "continue_tokens": 1
+      },
+      "estimated_minutes": 137,
+      "difficulty": 4,
+      "prerequisites": [
+        "scale-504"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/boss-601.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 250,
+        "y": 9100
+      },
+      "is_boss": true,
+      "is_checkpoint": true
+    },
+    {
+      "id": "project-701",
+      "title": "Module - Capstone Project",
+      "type": "project",
+      "description": "Apply module knowledge to build a real-world project",
+      "xp_reward": 1033,
+      "currency_rewards": {
+        "xp": 1033,
+        "hint_tokens": 20,
+        "continue_tokens": 0
+      },
+      "estimated_minutes": 261,
+      "difficulty": 5,
+      "prerequisites": [
+        "boss-601"
+      ],
+      "content": {
+        "type": "markdown",
+        "source": "content/lessons/project-701.md"
+      },
+      "tags": [
+        "module"
+      ],
+      "position": {
+        "x": 250,
+        "y": 10600
+      },
+      "is_boss": false,
+      "is_checkpoint": true
+    }
+  ]
+}

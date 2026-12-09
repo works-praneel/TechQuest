@@ -4,6 +4,51 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use chrono::{DateTime, Utc};
 
+#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
+pub struct XpCurve {
+    pub base_xp: u32,
+    pub exponent: f32,
+    pub max_level: u32,
+}
+
+impl Default for XpCurve {
+    fn default() -> Self {
+        Self {
+            base_xp: 100,
+            exponent: 1.5,
+            max_level: 100,
+        }
+    }
+}
+
+impl XpCurve {
+    pub fn xp_for_level(&self, level: u32) -> u32 {
+        if level <= 1 { return 0; }
+        (self.base_xp as f32 * (level as f32).powf(self.exponent)) as u32
+    }
+    
+    pub fn total_xp_for_level(&self, level: u32) -> u32 {
+        (1..=level).map(|l| self.xp_for_level(l)).sum()
+    }
+    
+    pub fn level_from_xp(&self, xp: u32) -> u32 {
+        let mut level = 1;
+        while self.total_xp_for_level(level + 1) <= xp {
+            level += 1;
+        }
+        level
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum CurrencyType {
+    Xp,
+    HintTokens,
+    ContinueTokens,
+    SkillPoints,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum MasteryLevel { None = 0, Basic = 1, Proficient = 2, Mastered = 3 }
@@ -68,6 +113,36 @@ impl SkillTree {
                 completed.get(prereq).map_or(false, |p| p.status == NodeStatus::Completed || p.status == NodeStatus::Mastered)
             })
         }).collect()
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Wallet {
+    pub xp: u32,
+    pub hint_tokens: u32,
+    pub continue_tokens: u32,
+    pub skill_points: u32,
+}
+
+impl Wallet {
+    pub fn new() -> Self {
+        Self { xp: 0, hint_tokens: 0, continue_tokens: 0, skill_points: 0 }
+    }
+    pub fn add(&mut self, currency: CurrencyType, amount: u32) {
+        match currency {
+            CurrencyType::Xp => self.xp += amount,
+            CurrencyType::HintTokens => self.hint_tokens += amount,
+            CurrencyType::ContinueTokens => self.continue_tokens += amount,
+            CurrencyType::SkillPoints => self.skill_points += amount,
+        }
+    }
+    pub fn spend(&mut self, currency: CurrencyType, amount: u32) -> bool {
+        match currency {
+            CurrencyType::Xp => { if self.xp >= amount { self.xp -= amount; true } else { false } },
+            CurrencyType::HintTokens => { if self.hint_tokens >= amount { self.hint_tokens -= amount; true } else { false } },
+            CurrencyType::ContinueTokens => { if self.continue_tokens >= amount { self.continue_tokens -= amount; true } else { false } },
+            CurrencyType::SkillPoints => { if self.skill_points >= amount { self.skill_points -= amount; true } else { false } },
+        }
     }
 }
 

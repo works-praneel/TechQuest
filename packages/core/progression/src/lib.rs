@@ -21,7 +21,19 @@ pub enum ProgressionError {
     SerializationError(String),
 }
 
-pub type Result<T> = std::result::Result<T, ProgressionError>;
+impl From<ProgressionError> for JsValue {
+    fn from(err: ProgressionError) -> Self {
+        JsValue::from_str(&err.to_string())
+    }
+}
+
+impl From<serde_json::Error> for ProgressionError {
+    fn from(err: serde_json::Error) -> Self {
+        ProgressionError::SerializationError(err.to_string())
+    }
+}
+
+pub type ProgressionResult<T> = std::result::Result<T, ProgressionError>;
 
 mod types;
 pub use types::*;

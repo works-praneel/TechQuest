@@ -1,0 +1,25 @@
+{
+  "testing": {
+    "modules": {
+      "quality": {
+        "title": "Quality Engineering",
+        "lessons": [
+          { "id": "testing-401", "title": "Test Architecture & Strategy", "topics": ["test strategy", "test plan", "risk analysis", "test estimation", "metrics", "ROI of testing"] },
+          { "id": "testing-402", "title": "Test Data Management", "topics": ["synthetic data", "data masking", "database snapshots", "test data factories", "GDPR compliance"] },
+          { "id": "testing-403", "title": "Flaky Test Detection & Prevention", "topics": ["root causes", "quarantine", "retry strategies", "test isolation", "deterministic tests"] },
+          { "id": "testing-404", "title": "Shift-Left & Shift-Right", "topics": ["developer testing", "production monitoring", "canary analysis", "feature flags", "observability-driven"] }
+        ]
+      },
+      "capstone": {
+        "title": "Capstone Projects",
+        "lessons": [
+          { "id": "testing-501", "title": "Boss Battle: Test Legacy System", "type": "boss", "description": "Add comprehensive tests to untested 50K LOC legacy codebase" },
+          { "id": "testing-502", "title": "Boss Battle: E2E Test Suite", "type": "boss", "description": "Build maintainable E2E suite for complex web app with 200+ tests" },
+          { "id": "testing-503", "title": "Boss Battle: Testing Platform", "type": "boss", "description": "Build internal testing platform with reporting, flaky detection, parallel execution" },
+          { "id": "testing-601", "title": "Project: Mutation Testing Tool", "type": "project", "description": "Custom mutator for domain-specific language" },
+          { "id": "testing-602", "title": "Project: Visual Testing Platform", "type": "project", "description": "AI-powered visual regression with component library integration" }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "system-design": {
+    "modules": {
+      "case-studies": {
+        "title": "Real-World System Designs",
+        "lessons": [
+          { "id": "system-design-401", "title": "Design: URL Shortener", "topics": ["hashing", "base62", "collision handling", "analytics", "scaling to billions"] },
+          { "id": "system-design-402", "title": "Design: Rate Limiter", "topics": ["token bucket", "sliding window", "distributed", "Redis Lua", "algorithms comparison"] },
+          { "id": "system-design-403", "title": "Design: Notification System", "topics": ["push/email/SMS", "templates", "preferences", "delivery guarantees", "throttling"] },
+          { "id": "system-design-404", "title": "Design: Chat/Messaging", "topics": ["WebSocket", "presence", "message ordering", "group chat", "E2E encryption", "scaling"] },
+          { "id": "system-design-405", "title": "Design: Video Streaming", "topics": ["CDN", "adaptive bitrate", "HLS/DASH", "transcoding", "live vs VOD", "DRM"] },
+          { "id": "system-design-406", "title": "Design: Search Engine", "topics": ["crawling", "indexing", "ranking", "query processing", "personalization", "real-time"] }
+        ]
+      },
+      "capstone": {
+        "title": "Capstone Projects",
+        "lessons": [
+          { "id": "system-design-501", "title": "Boss Battle: Design Twitter/X", "type": "boss", "description": "Timeline, tweets, follow graph, search, trends at 300M DAU" },
+          { "id": "system-design-502", "title": "Boss Battle: Design Uber/Lyft", "type": "boss", "description": "Matching, routing, pricing, surge, payments, driver/rider apps" },
+          { "id": "system-design-503", "title": "Boss Battle: Design Netflix/YouTube", "type": "boss", "description": "Encoding, CDN, recommendation, playback, analytics at scale" },
+          { "id": "system-design-601", "title": "Project: Distributed Key-Value Store", "type": "project", "description": "Raft consensus, sharding, client library, admin CLI" },
+          { "id": "system-design-602", "title": "Project: API Gateway", "type": "project", "description": "Rate limiting, auth, routing, transformation, observability" },
+          { "id": "system-design-603", "title": "Project: Job Queue System", "type": "project", "description": "Priority queues, retries, scheduling, distributed workers, DLQ" }
+        ]
+      }
+    }
+  }
+}

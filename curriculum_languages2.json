@@ -1,0 +1,32 @@
+{
+  "languages": {
+    "modules": {
+      "dynamic": {
+        "title": "Dynamic Languages",
+        "lessons": [
+          { "id": "languages-401", "title": "TypeScript Advanced", "topics": ["conditional types", "mapped types", "template literals", "inference", "type-level programming"] },
+          { "id": "languages-402", "title": "Python Internals", "topics": ["CPython", "bytecode", "GIL", "asyncio", "type hints", "mypy", "performance"] },
+          { "id": "languages-403", "title": "JavaScript Engines", "topics": ["V8", "SpiderMonkey", "JIT", "hidden classes", "inline caching", "WASM integration"] }
+        ]
+      },
+      "compilers": {
+        "title": "Compilers & Runtime",
+        "lessons": [
+          { "id": "languages-501", "title": "Compiler Architecture", "topics": ["lexing", "parsing", "semantic analysis", "IR", "optimization", "code generation", "LLVM"] },
+          { "id": "languages-502", "title": "Runtime Systems", "topics": ["GC algorithms", "JIT compilation", "tiered compilation", "escape analysis", "devirtualization"] },
+          { "id": "languages-503", "title": "Language Implementation", "topics": ["interpreters", "bytecode VM", "AST walking", "continuation passing", "tail call optimization"] }
+        ]
+      },
+      "capstone": {
+        "title": "Capstone Projects",
+        "lessons": [
+          { "id": "languages-601", "title": "Boss Battle: Build a Language", "type": "boss", "description": "Design and implement a statically-typed language with type inference" },
+          { "id": "languages-602", "title": "Boss Battle: Compiler Optimization", "type": "boss", "description": "Implement SSA, loop optimization, vectorization in LLVM" },
+          { "id": "languages-603", "title": "Boss Battle: Runtime System", "type": "boss", "description": "Build GC + JIT for dynamic language" },
+          { "id": "languages-701", "title": "Project: TypeScript Library", "type": "project", "description": "Type-safe builder pattern with advanced type gymnastics" },
+          { "id": "languages-702", "title": "Project: Rust Crate", "type": "project", "description": "Zero-cost abstraction library with proc macros" }
+        ]
+      }
+    }
+  }
+}
