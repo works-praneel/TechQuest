@@ -1,16 +1,16 @@
 // Shared TypeScript validation schemas for TechQuest - Part 1
 import { z } from 'zod';
-import type { 
+import { 
   CurrencyType, 
   MasteryLevel, 
   NodeStatus, 
   SkillNodeType,
-  Wallet,
-  XpCurve,
-  SkillTreeNode,
-  SkillTree,
-  NodeProgress,
-  SkillTreeState,
+  type Wallet,
+  type XpCurve,
+  type SkillTreeNode,
+  type SkillTree,
+  type NodeProgress,
+  type SkillTreeState,
 } from './types';
 import type { LivesConfig } from './types-lives-hints';
 
