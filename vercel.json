@@ -1,0 +1,7 @@
+{
+  "framework": "vite",
+  "installCommand": "pnpm install",
+  "buildCommand": "pnpm --filter @techquest/web build",
+  "outputDirectory": "apps/web/dist",
+  "devCommand": "pnpm --filter @techquest/web dev"
+}

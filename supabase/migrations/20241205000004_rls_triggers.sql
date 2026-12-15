@@ -3,7 +3,7 @@
 ALTER TABLE profiles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE subjects ENABLE ROW LEVEL SECURITY;
 ALTER TABLE skill_nodes ENABLE ROW LEVEL SECURITY;
-ALTER TABLE user_progression ENABLE ROW LEVEL SECURITY;
+ALTER TABLE user_progressions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE node_progress ENABLE ROW LEVEL SECURITY;
 ALTER TABLE user_lives ENABLE ROW LEVEL SECURITY;
 ALTER TABLE user_hints ENABLE ROW LEVEL SECURITY;
@@ -30,13 +30,13 @@ CREATE POLICY "Skill nodes are publicly readable" ON skill_nodes
   FOR SELECT USING (true);
 
 -- User progression policies
-CREATE POLICY "Users can view own progression" ON user_progression
+CREATE POLICY "Users can view own progression" ON user_progressions
   FOR SELECT USING (auth.uid() = user_id);
 
-CREATE POLICY "Users can insert own progression" ON user_progression
+CREATE POLICY "Users can insert own progression" ON user_progressions
   FOR INSERT WITH CHECK (auth.uid() = user_id);
 
-CREATE POLICY "Users can update own progression" ON user_progression
+CREATE POLICY "Users can update own progression" ON user_progressions
   FOR UPDATE USING (auth.uid() = user_id);
 
 -- Node progress policies
@@ -108,7 +108,7 @@ CREATE TRIGGER update_subjects_updated_at BEFORE UPDATE ON subjects
 CREATE TRIGGER update_skill_nodes_updated_at BEFORE UPDATE ON skill_nodes
   FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 
-CREATE TRIGGER update_user_progression_updated_at BEFORE UPDATE ON user_progression
+CREATE TRIGGER update_user_progression_updated_at BEFORE UPDATE ON user_progressions
   FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 
 CREATE TRIGGER update_node_progress_updated_at BEFORE UPDATE ON node_progress
