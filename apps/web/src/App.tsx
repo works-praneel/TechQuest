@@ -8,6 +8,8 @@ import { useAuthStore } from './store/authStore';
 const LandingPage = lazy(() => import('./pages/LandingPage'));
 const LoginPage = lazy(() => import('./pages/LoginPage'));
 const RegisterPage = lazy(() => import('./pages/RegisterPage'));
+const TermsPage = lazy(() => import('./pages/TermsPage'));
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const DashboardPage = lazy(() => import('./pages/DashboardPage'));
 const SubjectPage = lazy(() => import('./pages/SubjectPage'));
 const SkillTreePage = lazy(() => import('./pages/SkillTreePage'));
@@ -38,6 +40,8 @@ function App() {
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
+        <Route path="/terms" element={<TermsPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
         
         {/* Protected routes */}
         <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
@@ -61,3 +65,4 @@ function App() {
 }
 
 export default App;
+

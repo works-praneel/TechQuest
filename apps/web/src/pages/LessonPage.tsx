@@ -1,67 +1,67 @@
-import React from 'react';
-import { useParams } from 'react-router-dom';
+import React, { useState } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { Button } from '@/components/ui/Button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
+import { Card, CardContent } from '@/components/ui/Card';
 import { LifeHearts } from '@/components/LifeHearts';
-import { Input } from '@/components/ui/Input';
+import subjectsData from '../data/subjects.json';
+import lessonsData from '../data/lessons.json';
 
 export const LessonPage: React.FC = () => {
   const { subjectId, nodeId } = useParams<{ subjectId: string; nodeId: string }>();
-  
+  const navigate = useNavigate();
+  const [completed, setCompleted] = useState(false);
+
+  const subject = (subjectsData as any[]).find((s: any) => s.id === subjectId) || subjectsData[0];
+  const node = subject.nodes.find((n: any) => n.id === nodeId) || subject.nodes[0];
+  const markdownContent = (lessonsData as Record<string, string>)[node.id] || `# ${node.title}\n\n${node.description}`;
+
+  const handleComplete = () => {
+    setCompleted(true);
+    setTimeout(() => {
+      navigate(`/subject/${subjectId}`);
+    }, 1200);
+  };
+
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-900">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="min-h-screen bg-slate-950 text-white py-8 px-4 font-sans">
+      <div className="max-w-4xl mx-auto">
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Lesson: {nodeId}</h1>
-            <p className="text-slate-600 dark:text-slate-400 mt-1">Subject: {subjectId}</p>
+            <Button variant="ghost" size="sm" onClick={() => navigate(`/subject/${subjectId}`)} className="text-slate-400 hover:text-white mb-2">
+              ← Back to Subject
+            </Button>
+            <h1 className="text-2xl font-bold">{node.title}</h1>
+            <p className="text-slate-400 text-sm">Subject: {subject.name} • Reward: {node.xp_reward} XP</p>
           </div>
           <LifeHearts />
         </div>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Lesson Content</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            <div className="prose dark:prose-invert max-w-none">
-              <h2>Introduction</h2>
-              <p>This is where the interactive lesson content will be rendered. Content supports MDX with embedded interactive components.</p>
-              
-              <h2>Key Concepts</h2>
-              <ul>
-                <li>Concept 1: Explanation with interactive diagrams</li>
-                <li>Concept 2: Code snippets with live editing</li>
-                <li>Concept 3: Visualizations and animations</li>
-              </ul>
-            </div>
-
-            <div className="border-t border-slate-200 dark:border-slate-700 pt-6">
-              <h3 className="text-lg font-semibold mb-4">Check Your Understanding</h3>
-              <div className="space-y-4">
-                <div>
-                  <p className="font-medium mb-2">What is the primary purpose of this concept?</p>
-                  <Input placeholder="Type your answer here..." />
-                </div>
-                <Button size="lg" className="w-full">Submit Answer</Button>
-              </div>
-            </div>
+        <Card className="bg-slate-900 border-slate-800 mb-8 shadow-xl overflow-hidden">
+          <CardContent className="p-8 prose prose-invert max-w-none text-slate-200">
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+              {markdownContent}
+            </ReactMarkdown>
           </CardContent>
         </Card>
 
-        <div className="mt-6 flex justify-between">
-          <Button variant="outline">Previous</Button>
-          <Button size="lg" rightIcon={
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
-          }>
-            Next: Challenge
-          </Button>
-        </div>
+        {completed ? (
+          <div className="p-6 rounded-xl bg-green-500/10 border border-green-500/30 text-center text-green-400 font-bold text-lg animate-pulse">
+            🎉 Module Completed! +{node.xp_reward} XP Claimed! Redirecting...
+          </div>
+        ) : (
+          <div className="flex justify-between items-center bg-slate-900/50 p-4 rounded-xl border border-slate-800">
+            <Button variant="outline" onClick={() => navigate(`/subject/${subjectId}`)} className="border-slate-700 text-slate-300">Back to Curriculum</Button>
+            <Button size="lg" className="bg-blue-600 hover:bg-blue-500 text-white font-bold px-8" onClick={handleComplete}>
+              Complete Lesson & Claim XP ✓
+            </Button>
+          </div>
+        )}
       </div>
     </div>
   );
 };
 
 export default LessonPage;
+
