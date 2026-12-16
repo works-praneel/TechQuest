@@ -1,3 +1,4 @@
+import { AuthProvider } from '@techquest/shared';
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
@@ -22,7 +23,7 @@ export const RegisterPage: React.FC = () => {
         email,
         username,
         preferences: { theme: 'system' as const, language: 'en', sound_enabled: true, music_enabled: true, auto_save_enabled: true, hint_tokens_notifications: true, streak_reminders: true, analytics_opt_in: false },
-        auth_provider: 'email' as const,
+        auth_provider: AuthProvider.Email,
         mfa_enabled: false,
         created_at: new Date().toISOString(),
         last_login_at: new Date().toISOString(),
