@@ -1,23 +1,35 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Suspense, lazy } from 'react';
 import { Layout } from './components/Layout';
 import { LoadingScreen } from './components/LoadingScreen';
+import { useAuthStore } from './store/authStore';
 
 // Lazy load pages for code splitting
-const LandingPage = lazy(() => import('./pages/LandingPage').then(m => ({ default: m.LandingPage })));
-const LoginPage = lazy(() => import('./pages/LoginPage').then(m => ({ default: m.LoginPage })));
-const RegisterPage = lazy(() => import('./pages/RegisterPage').then(m => ({ default: m.RegisterPage })));
-const DashboardPage = lazy(() => import('./pages/DashboardPage').then(m => ({ default: m.DashboardPage })));
-const SubjectPage = lazy(() => import('./pages/SubjectPage').then(m => ({ default: m.SubjectPage })));
-const SkillTreePage = lazy(() => import('./pages/SkillTreePage').then(m => ({ default: m.SkillTreePage })));
-const LessonPage = lazy(() => import('./pages/LessonPage').then(m => ({ default: m.LessonPage })));
-const ChallengePage = lazy(() => import('./pages/ChallengePage').then(m => ({ default: m.ChallengePage })));
-const ProjectPage = lazy(() => import('./pages/ProjectPage').then(m => ({ default: m.ProjectPage })));
-const QuizPage = lazy(() => import('./pages/QuizPage').then(m => ({ default: m.QuizPage })));
-const BossBattlePage = lazy(() => import('./pages/BossBattlePage').then(m => ({ default: m.BossBattlePage })));
-const ProfilePage = lazy(() => import('./pages/ProfilePage').then(m => ({ default: m.ProfilePage })));
-const SettingsPage = lazy(() => import('./pages/SettingsPage').then(m => ({ default: m.SettingsPage })));
-const ProgressPage = lazy(() => import('./pages/ProgressPage').then(m => ({ default: m.ProgressPage })));
+const LandingPage = lazy(() => import('./pages/LandingPage'));
+const LoginPage = lazy(() => import('./pages/LoginPage'));
+const RegisterPage = lazy(() => import('./pages/RegisterPage'));
+const DashboardPage = lazy(() => import('./pages/DashboardPage'));
+const SubjectPage = lazy(() => import('./pages/SubjectPage'));
+const SkillTreePage = lazy(() => import('./pages/SkillTreePage'));
+const LessonPage = lazy(() => import('./pages/LessonPage'));
+const ChallengePage = lazy(() => import('./pages/ChallengePage'));
+const ProjectPage = lazy(() => import('./pages/ProjectPage'));
+const QuizPage = lazy(() => import('./pages/QuizPage'));
+const BossBattlePage = lazy(() => import('./pages/BossBattlePage'));
+const ProfilePage = lazy(() => import('./pages/ProfilePage'));
+const SettingsPage = lazy(() => import('./pages/SettingsPage'));
+const ProgressPage = lazy(() => import('./pages/ProgressPage'));
+
+function ProtectedRoute({ children }: { children: React.ReactNode }) {
+  const isAuthenticated = useAuthStore(state => state.isAuthenticated);
+  const location = useLocation();
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  }
+
+  return <>{children}</>;
+}
 
 function App() {
   return (
@@ -28,7 +40,7 @@ function App() {
         <Route path="/register" element={<RegisterPage />} />
         
         {/* Protected routes */}
-        <Route element={<Layout />}>
+        <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/subject/:subjectId" element={<SubjectPage />} />
           <Route path="/subject/:subjectId/skill-tree" element={<SkillTreePage />} />
