@@ -11,7 +11,7 @@
     /* Bundler mode */
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
-    "verbatimModuleSyntax": true,
+    "verbatimModuleSyntax": false,
     "moduleDetection": "force",
     "noEmit": true,
 
@@ -19,7 +19,8 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["src/*"],
-      "@techquest/shared": ["../../packages/shared/src/index.ts"]
+      "@techquest/shared": ["../../packages/shared/src/index.ts"],
+      "@techquest/ui": ["../../packages/ui/src/index.ts"]
     },
 
     /* Linting */

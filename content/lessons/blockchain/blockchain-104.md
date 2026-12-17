@@ -1,15 +1,15 @@
 ---
 id: "blockchain-104"
-title: "Consensus Mechanisms Deep Dive"
+title: "Blockchain 104"
 type: "lesson"
 subject: "blockchain"
 estimatedTime: "1-2 hours"
 difficulty: "Intermediate"
 prerequisites: []
-tags: ["PoW vs PoS", "delegated PoS", "proof of authority", "finality", "fork choice rules"]
+tags: ["blockchain", "consensus", "PoS", "PoW", "delegated proof of stake"]
 ---
 
-# Consensus Mechanisms Deep Dive
+# Blockchain 104: Consensus Mechanisms
 
 ## Overview
 

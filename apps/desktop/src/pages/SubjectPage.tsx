@@ -12,6 +12,7 @@ interface SubjectModule {
 }
 
 interface SubjectData {
+  id: string;
   name: string;
   icon: string;
   description: string;
@@ -24,6 +25,7 @@ interface SubjectData {
 
 const subjectData: Record<string, SubjectData> = {
   blockchain: {
+    id: 'blockchain',
     name: 'Blockchain',
     icon: '⛓️',
     description: 'Master decentralized systems, smart contracts, and Web3 development.',
@@ -40,6 +42,7 @@ const subjectData: Record<string, SubjectData> = {
     ]
   },
   iot: {
+    id: 'iot',
     name: 'Internet of Things',
     icon: '📡',
     description: 'Build connected devices and IoT ecosystems from sensors to cloud.',
@@ -56,6 +59,7 @@ const subjectData: Record<string, SubjectData> = {
     ]
   },
   cybersecurity: {
+    id: 'cybersecurity',
     name: 'Cyber Security',
     icon: '🔒',
     description: 'Defend systems, networks, and data against modern threats.',
@@ -69,6 +73,60 @@ const subjectData: Record<string, SubjectData> = {
       { id: 'crypto', name: 'Applied Cryptography', nodes: 8, completed: 2, type: 'project' },
       { id: 'forensics', name: 'Digital Forensics', nodes: 10, completed: 0, type: 'quiz' },
       { id: 'redteam', name: 'Red Team Operations', nodes: 12, completed: 0, type: 'boss' },
+    ]
+  },
+  devops: {
+    id: 'devops',
+    name: 'DevOps',
+    icon: '☁️',
+    description: 'Master CI/CD, container orchestration, and cloud infrastructure.',
+    color: 'from-purple-500 to-indigo-600',
+    totalNodes: 44,
+    completedNodes: 10,
+    xpReward: 12500,
+    modules: [
+      { id: 'foundations', name: 'DevOps Foundations', nodes: 6, completed: 6, type: 'lesson' },
+      { id: 'ci', name: 'CI/CD', nodes: 8, completed: 2, type: 'lesson' },
+      { id: 'docker', name: 'Containerization', nodes: 6, completed: 1, type: 'challenge' },
+      { id: 'k8s', name: 'Kubernetes', nodes: 8, completed: 1, type: 'project' },
+      { id: 'iac', name: 'Infrastructure as Code', nodes: 6, completed: 0, type: 'quiz' },
+      { id: 'security', name: 'Security', nodes: 10, completed: 0, type: 'boss' },
+    ]
+  },
+  agile: {
+    id: 'agile',
+    name: 'Agile',
+    icon: '🎯',
+    description: 'Master Scrum, Kanban, product discovery, and agile leadership.',
+    color: 'from-green-500 to-emerald-600',
+    totalNodes: 35,
+    completedNodes: 8,
+    xpReward: 10000,
+    modules: [
+      { id: 'foundations', name: 'Agile Foundations', nodes: 6, completed: 6, type: 'lesson' },
+      { id: 'scrum', name: 'Scrum', nodes: 8, completed: 2, type: 'challenge' },
+      { id: 'kanban', name: 'Kanban', nodes: 6, completed: 0, type: 'lesson' },
+      { id: 'product', name: 'Product Management', nodes: 10, completed: 0, type: 'project' },
+      { id: 'advanced', name: 'Advanced Practices', nodes: 5, completed: 0, type: 'boss' },
+    ]
+  },
+  dsa: {
+    id: 'dsa',
+    name: 'DSA',
+    icon: '🧮',
+    description: 'Master fundamental data structures, algorithms, and problem-solving techniques.',
+    color: 'from-indigo-500 to-blue-600',
+    totalNodes: 55,
+    completedNodes: 12,
+    xpReward: 15000,
+    modules: [
+      { id: 'foundations', name: 'Foundations', nodes: 8, completed: 4, type: 'lesson' },
+      { id: 'arrays', name: 'Arrays', nodes: 8, completed: 2, type: 'lesson' },
+      { id: 'lists', name: 'Linked Lists', nodes: 6, completed: 1, type: 'challenge' },
+      { id: 'trees', name: 'Trees', nodes: 8, completed: 1, type: 'lesson' },
+      { id: 'graphs', name: 'Graphs', nodes: 8, completed: 0, type: 'project' },
+      { id: 'dp', name: 'Dynamic Programming', nodes: 8, completed: 0, type: 'quiz' },
+      { id: 'boss', name: 'Boss Battle', nodes: 2, completed: 0, type: 'boss' },
     ]
   },
 };

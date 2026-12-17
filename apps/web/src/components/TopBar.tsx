@@ -13,19 +13,20 @@ export function TopBar({ onMenuClick }: { onMenuClick: () => void }) {
     <header className="h-16 glass-strong border-b border-slate-700/50 flex items-center justify-between px-4 lg:px-6">
       <div className="flex items-center gap-4">
         <button
-          className="lg:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
+          className="lg:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-all active:scale-90"
           onClick={onMenuClick}
           aria-label="Open menu"
         >
           <Menu className="w-6 h-6" />
         </button>
         
+        {/* Search with expand animation */}
         <div className="relative hidden sm:block">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500" aria-hidden="true" />
+          <SearchIcon />
           <input
             type="search"
             placeholder="Search subjects, lessons..."
-            className="input pl-10 w-72 sm:w-96 bg-slate-800/50"
+            className="input pl-10 w-72 sm:w-96 bg-slate-800/50 transition-all duration-300"
             aria-label="Search"
           />
         </div>
@@ -39,6 +40,13 @@ export function TopBar({ onMenuClick }: { onMenuClick: () => void }) {
     </header>
   );
 }
+
+const SearchIcon = () => (
+  <Search 
+    className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500 transition-all duration-300" 
+    aria-hidden="true" 
+  />
+);
 
 function ThemeToggle({ theme, onToggle }: { theme: string; onToggle: () => void }) {
   return (
@@ -77,7 +85,7 @@ function NotificationsBell({ showNotifications, setShowNotifications }: { showNo
           <div className="max-h-64 overflow-y-auto">
             {[
               { id: 1, message: 'Daily login bonus: +1 Hint Token!', time: '2h ago', read: false },
-              { id: 2, message: 'You mastered "Introduction to Blockchain"!', time: '5h ago', read: false },
+              { id: 2, message: 'You mastered "Blockchain 101"!', time: '5h ago', read: false },
               { id: 3, message: 'New subject "Agentic AI" is now available!', time: '1d ago', read: true },
             ].map((notif) => (
               <div

@@ -4,15 +4,23 @@ import { syncProfile, syncProgression, syncNodeProgress, syncLives, syncHints, s
 export type { SyncStatus, SyncState };
 
 // Sync configuration
-const SYNC_INTERVAL_MS = 30000; // 30 seconds
+const SYNC_INTERVAL_MS = 15000;
 const MAX_RETRIES = 3;
 const RETRY_DELAY_MS = 1000;
+const STORAGE_PREFIX = 'tq_sync_';
 
 interface SyncOptions {
   userId: string;
   subjectId?: string;
   onStatusChange?: (status: SyncState) => void;
   onConflict?: (local: any, remote: any) => Promise<any>;
+}
+
+export interface OfflineProgressItem {
+  data: any;
+  version: number;
+  last_updated: string;
+  synced: boolean;
 }
 
 class SyncService {
@@ -77,6 +85,56 @@ class SyncService {
       this.syncInterval = null;
     }
     this.updateStatus({ status: 'offline' });
+  }
+
+  // ============================================================================
+  // Offline-First Persistence Methods
+  // ============================================================================
+
+  async saveOffline<T>(key: string, data: T): Promise<void> {
+    try {
+      const payload: OfflineProgressItem = {
+        data,
+        version: Date.now(),
+        last_updated: new Date().toISOString(),
+        synced: false,
+      };
+      localStorage.setItem(`${STORAGE_PREFIX}${key}`, JSON.stringify(payload));
+
+      // Track keys
+      const keysStr = localStorage.getItem(`${STORAGE_PREFIX}keys`) || '[]';
+      const keys: string[] = JSON.parse(keysStr);
+      if (!keys.includes(key)) {
+        keys.push(key);
+        localStorage.setItem(`${STORAGE_PREFIX}keys`, JSON.stringify(keys));
+      }
+
+      this.updateStatus({ pendingChanges: this.status.pendingChanges + 1 });
+    } catch (e) {
+      console.error('Failed to save offline:', e);
+    }
+  }
+
+  async getPendingChanges(): Promise<Record<string, OfflineProgressItem>> {
+    try {
+      const keysStr = localStorage.getItem(`${STORAGE_PREFIX}keys`) || '[]';
+      const keys: string[] = JSON.parse(keysStr);
+      const pending: Record<string, OfflineProgressItem> = {};
+
+      for (const key of keys) {
+        const itemStr = localStorage.getItem(`${STORAGE_PREFIX}${key}`);
+        if (itemStr) {
+          const item: OfflineProgressItem = JSON.parse(itemStr);
+          if (!item.synced) {
+            pending[key] = item;
+          }
+        }
+      }
+      return pending;
+    } catch (e) {
+      console.error('Failed to get pending changes:', e);
+      return {};
+    }
   }
 
   async syncNow(): Promise<boolean> {

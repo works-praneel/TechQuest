@@ -1,15 +1,15 @@
 ---
 id: "blockchain-105"
-title: "Cryptography in Blockchain"
+title: "Blockchain 105"
 type: "lesson"
 subject: "blockchain"
 estimatedTime: "1-2 hours"
 difficulty: "Intermediate"
 prerequisites: []
-tags: ["elliptic curve cryptography", "digital signatures", "hash functions", "key derivation", "BIP32/39/44"]
+tags: ["blockchain", "cryptography", "digital signatures", "hash functions", "key derivation"]
 ---
 
-# Cryptography in Blockchain
+# Blockchain 105: Cryptography in Blockchain
 
 ## Overview
 

@@ -1,8 +1,8 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Button } from '@/components/ui/Button';
-import { Badge } from '@/components/ui/Badge';
-import { Card, CardContent } from '@/components/ui/Card';
+import { Button } from '@techquest/ui';
+import { Badge } from '@techquest/ui';
+import { Card, CardContent } from '@techquest/ui';
 import subjectsData from '../data/subjects.json';
 
 export const SubjectPage: React.FC = () => {

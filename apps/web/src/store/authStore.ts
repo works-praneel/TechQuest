@@ -32,6 +32,7 @@ interface AuthState {
   addSkillPoints: (amount: number) => void;
   incrementStreak: () => void;
   resetStreak: () => void;
+  syncWithSupabase: () => void;
 }
 
 const calculateLevel = (totalXp: number): number => {
@@ -163,6 +164,15 @@ export const useAuthStore = create<AuthState>()(
 
       incrementStreak: () => set((state) => ({ streakDays: state.streakDays + 1 })),
       resetStreak: () => set({ streakDays: 0 }),
+      syncWithSupabase: async () => {
+        const { data: { session } } = await import('../lib/supabase').then(m => m.supabase.auth.getSession());
+        if (session) {
+          // Refresh session or update tokens in store
+          set({ token: session.access_token, refreshToken: session.refresh_token });
+        } else {
+          set({ user: null, isAuthenticated: false, token: null });
+        }
+      },
     }),
     {
       name: 'techquest-auth',

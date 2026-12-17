@@ -1,15 +1,15 @@
 ---
 id: "blockchain-102"
-title: "Bitcoin: The First Blockchain"
+title: "Blockchain 102"
 type: "lesson"
 subject: "blockchain"
 estimatedTime: "1-2 hours"
 difficulty: "Intermediate"
 prerequisites: []
-tags: ["UTXO model", "proof of work", "mining", "difficulty adjustment", "block rewards"]
+tags: ["blockchain", "bitcoin", "UTXO model", "proof of work", "mining"]
 ---
 
-# Bitcoin: The First Blockchain
+# Blockchain 102: Bitcoin and Cryptocurrencies
 
 ## Overview
 
