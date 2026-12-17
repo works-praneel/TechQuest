@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/Input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { useAuthStore } from '../store/authStore';
 import { signIn, signInWithOAuth } from '../lib/supabase';
-import { Github, Mail } from 'lucide-react';
+import { Github, Chrome } from 'lucide-react';
 
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
@@ -80,8 +80,8 @@ export const LoginPage: React.FC = () => {
             <Button variant="outline" onClick={() => handleOAuthSignIn('github')} className="border-slate-800 bg-slate-800/50 hover:bg-slate-800">
               <Github className="w-4 h-4 mr-2" /> GitHub
             </Button>
-            <Button variant="outline" onClick={() => { setEmail('demo@techquest.app'); setPassword('demo123'); }} className="border-slate-800 bg-slate-800/50 hover:bg-slate-800">
-              <Mail className="w-4 h-4 mr-2" /> Demo User
+            <Button variant="outline" onClick={() => handleOAuthSignIn('google')} className="border-slate-800 bg-slate-800/50 hover:bg-slate-800">
+              <Chrome className="w-4 h-4 mr-2" /> Google
             </Button>
           </div>
 

@@ -99,19 +99,42 @@ export const LandingPage: React.FC = () => {
         </section>
       </main>
 
-      <section className="border-t border-slate-200 dark:border-slate-700 py-12">
+      <footer className="border-t border-slate-200 dark:border-slate-700 py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-center text-sm text-slate-500 dark:text-slate-400 mb-8">Trusted by learners at</p>
-          <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12 opacity-60">
-            <span className="text-lg font-semibold text-slate-400 dark:text-slate-500">GitHub</span>
-            <span className="text-lg font-semibold text-slate-400 dark:text-slate-500">Vercel</span>
-            <span className="text-lg font-semibold text-slate-400 dark:text-slate-500">Netlify</span>
-            <span className="text-lg font-semibold text-slate-400 dark:text-slate-500">AWS</span>
-            <span className="text-lg font-semibold text-slate-400 dark:text-slate-500">Docker</span>
-            <span className="text-lg font-semibold text-slate-400 dark:text-slate-500">Kubernetes</span>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            <div>
+              <h3 className="text-lg font-bold text-white mb-4">TechQuest</h3>
+              <p className="text-slate-400 text-sm">Master tech skills through interactive learning. No boring tutorials. Just pure gameplay.</p>
+            </div>
+            <div>
+              <h3 className="text-lg font-bold text-white mb-4">Product</h3>
+              <ul className="space-y-2 text-slate-400 text-sm">
+                <li><Link to="/subjects" className="hover:text-white transition-colors">Subjects</Link></li>
+                <li><Link to="/pricing" className="hover:text-white transition-colors">Pricing</Link></li>
+                <li><Link to="/about" className="hover:text-white transition-colors">About</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-lg font-bold text-white mb-4">Legal</h3>
+              <ul className="space-y-2 text-slate-400 text-sm">
+                <li><Link to="/terms" className="hover:text-white transition-colors">Terms of Service</Link></li>
+                <li><Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-lg font-bold text-white mb-4">Connect</h3>
+              <div className="flex gap-4">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-white transition-colors">GitHub</a>
+                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-white transition-colors">Twitter</a>
+                <a href="https://discord.com" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-white transition-colors">Discord</a>
+              </div>
+            </div>
+          </div>
+          <div className="border-t border-slate-800 pt-8">
+            <p className="text-center text-slate-500 text-sm">&copy; 2024 TechQuest. All rights reserved.</p>
           </div>
         </div>
-      </section>
+      </footer>
     </div>
   );
 };
