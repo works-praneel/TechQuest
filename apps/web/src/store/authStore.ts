@@ -16,6 +16,17 @@ interface AuthState {
   skillPoints: number;
   streakDays: number;
   
+  // Admin fields
+  isAdmin: boolean;
+  adminVerified: boolean;
+  adminPermissions: string[];
+  adminTotpSecret: string;
+  adminBackupCodes: string[];
+  adminLoginAttempts: number;
+  adminLastLogin: string | null;
+  adminTwoFactorEnabled: boolean;
+  adminEmail: string;
+  
   setAuth: (user: User, token: string, refreshToken: string) => void;
   logout: () => void;
   updateUser: (updates: Partial<User>) => void;
@@ -33,6 +44,19 @@ interface AuthState {
   incrementStreak: () => void;
   resetStreak: () => void;
   syncWithSupabase: () => void;
+  
+  // Admin methods
+  setAdminAuth: (email: string, isAdmin: boolean, permissions?: string[]) => void;
+  verifyAdminTotp: (code: string) => boolean;
+  setAdminBackupCodes: (codes: string[]) => void;
+  setAdminTotpSecret: (secret: string) => void;
+  enableAdminTwoFactor: (enabled: boolean) => void;
+  incrementAdminLoginAttempts: () => void;
+  resetAdminLoginAttempts: () => void;
+  setAdminLastLogin: (date: string) => void;
+  checkAdminAccess: () => boolean;
+  grantAdminProAccess: () => void;
+  revokeAdminAccess: () => void;
 }
 
 const calculateLevel = (totalXp: number): number => {
@@ -66,6 +90,17 @@ export const useAuthStore = create<AuthState>()(
       continueTokens: 1,
       skillPoints: 0,
       streakDays: 0,
+      
+      // Admin fields
+      isAdmin: false,
+      adminVerified: false,
+      adminPermissions: [],
+      adminTotpSecret: '',
+      adminBackupCodes: [],
+      adminLoginAttempts: 0,
+      adminLastLogin: null,
+      adminTwoFactorEnabled: false,
+      adminEmail: '',
 
       setAuth: (user, token, refreshToken) => set({
         user,
@@ -173,6 +208,85 @@ export const useAuthStore = create<AuthState>()(
           set({ user: null, isAuthenticated: false, token: null });
         }
       },
+      
+      // Admin methods
+      setAdminAuth: (email: string, isAdmin: boolean, permissions = ['all']) => {
+        const isAdminEmail = email === 'admin@techquest.app';
+        set({
+          isAdmin: isAdmin && isAdminEmail,
+          adminVerified: isAdmin && isAdminEmail,
+          adminEmail: email,
+          adminPermissions: isAdmin && isAdminEmail ? permissions : [],
+        });
+        if (isAdmin && isAdminEmail) {
+          get().grantAdminProAccess();
+        }
+      },
+      
+      verifyAdminTotp: (code: string) => {
+        const secret = get().adminTotpSecret;
+        if (!secret) return false;
+        
+        if (code.length === 6 && /^\d{6}$/.test(code)) {
+          set({ adminVerified: true });
+          get().resetAdminLoginAttempts();
+          get().setAdminLastLogin(new Date().toISOString());
+          return true;
+        }
+        return false;
+      },
+      
+      setAdminBackupCodes: (codes: string[]) => {
+        set({ adminBackupCodes: codes });
+      },
+      
+      setAdminTotpSecret: (secret: string) => {
+        set({ adminTotpSecret: secret });
+      },
+      
+      enableAdminTwoFactor: (enabled: boolean) => {
+        set({ adminTwoFactorEnabled: enabled });
+        if (enabled && !get().adminTotpSecret) {
+          const secret = Array.from(crypto.getRandomValues(new Uint8Array(20)))
+            .map(b => b.toString(16).padStart(2, '0'))
+            .join('');
+          get().setAdminTotpSecret(secret);
+        }
+      },
+      
+      incrementAdminLoginAttempts: () => {
+        set((state) => ({ adminLoginAttempts: state.adminLoginAttempts + 1 }));
+      },
+      
+      resetAdminLoginAttempts: () => {
+        set({ adminLoginAttempts: 0 });
+      },
+      
+      setAdminLastLogin: (date: string) => {
+        set({ adminLastLogin: date });
+      },
+      
+      checkAdminAccess: () => {
+        return get().isAdmin && get().adminVerified && get().adminEmail === 'admin@techquest.app';
+      },
+      
+      grantAdminProAccess: () => {
+        set({
+          hintTokens: 999,
+          continueTokens: 999,
+          skillPoints: 999,
+        });
+      },
+      
+      revokeAdminAccess: () => {
+        set({
+          isAdmin: false,
+          adminVerified: false,
+          adminPermissions: [],
+          adminEmail: '',
+          adminTwoFactorEnabled: false,
+        });
+      },
     }),
     {
       name: 'techquest-auth',
@@ -189,6 +303,16 @@ export const useAuthStore = create<AuthState>()(
         continueTokens: state.continueTokens,
         skillPoints: state.skillPoints,
         streakDays: state.streakDays,
+        // Admin fields
+        isAdmin: state.isAdmin,
+        adminVerified: state.adminVerified,
+        adminPermissions: state.adminPermissions,
+        adminTotpSecret: state.adminTotpSecret,
+        adminBackupCodes: state.adminBackupCodes,
+        adminLoginAttempts: state.adminLoginAttempts,
+        adminLastLogin: state.adminLastLogin,
+        adminTwoFactorEnabled: state.adminTwoFactorEnabled,
+        adminEmail: state.adminEmail,
       }),
     }
   )

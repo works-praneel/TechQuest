@@ -1,9 +1,11 @@
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation, Outlet, NavLink } from 'react-router-dom';
 import { Suspense, lazy, useEffect } from 'react';
 import { Layout } from './components/Layout';
 import { LoadingScreen } from './components/LoadingScreen';
 import { useAuthStore } from './store/authStore';
 import { supabase } from './lib/supabase';
+import { Badge, Button } from '@techquest/ui';
+import { Shield } from 'lucide-react';
 
 // Lazy load pages for code splitting
 const LandingPage = lazy(() => import('./pages/LandingPage'));
@@ -23,6 +25,8 @@ const BossBattlePage = lazy(() => import('./pages/BossBattlePage'));
 const ProfilePage = lazy(() => import('./pages/ProfilePage'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 const ProgressPage = lazy(() => import('./pages/ProgressPage'));
+const AdminLoginPage = lazy(() => import('./pages/AdminLoginPage'));
+const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage'));
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const isAuthenticated = useAuthStore(state => state.isAuthenticated);
@@ -33,6 +37,75 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
   }
 
   return <>{children}</>;
+}
+
+function AdminProtectedRoute({ children }: { children: React.ReactNode }) {
+  const { isAuthenticated, checkAdminAccess } = useAuthStore();
+  const location = useLocation();
+
+  if (!isAuthenticated) {
+    return <Navigate to="/admin/login" state={{ from: location }} replace />;
+  }
+
+  if (!checkAdminAccess()) {
+    return <Navigate to="/admin/login" state={{ from: location }} replace />;
+  }
+
+  return <>{children}</>;
+}
+
+function AdminLayout() {
+  const { checkAdminAccess } = useAuthStore();
+  
+  if (!checkAdminAccess()) {
+    return <Navigate to="/admin/login" replace />;
+  }
+
+  return (
+    <div className="min-h-screen bg-slate-950">
+      <header className="h-16 glass-strong border-b border-slate-700/50 flex items-center justify-between px-4 lg:px-6">
+        <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center">
+              <Shield className="w-5 h-5 text-white" />
+            </div>
+            <span className="text-xl font-bold text-white">Admin Panel</span>
+            <Badge variant="default" className="bg-purple-600 text-white text-xs">Full Access</Badge>
+          </div>
+        </div>
+        
+        <nav className="flex items-center gap-2">
+          <AdminNavLink to="/admin">Dashboard</AdminNavLink>
+          <AdminNavLink to="/admin/users">Users</AdminNavLink>
+          <AdminNavLink to="/admin/content">Content</AdminNavLink>
+          <AdminNavLink to="/admin/analytics">Analytics</AdminNavLink>
+          <AdminNavLink to="/admin/settings">Settings</AdminNavLink>
+          
+          <Button variant="ghost" size="sm" onClick={() => useAuthStore.getState().logout()}>
+            Logout
+          </Button>
+        </nav>
+      </header>
+      <main className="max-w-7xl mx-auto px-4 lg:px-6 py-8">
+        <Outlet />
+      </main>
+    </div>
+  );
+}
+
+function AdminNavLink({ to, children }: { to: string; children: React.ReactNode }) {
+  return (
+    <NavLink
+      to={to}
+      className={({ isActive }) => `px-3 py-1.5 text-sm font-medium rounded-lg transition-all ${
+        isActive
+          ? 'bg-purple-600/20 text-purple-300'
+          : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
+      }`}
+    >
+      {children}
+    </NavLink>
+  );
 }
 
 function App() {
@@ -63,6 +136,16 @@ function App() {
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/admin/login" element={<AdminLoginPage />} />
+        
+        {/* Admin protected routes */}
+        <Route element={<AdminProtectedRoute><AdminLayout /></AdminProtectedRoute>}>
+          <Route path="/admin" element={<AdminDashboardPage />} />
+          <Route path="/admin/users" element={<AdminDashboardPage />} />
+          <Route path="/admin/content" element={<AdminDashboardPage />} />
+          <Route path="/admin/analytics" element={<AdminDashboardPage />} />
+          <Route path="/admin/settings" element={<AdminDashboardPage />} />
+        </Route>
         
         {/* Protected routes */}
         <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
