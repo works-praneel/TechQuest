@@ -1,15 +1,15 @@
 ---
 id: "blockchain-103"
-title: "Ethereum & Smart Contracts"
+title: "Blockchain 103"
 type: "lesson"
 subject: "blockchain"
 estimatedTime: "1-2 hours"
 difficulty: "Intermediate"
 prerequisites: []
-tags: ["EVM", "gas", "solidity basics", "account model", "transactions vs calls"]
+tags: ["blockchain", "ethereum", "smart contracts", "EVM", "solidity"]
 ---
 
-# Ethereum & Smart Contracts
+# Blockchain 103: Ethereum and Smart Contracts
 
 ## Overview
 

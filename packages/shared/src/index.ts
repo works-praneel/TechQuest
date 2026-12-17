@@ -12,6 +12,8 @@ export * from './types-lives-hints';
 // Session & Sync types
 export * from './types-session';
 
+export * from './sync';
+
 // Content types
 export * from './types-content';
 

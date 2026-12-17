@@ -1,15 +1,15 @@
 ---
 id: "blockchain-201"
-title: "Solidity Fundamentals"
+title: "Blockchain 201"
 type: "lesson"
 subject: "blockchain"
 estimatedTime: "1-2 hours"
 difficulty: "Intermediate"
 prerequisites: []
-tags: ["variables", "functions", "modifiers", "events", "error handling", "visibility"]
+tags: ["blockchain", "solidity", "smart contracts", "EVM"]
 ---
 
-# Solidity Fundamentals
+# Blockchain 201: Smart Contract Development
 
 ## Overview
 

@@ -1,15 +1,15 @@
 ---
 id: "blockchain-501"
-title: "Boss Battle: Build a DEX"
+title: "Blockchain 501"
 type: "boss"
 subject: "blockchain"
 estimatedTime: "4-6 hours"
 difficulty: "Advanced"
 prerequisites: []
-tags: []
+tags: ["blockchain", "defi", "dex", "smart contracts"]
 ---
 
-# Boss Battle: Build a DEX
+# Blockchain 501: Boss Battle - Build a DEX
 
 ## Overview
 

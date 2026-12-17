@@ -24,6 +24,7 @@
     "@tauri-apps/plugin-sql": "^2.7.0",
     "@tauri-apps/plugin-store": "^2.5.1",
     "@techquest/shared": "workspace:*",
+    "@techquest/ui": "workspace:*",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.0",
     "date-fns": "^3.3.1",

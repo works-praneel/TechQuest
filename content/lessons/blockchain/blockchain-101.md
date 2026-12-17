@@ -1,15 +1,15 @@
 ---
 id: "blockchain-101"
-title: "What is Blockchain? Core Concepts"
+title: "Blockchain 101"
 type: "lesson"
 subject: "blockchain"
 estimatedTime: "1-2 hours"
 difficulty: "Intermediate"
 prerequisites: []
-tags: ["distributed ledger", "immutability", "consensus", "cryptographic hashing", "merkle trees"]
+tags: ["blockchain", "distributed ledger", "immutability", "consensus", "cryptographic hashing", "merkle trees"]
 ---
 
-# What is Blockchain? Core Concepts
+# Blockchain 101: Introduction to Blockchain Fundamentals
 
 ## Overview
 

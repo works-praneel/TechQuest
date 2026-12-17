@@ -1,15 +1,15 @@
 ---
 id: "blockchain-106"
-title: "Blockchain Data Structures"
+title: "Blockchain 106"
 type: "lesson"
 subject: "blockchain"
 estimatedTime: "1-2 hours"
 difficulty: "Intermediate"
 prerequisites: []
-tags: ["merkle patricia tries", "state trees", "receipt trees", "block headers", "light client verification"]
+tags: ["blockchain", "data structures", "merkle trees", "state"]
 ---
 
-# Blockchain Data Structures
+# Blockchain 106: Data Structures and Light Clients
 
 ## Overview
 

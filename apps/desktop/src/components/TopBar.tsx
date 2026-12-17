@@ -77,7 +77,7 @@ function NotificationsBell({ showNotifications, setShowNotifications }: { showNo
           <div className="max-h-64 overflow-y-auto">
             {[
               { id: 1, message: 'Daily login bonus: +1 Hint Token!', time: '2h ago', read: false },
-              { id: 2, message: 'You mastered "Introduction to Blockchain"!', time: '5h ago', read: false },
+              { id: 2, message: 'You mastered "Blockchain 101"!', time: '5h ago', read: false },
               { id: 3, message: 'New subject "Agentic AI" is now available!', time: '1d ago', read: true },
             ].map((notif) => (
               <div
