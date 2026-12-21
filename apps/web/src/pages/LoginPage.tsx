@@ -1,12 +1,11 @@
-import { AuthProvider } from '@techquest/shared';
 import React, { useState } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
+import { Button, Input } from '@techquest/ui';
+import { Card, CardContent, CardHeader, CardTitle } from '@techquest/ui';
 import { useAuthStore } from '../store/authStore';
 import { signIn, signInWithOAuth } from '../lib/supabase';
 import { Github, Chrome } from 'lucide-react';
+import { AuthProvider, UserRole } from '@techquest/shared';
 
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
@@ -14,6 +13,7 @@ export const LoginPage: React.FC = () => {
   const setAuth = useAuthStore(state => state.setAuth);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [rememberMe, setRememberMe] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const from = (location.state as any)?.from?.pathname || '/dashboard';
@@ -38,18 +38,19 @@ export const LoginPage: React.FC = () => {
         username: data.user.user_metadata.username || data.user.email!.split('@')[0],
         preferences: data.user.user_metadata.preferences || { theme: 'system', language: 'en', sound_enabled: true, music_enabled: true, auto_save_enabled: true, hint_tokens_notifications: true, streak_reminders: true, analytics_opt_in: false },
         auth_provider: AuthProvider.Email,
+        role: UserRole.User,
         mfa_enabled: false,
         created_at: data.user.created_at,
         last_login_at: new Date().toISOString(),
       };
       
-      setAuth(authUser, data.session.access_token, data.session.refresh_token);
+      setAuth(authUser, data.session);
       navigate(from, { replace: true });
     }
     setIsLoading(false);
   };
 
-  const handleOAuthSignIn = async (provider: 'github' | 'google' | 'discord') => {
+  const handleOAuthSignIn = async (provider: 'github' | 'google') => {
     const { error: oauthError } = await signInWithOAuth(provider);
     if (oauthError) setError(oauthError.message);
   };
@@ -71,16 +72,38 @@ export const LoginPage: React.FC = () => {
             </Button>
           </form>
 
+          <div className="flex items-center justify-between">
+            <label className="flex items-center gap-2 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={rememberMe}
+                onChange={(e) => setRememberMe(e.target.checked)}
+                className="w-4 h-4 rounded border border-slate-600 bg-slate-800 text-blue-600 focus:ring-blue-500 focus:ring-2"
+              />
+              <span className="text-sm text-slate-300">Remember me</span>
+            </label>
+          </div>
+
           <div className="relative my-6">
             <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-slate-800"></div></div>
             <div className="relative flex justify-center text-xs uppercase"><span className="bg-slate-900 px-2 text-slate-500">Or continue with</span></div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-            <Button variant="outline" onClick={() => handleOAuthSignIn('github')} className="border-slate-800 bg-slate-800/50 hover:bg-slate-800">
+            <Button 
+              variant="outline" 
+              onClick={() => handleOAuthSignIn('github')} 
+              className="border-slate-800 bg-slate-800/50 hover:bg-slate-800"
+              disabled={isLoading}
+            >
               <Github className="w-4 h-4 mr-2" /> GitHub
             </Button>
-            <Button variant="outline" onClick={() => handleOAuthSignIn('google')} className="border-slate-800 bg-slate-800/50 hover:bg-slate-800">
+            <Button 
+              variant="outline" 
+              onClick={() => handleOAuthSignIn('google')} 
+              className="border-slate-800 bg-slate-800/50 hover:bg-slate-800"
+              disabled={isLoading}
+            >
               <Chrome className="w-4 h-4 mr-2" /> Google
             </Button>
           </div>
@@ -95,4 +118,5 @@ export const LoginPage: React.FC = () => {
 };
 
 export default LoginPage;
+
 
