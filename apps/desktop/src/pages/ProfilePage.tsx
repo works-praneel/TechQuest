@@ -1,7 +1,7 @@
 import React from 'react';
-import { Button } from '@/components/ui/Button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
+import { Button } from '@techquest/ui';
+import { Card, CardContent, CardHeader, CardTitle } from '@techquest/ui';
+import { Badge } from '@techquest/ui';
 
 export const ProfilePage: React.FC = () => {
   return (
@@ -95,3 +95,5 @@ export const ProfilePage: React.FC = () => {
 };
 
 export default ProfilePage;
+
+

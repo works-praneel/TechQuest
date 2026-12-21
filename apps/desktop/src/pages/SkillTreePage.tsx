@@ -1,7 +1,7 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
-import { Button } from '@/components/ui/Button';
-import { Card, CardContent } from '@/components/ui/Card';
+import { Button } from '@techquest/ui';
+import { Card, CardContent } from '@techquest/ui';
 
 export const SkillTreePage: React.FC = () => {
   const { subjectId } = useParams<{ subjectId: string }>();
@@ -33,3 +33,5 @@ export const SkillTreePage: React.FC = () => {
 };
 
 export default SkillTreePage;
+
+

@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@techquest/ui';
 import { useAuthStore } from '../store/authStore';
 import { signIn, signInWithOAuth } from '../lib/supabase';
 import { Github, Chrome } from 'lucide-react';
-import { AuthProvider, UserRole } from '@techquest/shared';
+import { AuthProvider, UserRole, isRateLimited, recordFailedAttempt, recordSuccessfulAuth } from '@techquest/shared';
 
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
@@ -23,15 +23,34 @@ export const LoginPage: React.FC = () => {
     setIsLoading(true);
     setError(null);
 
+    // Rate limiting: check if email is blocked before attempting sign-in
+    const rateLimit = isRateLimited(email);
+    if (rateLimit.limited) {
+      const minutes = Math.ceil(rateLimit.remainingLockoutMs / 60000);
+      setError(`Too many failed attempts. Try again in ${minutes} minute(s).`);
+      setIsLoading(false);
+      return;
+    }
+
     const { data, error: signInError } = await signIn(email, password);
 
     if (signInError) {
-      setError(signInError.message);
+      // Record failed attempt for rate limiting
+      const result = recordFailedAttempt(email);
+      if (!result.allowed) {
+        const minutes = Math.ceil(result.remainingLockoutMs / 60000);
+        setError(`Too many failed attempts. Try again in ${minutes} minute(s).`);
+      } else {
+        setError(signInError.message);
+      }
       setIsLoading(false);
       return;
     }
 
     if (data.user && data.session) {
+      // Successful auth — clear rate limit counter
+      recordSuccessfulAuth(email);
+
       const authUser = {
         id: data.user.id,
         email: data.user.email!,

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/Button';
+import { Button } from '@techquest/ui';
 import { motion } from 'framer-motion';
 
 const heroVariants = {
@@ -117,3 +117,4 @@ export const LandingPage: React.FC = () => {
 };
 
 export default LandingPage;
+

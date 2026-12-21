@@ -8,6 +8,7 @@ export default defineConfig({
     alias: {
       '@': path.resolve(__dirname, './src'),
       '@techquest/shared': path.resolve(__dirname, '../../packages/shared/dist'),
+      '@techquest/ui': path.resolve(__dirname, '../../packages/ui/src'),
     },
   },
   build: {

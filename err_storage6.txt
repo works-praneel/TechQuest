@@ -1,0 +1,2 @@
+﻿src/offline-db.ts(7,1): error TS6192: All imports in import declaration are unused.
+src/operations.ts(7,29): error TS2305: Module '"idb"' has no exported member 'IDBValidKey'.

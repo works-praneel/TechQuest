@@ -1,8 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
+import { Button, Input } from '@techquest/ui';
+import { Card, CardContent, CardHeader, CardTitle } from '@techquest/ui';
 
 export const RegisterPage: React.FC = () => {
   return (
@@ -76,3 +75,4 @@ export const RegisterPage: React.FC = () => {
 };
 
 export default RegisterPage;
+

@@ -19,7 +19,10 @@
     "paths": {
       "@/*": ["src/*"],
       "@techquest/shared": ["../../packages/shared/dist/index.d.ts"],
-      "@techquest/shared/*": ["../../packages/shared/dist/*"]
+      "@techquest/shared/*": ["../../packages/shared/dist/*"],
+      "@techquest/ui": ["../../packages/ui/src/index.ts"],
+      "@techquest/ui/*": ["../../packages/ui/src/*"],
+      "@techquest/storage": ["../../packages/core/storage/src"]
     }
   },
   "include": ["src", "src-tauri"],

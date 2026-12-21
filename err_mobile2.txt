@@ -1,0 +1,27 @@
+﻿src/pages/BossBattlePage.tsx(3,31): error TS2307: Cannot find module '@techquest/ui' or its corresponding type declarations.
+src/pages/BossBattlePage.tsx(4,58): error TS2307: Cannot find module '@techquest/ui' or its corresponding type declarations.
+src/pages/ChallengePage.tsx(3,31): error TS2307: Cannot find module '@techquest/ui' or its corresponding type declarations.
+src/pages/ChallengePage.tsx(4,58): error TS2307: Cannot find module '@techquest/ui' or its corresponding type declarations.
+src/pages/DashboardPage.tsx(2,35): error TS2307: Cannot find module '@techquest/ui' or its corresponding type declarations.
+src/pages/LandingPage.tsx(3,24): error TS2307: Cannot find module '@techquest/ui' or its corresponding type declarations.
+src/pages/LessonPage.tsx(3,31): error TS2307: Cannot find module '@techquest/ui' or its corresponding type declarations.
+src/pages/LessonPage.tsx(4,58): error TS2307: Cannot find module '@techquest/ui' or its corresponding type declarations.
+src/pages/LoginPage.tsx(3,31): error TS2307: Cannot find module '@techquest/ui' or its corresponding type declarations.
+src/pages/LoginPage.tsx(4,58): error TS2307: Cannot find module '@techquest/ui' or its corresponding type declarations.
+src/pages/ProfilePage.tsx(2,24): error TS2307: Cannot find module '@techquest/ui' or its corresponding type declarations.
+src/pages/ProfilePage.tsx(3,58): error TS2307: Cannot find module '@techquest/ui' or its corresponding type declarations.
+src/pages/ProfilePage.tsx(4,23): error TS2307: Cannot find module '@techquest/ui' or its corresponding type declarations.
+src/pages/ProjectPage.tsx(3,24): error TS2307: Cannot find module '@techquest/ui' or its corresponding type declarations.
+src/pages/ProjectPage.tsx(4,58): error TS2307: Cannot find module '@techquest/ui' or its corresponding type declarations.
+src/pages/ProjectPage.tsx(6,23): error TS2307: Cannot find module '@techquest/ui' or its corresponding type declarations.
+src/pages/QuizPage.tsx(4,23): error TS2307: Cannot find module '@techquest/ui' or its corresponding type declarations.
+src/pages/RegisterPage.tsx(3,31): error TS2307: Cannot find module '@techquest/ui' or its corresponding type declarations.
+src/pages/RegisterPage.tsx(4,58): error TS2307: Cannot find module '@techquest/ui' or its corresponding type declarations.
+src/pages/SettingsPage.tsx(2,24): error TS2307: Cannot find module '@techquest/ui' or its corresponding type declarations.
+src/pages/SettingsPage.tsx(3,58): error TS2307: Cannot find module '@techquest/ui' or its corresponding type declarations.
+src/pages/SkillTreePage.tsx(3,24): error TS2307: Cannot find module '@techquest/ui' or its corresponding type declarations.
+src/pages/SkillTreePage.tsx(4,35): error TS2307: Cannot find module '@techquest/ui' or its corresponding type declarations.
+src/pages/SubjectPage.tsx(3,24): error TS2307: Cannot find module '@techquest/ui' or its corresponding type declarations.
+src/pages/SubjectPage.tsx(4,23): error TS2307: Cannot find module '@techquest/ui' or its corresponding type declarations.
+src/store/authStore.ts(4,15): error TS6196: 'User' is declared but never used.
+src/store/authStore.ts(252,18): error TS6133: 'event' is declared but its value is never read.

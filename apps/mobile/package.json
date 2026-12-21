@@ -15,6 +15,7 @@
     "@radix-ui/react-slot": "^1.0.2",
     "@supabase/supabase-js": "^2.39.0",
     "@tauri-apps/api": "^2.0.0",
+    "@techquest/ui": "workspace:*",
     "@techquest/shared": "workspace:*",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.0",

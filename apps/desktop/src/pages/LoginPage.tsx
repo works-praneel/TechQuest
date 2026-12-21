@@ -4,6 +4,7 @@ import { Button, Input } from '@techquest/ui';
 import { Card, CardContent, CardHeader, CardTitle } from '@techquest/ui';
 import { signIn, signInWithOAuth } from '../lib/supabase';
 import { useAuthStore } from '../store/authStore';
+import { isRateLimited, recordFailedAttempt, recordSuccessfulAuth } from '@techquest/shared';
 
 export const LoginPage: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -18,11 +19,27 @@ export const LoginPage: React.FC = () => {
     setError(null);
     setLoading(true);
 
+    // Rate limiting: check if email is blocked before attempting sign-in
+    const rateLimit = isRateLimited(email);
+    if (rateLimit.limited) {
+      const minutes = Math.ceil(rateLimit.remainingLockoutMs / 60000);
+      setError(`Too many failed attempts. Try again in ${minutes} minute(s).`);
+      setLoading(false);
+      return;
+    }
+
     try {
       const { data, error: supabaseError } = await signIn(email, password);
 
       if (supabaseError) {
-        setError(supabaseError.message || 'Login failed. Please try again.');
+        // Record failed attempt for rate limiting
+        const result = recordFailedAttempt(email);
+        if (!result.allowed) {
+          const minutes = Math.ceil(result.remainingLockoutMs / 60000);
+          setError(`Too many failed attempts. Try again in ${minutes} minute(s).`);
+        } else {
+          setError(supabaseError.message || 'Login failed. Please try again.');
+        }
         setLoading(false);
         return;
       }
@@ -35,6 +52,9 @@ export const LoginPage: React.FC = () => {
         setLoading(false);
         return;
       }
+
+      // Successful auth — clear rate limit counter
+      recordSuccessfulAuth(email);
 
       const { mapSupabaseUserToShared } = await import('@techquest/shared');
       const sharedUser = mapSupabaseUserToShared(user);

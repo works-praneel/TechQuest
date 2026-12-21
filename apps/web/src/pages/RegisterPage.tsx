@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@techquest/ui';
 import { useAuthStore } from '../store/authStore';
 import { signUp, signInWithOAuth } from '../lib/supabase';
 import { Github, Chrome } from 'lucide-react';
-import { mapSupabaseUserToShared } from '@techquest/shared';
+import { mapSupabaseUserToShared, validatePassword, isRateLimited, recordFailedAttempt, recordSuccessfulAuth } from '@techquest/shared';
 
 export const RegisterPage: React.FC = () => {
   const navigate = useNavigate();
@@ -22,29 +22,19 @@ export const RegisterPage: React.FC = () => {
     setError(null);
     setIsLoading(true);
 
-    // Password strength validation: 16+ chars, upper, lower, number, special
-    if (password.length < 16) {
-      setError('Password must be at least 16 characters long.');
+    // Password strength validation using shared validatePassword (min 8, max 64, upper/lower/number/special)
+    const passwordValidation = validatePassword(password);
+    if (!passwordValidation.valid) {
+      setError(passwordValidation.errors[0]);
       setIsLoading(false);
       return;
     }
-    if (!/[A-Z]/.test(password)) {
-      setError('Password must contain at least one uppercase letter.');
-      setIsLoading(false);
-      return;
-    }
-    if (!/[a-z]/.test(password)) {
-      setError('Password must contain at least one lowercase letter.');
-      setIsLoading(false);
-      return;
-    }
-    if (!/[0-9]/.test(password)) {
-      setError('Password must contain at least one number.');
-      setIsLoading(false);
-      return;
-    }
-    if (!/[^A-Za-z0-9]/.test(password)) {
-      setError('Password must contain at least one special character.');
+
+    // Rate limiting: check if email is blocked before attempting registration
+    const rateLimit = isRateLimited(email);
+    if (rateLimit.limited) {
+      const minutes = Math.ceil(rateLimit.remainingLockoutMs / 60000);
+      setError(`Too many registration attempts. Try again in ${minutes} minute(s).`);
       setIsLoading(false);
       return;
     }
@@ -53,7 +43,14 @@ export const RegisterPage: React.FC = () => {
       const { data, error: signUpError } = await signUp(email, password, username);
 
       if (signUpError) {
-        setError(signUpError.message || 'Registration failed. Please try again.');
+        // Record failed attempt for rate limiting
+        const result = recordFailedAttempt(email);
+        if (!result.allowed) {
+          const minutes = Math.ceil(result.remainingLockoutMs / 60000);
+          setError(`Too many registration attempts. Try again in ${minutes} minute(s).`);
+        } else {
+          setError(signUpError.message || 'Registration failed. Please try again.');
+        }
         setIsLoading(false);
         return;
       }
@@ -66,6 +63,9 @@ export const RegisterPage: React.FC = () => {
         setIsLoading(false);
         return;
       }
+
+      // Successful auth — clear rate limit counter
+      recordSuccessfulAuth(email);
 
       // If email confirmation is required, session may be null
       if (session) {

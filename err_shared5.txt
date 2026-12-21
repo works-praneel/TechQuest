@@ -1,0 +1,4 @@
+﻿src/auth.ts(133,3): error TS2322: Type '{ id: string; email: string; username: any; avatar_url: any; display_name: any; preferences: UserPreferences; auth_provider: AuthProvider; mfa_enabled: boolean; created_at: string; last_login_at?: string | undefined; updated_at: string; }' is not assignable to type 'User'.
+  Types of property 'last_login_at' are incompatible.
+    Type 'string | undefined' is not assignable to type 'string'.
+      Type 'undefined' is not assignable to type 'string'.

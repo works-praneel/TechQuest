@@ -1,0 +1,15 @@
+﻿src/store/authStore.ts(112,18): error TS1005: ',' expected.
+src/store/authStore.ts(126,15): error TS1005: ',' expected.
+src/store/authStore.ts(135,20): error TS1005: ',' expected.
+src/store/authStore.ts(136,21): error TS1005: ',' expected.
+src/store/authStore.ts(138,12): error TS1005: ',' expected.
+src/store/authStore.ts(144,20): error TS1005: ',' expected.
+src/store/authStore.ts(146,22): error TS1005: ',' expected.
+src/store/authStore.ts(155,24): error TS1005: ',' expected.
+src/store/authStore.ts(157,26): error TS1005: ',' expected.
+src/store/authStore.ts(166,21): error TS1005: ',' expected.
+src/store/authStore.ts(168,22): error TS1005: ',' expected.
+src/store/authStore.ts(169,18): error TS1005: ',' expected.
+src/store/authStore.ts(171,23): error TS1005: ',' expected.
+src/store/authStore.ts(188,21): error TS1005: ',' expected.
+src/store/authStore.ts(224,5): error TS1135: Argument expression expected.

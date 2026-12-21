@@ -1,0 +1,1 @@
+﻿src/auth.ts(139,62): error TS1361: 'AuthProvider' cannot be used as a value because it was imported using 'import type'.

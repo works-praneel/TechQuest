@@ -1,0 +1,2 @@
+﻿src/auth.ts(137,5): error TS2353: Object literal may only specify known properties, and 'display_name' does not exist in type 'User'.
+src/auth.ts(139,45): error TS2552: Cannot find name 'AuthProvider'. Did you mean 'Provider'?

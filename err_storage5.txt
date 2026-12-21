@@ -1,0 +1,6 @@
+﻿src/index.ts(8,10): error TS2724: '"./operations"' has no exported member named 'getOfflineDB'. Did you mean 'OfflineDB'?
+src/offline-db.ts(7,1): error TS6192: All imports in import declaration are unused.
+src/offline-db.ts(8,1): error TS6192: All imports in import declaration are unused.
+src/operations.ts(135,64): error TS2345: Argument of type 'false' is not assignable to parameter of type 'IDBValidKey | IDBKeyRange | null | undefined'.
+../../shared/src/auth.ts(6,63): error TS6196: 'Provider' is declared but never used.
+../../shared/src/auth.ts(7,35): error TS6196: 'UserPreferences' is declared but never used.

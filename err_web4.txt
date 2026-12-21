@@ -1,0 +1,1 @@
+﻿src/lib/offline-db2.ts(15,1): error TS1128: Declaration or statement expected.

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Button } from '@/components/ui/Button';
-import { Badge } from '@/components/ui/Badge';
+import { Button } from '@techquest/ui';
+import { Badge } from '@techquest/ui';
 
 interface SubjectModule {
   id: string;
@@ -128,3 +128,4 @@ export const SubjectPage: React.FC = () => {
 };
 
 export default SubjectPage;
+

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
 import { LifeHearts } from '@/components/LifeHearts';
-import { Badge } from '@/components/ui/Badge';
+import { Badge } from '@techquest/ui';
 
 export const QuizPage: React.FC = () => {
   const { subjectId, nodeId } = useParams<{ subjectId: string; nodeId: string }>();
@@ -25,3 +25,4 @@ export const QuizPage: React.FC = () => {
 };
 
 export default QuizPage;
+

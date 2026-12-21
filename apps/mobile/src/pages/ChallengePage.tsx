@@ -1,9 +1,8 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
-import { Button } from '@/components/ui/Button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
+import { Button, Badge } from '@techquest/ui';
+import { Card, CardContent, CardHeader, CardTitle } from '@techquest/ui';
 import { LifeHearts } from '@/components/LifeHearts';
-import { Badge } from '@/components/ui/Badge';
 
 export const ChallengePage: React.FC = () => {
   const { subjectId, nodeId } = useParams<{ subjectId: string; nodeId: string }>();
@@ -63,3 +62,4 @@ function solve(input) {
 };
 
 export default ChallengePage;
+

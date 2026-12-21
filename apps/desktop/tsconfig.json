@@ -15,10 +15,13 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
-    "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"],
-      "@techquest/shared/*": ["../../packages/shared/src/*"]
+      "@/*": ["./src/*"],
+      "@techquest/shared": ["../../packages/shared/src/index.ts"],
+      "@techquest/shared/*": ["../../packages/shared/src/*"],
+      "@techquest/ui": ["../../packages/ui/src/index.ts"],
+      "@techquest/ui/*": ["../../packages/ui/src/*"],
+      "@techquest/storage": ["../../packages/core/storage/src"]
     }
   },
   "include": ["src"],

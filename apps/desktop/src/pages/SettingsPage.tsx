@@ -1,6 +1,6 @@
 import React from 'react';
-import { Button } from '@/components/ui/Button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
+import { Button } from '@techquest/ui';
+import { Card, CardContent, CardHeader, CardTitle } from '@techquest/ui';
 
 export const SettingsPage: React.FC = () => {
   return (
@@ -118,3 +118,5 @@ export const SettingsPage: React.FC = () => {
 };
 
 export default SettingsPage;
+
+

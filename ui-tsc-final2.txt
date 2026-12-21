@@ -1,0 +1,8 @@
+packages/ui/src/components/ui/Select.tsx(9,15): error TS2322: Type '{ children: ReactNode; id?: string | undefined; role?: AriaRole | undefined; name?: string | undefined; required?: boolean | undefined; size?: number | undefined; ... 263 more ...; key?: Key | ... 1 more ... | undefined; }' is not assignable to type '{ value?: string | undefined; defaultValue?: string | undefined; onValueChange?: ((value: string) => void) | undefined; }'.
+  Types of property 'defaultValue' are incompatible.
+    Type 'string | number | readonly string[] | undefined' is not assignable to type 'string | undefined'.
+      Type 'number' is not assignable to type 'string'.
+packages/ui/src/components/ui/Select.tsx(12,8): error TS2322: Type '{ children: Element; id?: string | undefined; role?: AriaRole | undefined; name?: string | undefined; required?: boolean | undefined; size?: number | undefined; disabled?: boolean | undefined; ... 262 more ...; key?: Key | ... 1 more ... | undefined; }' is not assignable to type '{ value?: string | undefined; defaultValue?: string | undefined; onValueChange?: ((value: string) => void) | undefined; }'.
+  Types of property 'defaultValue' are incompatible.
+    Type 'string | number | readonly string[] | undefined' is not assignable to type 'string | undefined'.
+      Type 'number' is not assignable to type 'string'.

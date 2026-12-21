@@ -1,0 +1,2 @@
+﻿src/auth.ts(139,5): error TS2322: Type 'string' is not assignable to type 'AuthProvider'.
+src/auth.ts(329,15): error TS2305: Module '"@supabase/supabase-js"' has no exported member 'SupabaseUser'.

@@ -4,6 +4,7 @@ import { Button, Input } from '@techquest/ui';
 import { Card, CardContent, CardHeader, CardTitle } from '@techquest/ui';
 import { signUp, signInWithOAuth } from '../lib/supabase';
 import { useAuthStore } from '../store/authStore';
+import { validatePassword, isRateLimited, recordFailedAttempt, recordSuccessfulAuth, mapSupabaseUserToShared } from '@techquest/shared';
 
 export const RegisterPage: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -20,29 +21,10 @@ export const RegisterPage: React.FC = () => {
     setError(null);
     setLoading(true);
 
-    // Password strength validation: 16+ chars, upper, lower, number, special
-    if (password.length < 16) {
-      setError('Password must be at least 16 characters long.');
-      setLoading(false);
-      return;
-    }
-    if (!/[A-Z]/.test(password)) {
-      setError('Password must contain at least one uppercase letter.');
-      setLoading(false);
-      return;
-    }
-    if (!/[a-z]/.test(password)) {
-      setError('Password must contain at least one lowercase letter.');
-      setLoading(false);
-      return;
-    }
-    if (!/[0-9]/.test(password)) {
-      setError('Password must contain at least one number.');
-      setLoading(false);
-      return;
-    }
-    if (!/[^A-Za-z0-9]/.test(password)) {
-      setError('Password must contain at least one special character.');
+    // Password strength validation using shared validatePassword (min 8, max 64, upper/lower/number/special)
+    const passwordValidation = validatePassword(password);
+    if (!passwordValidation.valid) {
+      setError(passwordValidation.errors[0]);
       setLoading(false);
       return;
     }
@@ -53,11 +35,27 @@ export const RegisterPage: React.FC = () => {
       return;
     }
 
+    // Rate limiting: check if email is blocked before attempting registration
+    const rateLimit = isRateLimited(email);
+    if (rateLimit.limited) {
+      const minutes = Math.ceil(rateLimit.remainingLockoutMs / 60000);
+      setError(`Too many registration attempts. Try again in ${minutes} minute(s).`);
+      setLoading(false);
+      return;
+    }
+
     try {
       const { data, error: signUpError } = await signUp(email, password, username);
 
       if (signUpError) {
-        setError(signUpError.message || 'Registration failed. Please try again.');
+        // Record failed attempt for rate limiting
+        const result = recordFailedAttempt(email);
+        if (!result.allowed) {
+          const minutes = Math.ceil(result.remainingLockoutMs / 60000);
+          setError(`Too many registration attempts. Try again in ${minutes} minute(s).`);
+        } else {
+          setError(signUpError.message || 'Registration failed. Please try again.');
+        }
         setLoading(false);
         return;
       }
@@ -71,8 +69,10 @@ export const RegisterPage: React.FC = () => {
         return;
       }
 
+      // Successful auth — clear rate limit counter
+      recordSuccessfulAuth(email);
+
       if (session) {
-        const { mapSupabaseUserToShared } = await import('@techquest/shared');
         const sharedUser = mapSupabaseUserToShared(user);
         setAuth(sharedUser, session);
         navigate('/dashboard', { replace: true });

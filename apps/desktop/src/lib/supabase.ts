@@ -2,7 +2,6 @@ import { createClient, SupabaseClient, User, Session, AuthChangeEvent, Provider 
 
 // Supabase configuration - these should be set via environment variables
 const getEnv = (key: string, defaultValue: string): string => {
-  // @ts-expect-error - Vite adds env to import.meta
   return import.meta.env?.[key] || defaultValue;
 };
 
@@ -60,6 +59,11 @@ export const signInWithOAuth = async (provider: 'github' | 'google' | 'discord')
     provider: provider as Provider,
     options: {
       redirectTo: `${window.location.origin}/auth/callback`,
+      queryParams: {
+        // Add additional query params for refresh tokens
+        access_type: 'offline',
+        prompt: 'consent',
+      },
     },
   });
   return { data, error };
