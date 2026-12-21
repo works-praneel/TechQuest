@@ -1,0 +1,107 @@
+[
+  {
+    "id": "blockchain",
+    "name": "Blockchain",
+    "icon": "⛓️",
+    "description": "Master decentralized systems, smart contracts, and Web3 development.",
+    "color": "from-orange-500 to-amber-600",
+    "estimated_hours": 45,
+    "difficulty": "Intermediate",
+    "nodes": 5,
+    "modules": [
+      { "id": "basics", "name": "Blockchain Basics", "type": "lesson" },
+      { "id": "crypto", "name": "Cryptography Fundamentals", "type": "challenge" },
+      { "id": "ethereum", "name": "Ethereum & Smart Contracts", "type": "project" },
+      { "id": "defi", "name": "DeFi Protocols", "type": "quiz" },
+      { "id": "advanced", "name": "Advanced Topics", "type": "boss" }
+    ]
+  },
+  {
+    "id": "iot",
+    "name": "Internet of Things",
+    "icon": "📡",
+    "description": "Build connected devices and IoT ecosystems from sensors to cloud.",
+    "color": "from-blue-500 to-cyan-600",
+    "estimated_hours": 38,
+    "difficulty": "Intermediate",
+    "nodes": 5,
+    "modules": [
+      { "id": "sensors", "name": "Sensors & Actuators", "type": "lesson" },
+      { "id": "protocols", "name": "Communication Protocols", "type": "challenge" },
+      { "id": "edge", "name": "Edge Computing", "type": "project" },
+      { "id": "cloud", "name": "Cloud Integration", "type": "quiz" },
+      { "id": "security", "name": "IoT Security", "type": "boss" }
+    ]
+  },
+  {
+    "id": "cybersecurity",
+    "name": "Cyber Security",
+    "icon": "🔒",
+    "description": "Defend systems, networks, and data against modern threats.",
+    "color": "from-red-500 to-rose-600",
+    "estimated_hours": 52,
+    "difficulty": "Advanced",
+    "nodes": 5,
+    "modules": [
+      { "id": "network", "name": "Network Security", "type": "lesson" },
+      { "id": "web", "name": "Web Application Security", "type": "challenge" },
+      { "id": "crypto", "name": "Applied Cryptography", "type": "project" },
+      { "id": "forensics", "name": "Digital Forensics", "type": "quiz" },
+      { "id": "redteam", "name": "Red Team Operations", "type": "boss" }
+    ]
+  },
+  {
+    "id": "devops",
+    "name": "DevOps",
+    "icon": "☁️",
+    "description": "Master CI/CD, container orchestration, and cloud infrastructure.",
+    "color": "from-purple-500 to-indigo-600",
+    "estimated_hours": 44,
+    "difficulty": "Intermediate",
+    "nodes": 6,
+    "modules": [
+      { "id": "foundations", "name": "DevOps Foundations", "type": "lesson" },
+      { "id": "ci", "name": "CI/CD", "type": "lesson" },
+      { "id": "docker", "name": "Containerization", "type": "challenge" },
+      { "id": "k8s", "name": "Kubernetes", "type": "project" },
+      { "id": "iac", "name": "Infrastructure as Code", "type": "quiz" },
+      { "id": "security", "name": "Security", "type": "boss" }
+    ]
+  },
+  {
+    "id": "agile",
+    "name": "Agile",
+    "icon": "🎯",
+    "description": "Master Scrum, Kanban, product discovery, and agile leadership.",
+    "color": "from-green-500 to-emerald-600",
+    "estimated_hours": 35,
+    "difficulty": "Beginner",
+    "nodes": 5,
+    "modules": [
+      { "id": "foundations", "name": "Agile Foundations", "type": "lesson" },
+      { "id": "scrum", "name": "Scrum", "type": "challenge" },
+      { "id": "kanban", "name": "Kanban", "type": "lesson" },
+      { "id": "product", "name": "Product Management", "type": "project" },
+      { "id": "advanced", "name": "Advanced Practices", "type": "boss" }
+    ]
+  },
+  {
+    "id": "dsa",
+    "name": "DSA",
+    "icon": "🧮",
+    "description": "Master fundamental data structures, algorithms, and problem-solving techniques.",
+    "color": "from-indigo-500 to-blue-600",
+    "estimated_hours": 55,
+    "difficulty": "Advanced",
+    "nodes": 7,
+    "modules": [
+      { "id": "foundations", "name": "Foundations", "type": "lesson" },
+      { "id": "arrays", "name": "Arrays", "type": "lesson" },
+      { "id": "lists", "name": "Linked Lists", "type": "challenge" },
+      { "id": "trees", "name": "Trees", "type": "lesson" },
+      { "id": "graphs", "name": "Graphs", "type": "project" },
+      { "id": "dp", "name": "Dynamic Programming", "type": "quiz" },
+      { "id": "boss", "name": "Boss Battle", "type": "boss" }
+    ]
+  }
+]
