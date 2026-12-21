@@ -11,6 +11,7 @@ export const PricingPage: React.FC = () => {
   const subscriptionTier = (user as any)?.subscription_tier || null;
   const [isLoading, setIsLoading] = useState(true);
   const [checkoutLoading, setCheckoutLoading] = useState<string | null>(null);
+  const locale = navigator.language || 'en-US';
 
   const [plans] = useState<Array<{
     name: string;
@@ -23,6 +24,8 @@ export const PricingPage: React.FC = () => {
     buttonVariant: 'default' | 'primary' | 'success';
     stripePriceId?: string;
     isPopular?: boolean;
+    priceMonthlyFormatted?: string;
+    priceYearlyFormatted?: string;
   }>>([
     {
       name: 'Free',
@@ -36,6 +39,8 @@ export const PricingPage: React.FC = () => {
       ],
       buttonText: 'Get Started Free',
       buttonVariant: 'primary',
+      priceMonthlyFormatted: new Intl.NumberFormat(locale, { style: 'currency', currency: 'USD' }).format(0),
+      priceYearlyFormatted: new Intl.NumberFormat(locale, { style: 'currency', currency: 'USD' }).format(0),
     },
     {
       name: 'Pro',
@@ -54,6 +59,8 @@ export const PricingPage: React.FC = () => {
       buttonText: 'Start Free Trial',
       buttonVariant: 'success',
       isPopular: true,
+      priceMonthlyFormatted: new Intl.NumberFormat(locale, { style: 'currency', currency: 'USD' }).format(19),
+      priceYearlyFormatted: new Intl.NumberFormat(locale, { style: 'currency', currency: 'USD' }).format(190),
     },
     {
       name: 'Team',
@@ -69,6 +76,8 @@ export const PricingPage: React.FC = () => {
       ],
       buttonText: 'Get Started',
       buttonVariant: 'default',
+      priceMonthlyFormatted: new Intl.NumberFormat(locale, { style: 'currency', currency: 'USD' }).format(29),
+      priceYearlyFormatted: new Intl.NumberFormat(locale, { style: 'currency', currency: 'USD' }).format(290),
     },
   ]);
 
@@ -199,16 +208,15 @@ export const PricingPage: React.FC = () => {
                   <div className="mb-2">
                     {plan.tier === 'free' ? (
                       <span className="text-3xl font-bold">
-                        $0<span className="text-base font-medium text-slate-400">/mo</span>
+                        {plan.priceMonthlyFormatted === 'NaN USD' ? '$0' : plan.priceMonthlyFormatted}
                       </span>
                     ) : (
                       <>
                         <span className="text-4xl font-bold">
-                          ${currentPlanPrice.toFixed(2)}
-                          <span className="text-base font-medium text-slate-400">/mo</span>
+                          {plan.priceMonthlyFormatted !== 'NaN USD' ? plan.priceMonthlyFormatted : `${plan.priceMonthly / 100}`} <span className="text-base font-medium text-slate-400">/mo</span>
                         </span>
                         <span className="text-sm text-slate-500 ml-2">
-                          ${(plan.priceYearly / 100).toFixed(2)}/yr (save 17%)
+                          {plan.priceYearlyFormatted !== 'NaN USD' ? plan.priceYearlyFormatted : `${(plan.priceYearly / 100)}`}/yr (save 17%)
                         </span>
                       </>
                     )}
