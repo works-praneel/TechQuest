@@ -1,9 +1,9 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
-import { Button } from '@/components/ui/Button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
+import { Button } from '@techquest/ui';
+import { Card, CardContent, CardHeader, CardTitle } from '@techquest/ui';
 import { LifeHearts } from '@/components/LifeHearts';
-import { Badge } from '@/components/ui/Badge';
+import { Badge } from '@techquest/ui';
 
 export const ProjectPage: React.FC = () => {
   const { subjectId, nodeId } = useParams<{ subjectId: string; nodeId: string }>();
@@ -70,3 +70,5 @@ export const ProjectPage: React.FC = () => {
 };
 
 export default ProjectPage;
+
+

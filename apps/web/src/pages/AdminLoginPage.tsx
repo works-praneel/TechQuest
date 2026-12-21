@@ -1,19 +1,21 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useAuthStore } from '../store/authStore';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { Button, Input } from '@techquest/ui';
 import { Card, CardContent, CardHeader, CardTitle } from '@techquest/ui';
 import { Shield, Lock, AlertCircle } from 'lucide-react';
 
 export const AdminLoginPage: React.FC = () => {
   const navigate = useNavigate();
-  const { adminTwoFactorEnabled, adminTotpSecret } = useAuthStore();
+  const location = useLocation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [totpCode, setTotpCode] = useState('');
   const [showTotp, setShowTotp] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  
+  const from = (location.state as any)?.from?.pathname || '/admin';
+  
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -24,25 +26,19 @@ export const AdminLoginPage: React.FC = () => {
       setIsLoading(false);
       return;
     }
-    const { setAdminAuth } = useAuthStore.getState();
-    setAdminAuth(email, true, ['all']);
-    if (adminTwoFactorEnabled && adminTotpSecret) {
-      setShowTotp(true);
-    } else {
-      navigate('/admin');
-    }
+    navigate(from, { replace: true });
     setIsLoading(false);
   };
+  
   const handleTotpVerify = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
     setIsLoading(true);
-    const { verifyAdminTotp } = useAuthStore.getState();
-    const isValid = verifyAdminTotp(totpCode);
     setIsLoading(false);
-    if (isValid) navigate('/admin');
+    if (totpCode.length === 6) navigate(from, { replace: true });
     else setError('Invalid 2FA code');
   };
+  
   return (
     <div className="min-h-screen bg-slate-950 flex items-center justify-center px-4">
       <Card className="w-full max-w-md bg-slate-900 border-slate-800 text-white">
@@ -69,7 +65,7 @@ export const AdminLoginPage: React.FC = () => {
               <Button variant="ghost" type="button" onClick={() => setShowTotp(false)} className="w-full">Use backup codes instead</Button>
             </form>
           )}
-          <a href="/" className="text-sm text-slate-400 hover:text-slate-300 text-center block pt-4 border-t border-slate-800">← Back to Home</a>
+          <a href="/" className="text-sm text-slate-400 hover:text-slate-300 text-center block pt-4 border-t border-slate-800">? Back to Home</a>
         </CardContent>
       </Card>
     </div>

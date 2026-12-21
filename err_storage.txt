@@ -1,0 +1,83 @@
+﻿src/conflict-resolution.ts(6,1): error TS6133: 'VersionedData' is declared but its value is never read.
+src/conflict-resolution.ts(7,1): error TS6192: All imports in import declaration are unused.
+src/conflict-resolution.ts(7,29): error TS2724: '"@techquest/shared"' has no exported member named 'UserProgression'. Did you mean 'UserProgressionRow'?
+src/conflict-resolution.ts(7,60): error TS2724: '"@techquest/shared"' has no exported member named 'UserLives'. Did you mean 'UserLivesRow'?
+src/conflict-resolution.ts(7,71): error TS2305: Module '"@techquest/shared"' has no exported member 'UserHint'.
+src/conflict-resolution.ts(7,94): error TS2724: '"@techquest/shared"' has no exported member named 'UserAchievement'. Did you mean 'UserAchievementRow'?
+src/conflict-resolution.ts(39,5): error TS7061: A mapped type may not declare properties or methods.
+src/conflict-resolver.ts(90,21): error TS2769: No overload matches this call.
+  Overload 1 of 4, '(target: {}, source: { [K in keyof T]?: T[K] | undefined; }): { [K in keyof T]?: T[K] | undefined; }', gave the following error.
+    Argument of type 'T' is not assignable to parameter of type '{}'.
+  Overload 2 of 4, '(target: object, ...sources: any[]): any', gave the following error.
+    Argument of type 'T' is not assignable to parameter of type 'object'.
+src/conflict-resolver.ts(91,32): error TS2339: Property 'conflicts' does not exist on type '{ [K in keyof T]?: T[K] | undefined; }'.
+src/conflict-resolver.ts(95,45): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(o: {}): string[]', gave the following error.
+    Argument of type 'T' is not assignable to parameter of type '{}'.
+  Overload 2 of 2, '(o: object): string[]', gave the following error.
+    Argument of type 'T' is not assignable to parameter of type 'object'.
+src/conflict-resolver.ts(95,73): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(o: {}): string[]', gave the following error.
+    Argument of type 'T' is not assignable to parameter of type '{}'.
+  Overload 2 of 2, '(o: object): string[]', gave the following error.
+    Argument of type 'T' is not assignable to parameter of type 'object'.
+src/conflict-resolver.ts(97,18): error TS2322: Type 'T' is not assignable to type 'object'.
+src/conflict-resolver.ts(132,45): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(o: {}): string[]', gave the following error.
+    Argument of type 'T' is not assignable to parameter of type '{}'.
+  Overload 2 of 2, '(o: object): string[]', gave the following error.
+    Argument of type 'T' is not assignable to parameter of type 'object'.
+src/conflict-resolver.ts(132,68): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(o: {}): string[]', gave the following error.
+    Argument of type 'T' is not assignable to parameter of type '{}'.
+  Overload 2 of 2, '(o: object): string[]', gave the following error.
+    Argument of type 'T' is not assignable to parameter of type 'object'.
+src/conflict-resolver.ts(144,11): error TS2322: Type '"none"' is not assignable to type 'ResolutionStrategy'.
+src/db-schema.ts(9,3): error TS2724: '"@techquest/shared"' has no exported member named 'UserProgression'. Did you mean 'UserProgressionRow'?
+src/db-schema.ts(12,3): error TS2724: '"@techquest/shared"' has no exported member named 'UserLives'. Did you mean 'UserLivesRow'?
+src/db-schema.ts(13,3): error TS2305: Module '"@techquest/shared"' has no exported member 'UserHint'.
+src/db-schema.ts(15,3): error TS2724: '"@techquest/shared"' has no exported member named 'UserAchievement'. Did you mean 'UserAchievementRow'?
+src/db-schema.ts(24,3): error TS2411: Property 'users' of type '{ key: string; value: VersionedData<User>; indexes: { 'by-synced': boolean; 'by-device': string; }; }' is not assignable to 'string' index type 'DBSchemaValue'.
+src/db-schema.ts(29,3): error TS2411: Property 'userProgressions' of type '{ key: string; value: VersionedData<UserProgression>; indexes: { 'by-user': string; 'by-subject': string; 'by-synced': boolean; }; }' is not assignable to 'string' index type 'DBSchemaValue'.
+src/db-schema.ts(34,3): error TS2411: Property 'nodeProgress' of type '{ key: string; value: VersionedData<NodeProgress>; indexes: { 'by-user': string; 'by-subject': string; 'by-node': string; 'by-synced': boolean; }; }' is not assignable to 'string' index type 'DBSchemaValue'.
+src/db-schema.ts(39,3): error TS2411: Property 'wallets' of type '{ key: string; value: VersionedData<Wallet>; indexes: { 'by-user': string; 'by-subject': string; 'by-synced': boolean; }; }' is not assignable to 'string' index type 'DBSchemaValue'.
+src/db-schema.ts(44,3): error TS2411: Property 'lives' of type '{ key: string; value: VersionedData<UserLives>; indexes: { 'by-user': string; 'by-subject': string; 'by-synced': boolean; }; }' is not assignable to 'string' index type 'DBSchemaValue'.
+src/db-schema.ts(49,3): error TS2411: Property 'hints' of type '{ key: string; value: VersionedData<UserHint>; indexes: { 'by-user': string; 'by-subject': string; 'by-node': string; 'by-synced': boolean; }; }' is not assignable to 'string' index type 'DBSchemaValue'.
+src/db-schema.ts(54,3): error TS2411: Property 'sessions' of type '{ key: string; value: VersionedData<GameSession>; indexes: { 'by-user': string; 'by-subject': string; 'by-synced': boolean; }; }' is not assignable to 'string' index type 'DBSchemaValue'.
+src/db-schema.ts(59,3): error TS2411: Property 'achievements' of type '{ key: string; value: VersionedData<UserAchievement>; indexes: { 'by-user': string; 'by-synced': boolean; }; }' is not assignable to 'string' index type 'DBSchemaValue'.
+src/db-schema.ts(68,3): error TS2411: Property 'conflicts' of type '{ key: string; value: ConflictRecord<any>; indexes: { 'by-table': string; 'by-resolved': boolean; }; }' is not assignable to 'string' index type 'DBSchemaValue'.
+src/db-schema.ts(92,29): error TS6133: 'newVersion' is declared but its value is never read.
+src/db-schema.ts(92,41): error TS6133: 'transaction' is declared but its value is never read.
+src/domain-resolvers.ts(7,1): error TS6192: All imports in import declaration are unused.
+src/domain-resolvers.ts(8,1): error TS6133: 'VersionedData' is declared but its value is never read.
+src/domain-resolvers.ts(9,29): error TS2724: '"@techquest/shared"' has no exported member named 'UserProgression'. Did you mean 'UserProgressionRow'?
+src/domain-resolvers.ts(9,54): error TS6196: 'User' is declared but never used.
+src/domain-resolvers.ts(9,60): error TS2724: '"@techquest/shared"' has no exported member named 'UserLives'. Did you mean 'UserLivesRow'?
+src/domain-resolvers.ts(9,60): error TS6196: 'UserLives' is declared but never used.
+src/domain-resolvers.ts(9,71): error TS2305: Module '"@techquest/shared"' has no exported member 'UserHint'.
+src/domain-resolvers.ts(9,71): error TS6196: 'UserHint' is declared but never used.
+src/domain-resolvers.ts(9,81): error TS6196: 'GameSession' is declared but never used.
+src/domain-resolvers.ts(9,94): error TS2724: '"@techquest/shared"' has no exported member named 'UserAchievement'. Did you mean 'UserAchievementRow'?
+src/domain-resolvers.ts(9,94): error TS6196: 'UserAchievement' is declared but never used.
+src/domain-resolvers.ts(26,52): error TS2345: Argument of type 'import("D:/TechQuest/packages/shared/src/types").MasteryLevel' is not assignable to parameter of type 'string'.
+src/domain-resolvers.ts(27,53): error TS2345: Argument of type 'import("D:/TechQuest/packages/shared/src/types").MasteryLevel' is not assignable to parameter of type 'string'.
+src/index.ts(8,10): error TS2724: '"./operations"' has no exported member named 'getOfflineDB'. Did you mean 'OfflineDB'?
+src/index.ts(20,3): error TS2305: Module '"./domain-resolvers"' has no exported member 'createWalletResolver'.
+src/index.ts(21,3): error TS2305: Module '"./domain-resolvers"' has no exported member 'createLivesResolver'.
+src/index.ts(22,3): error TS2305: Module '"./domain-resolvers"' has no exported member 'createHintsResolver'.
+src/index.ts(23,3): error TS2305: Module '"./domain-resolvers"' has no exported member 'createConflictResolutionService'.
+src/index.ts(24,8): error TS2305: Module '"./domain-resolvers"' has no exported member 'ConflictResolutionService'.
+src/offline-db.ts(7,1): error TS6192: All imports in import declaration are unused.
+src/offline-db.ts(8,1): error TS6192: All imports in import declaration are unused.
+src/offline-db.ts(10,3): error TS2724: '"@techquest/shared"' has no exported member named 'UserProgression'. Did you mean 'UserProgressionRow'?
+src/offline-db.ts(13,3): error TS2724: '"@techquest/shared"' has no exported member named 'UserLives'. Did you mean 'UserLivesRow'?
+src/offline-db.ts(14,3): error TS2305: Module '"@techquest/shared"' has no exported member 'UserHint'.
+src/offline-db.ts(16,3): error TS2724: '"@techquest/shared"' has no exported member named 'UserAchievement'. Did you mean 'UserAchievementRow'?
+src/operations.ts(12,3): error TS2459: Module '"./offline-db"' declares 'IDBPDatabase' locally, but it is not exported.
+src/operations.ts(13,3): error TS2305: Module '"./offline-db"' has no exported member 'OfflineDBSchema'.
+src/operations.ts(53,31): error TS2345: Argument of type 'string | number | symbol' is not assignable to parameter of type 'string'.
+  Type 'number' is not assignable to type 'string'.
+src/operations.ts(202,33): error TS2345: Argument of type 'string | number | symbol' is not assignable to parameter of type 'string'.
+  Type 'number' is not assignable to type 'string'.
+src/operations.ts(223,31): error TS2345: Argument of type 'string | number | symbol' is not assignable to parameter of type 'string'.
+  Type 'number' is not assignable to type 'string'.

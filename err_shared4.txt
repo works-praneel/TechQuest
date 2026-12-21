@@ -1,0 +1,1 @@
+﻿src/auth.ts(153,5): error TS2353: Object literal may only specify known properties, and 'updated_at' does not exist in type 'User'.

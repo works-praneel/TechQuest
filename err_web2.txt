@@ -1,0 +1,13 @@
+﻿src/hooks/useOfflineSync.ts(169,44): error TS2307: Cannot find module '../lib/sync-service' or its corresponding type declarations.
+src/lib/offline-db2.ts(6,41): error TS2307: Cannot find module '@techquest/core/storage' or its corresponding type declarations.
+src/lib/offline-db2.ts(17,35): error TS2307: Cannot find module 'idb' or its corresponding type declarations.
+src/pages/AdminLoginPage.tsx(11,11): error TS2339: Property 'adminTwoFactorEnabled' does not exist on type 'AuthState'.
+src/pages/AdminLoginPage.tsx(11,34): error TS2339: Property 'adminTotpSecret' does not exist on type 'AuthState'.
+src/pages/AdminLoginPage.tsx(32,13): error TS2339: Property 'setAdminAuth' does not exist on type 'AuthState'.
+src/pages/AdminLoginPage.tsx(45,13): error TS2339: Property 'verifyAdminTotp' does not exist on type 'AuthState'.
+src/pages/LessonPage.tsx(5,18): error TS6133: 'Input' is declared but its value is never read.
+src/pages/LoginPage.tsx(40,24): error TS1362: 'AuthProvider' cannot be used as a value because it was exported using 'export type'.
+src/pages/RegisterPage.tsx(28,24): error TS1362: 'AuthProvider' cannot be used as a value because it was exported using 'export type'.
+src/store/authStore.ts(11,3): error TS6133: 'createAuthTokens' is declared but its value is never read.
+../../packages/shared/src/auth.ts(139,5): error TS2322: Type '"email" | AuthProvider' is not assignable to type 'AuthProvider'.
+  Type '"email"' is not assignable to type 'AuthProvider'.

@@ -1,0 +1,75 @@
+packages/shared/src/auth.ts(134,54): error TS1361: 'UserRole' cannot be used as a value because it was imported using 'import type'.
+packages/shared/src/auth.ts(164,25): error TS1361: 'UserRole' cannot be used as a value because it was imported using 'import type'.
+packages/shared/src/auth.ts(168,25): error TS1361: 'UserRole' cannot be used as a value because it was imported using 'import type'.
+packages/shared/src/auth.ts(168,62): error TS1361: 'UserRole' cannot be used as a value because it was imported using 'import type'.
+packages/ui/src/components/ui/Avatar.tsx(5,14): error TS2323: Cannot redeclare exported variable 'Avatar'.
+packages/ui/src/components/ui/Avatar.tsx(23,14): error TS2339: Property 'src' does not exist on type 'HTMLAttributes<HTMLDivElement> & { asChild?: boolean | undefined; }'.
+packages/ui/src/components/ui/Avatar.tsx(24,33): error TS2339: Property 'src' does not exist on type 'HTMLAttributes<HTMLDivElement> & { asChild?: boolean | undefined; }'.
+packages/ui/src/components/ui/Avatar.tsx(24,49): error TS2339: Property 'alt' does not exist on type 'HTMLAttributes<HTMLDivElement> & { asChild?: boolean | undefined; }'.
+packages/ui/src/components/ui/Avatar.tsx(33,10): error TS2323: Cannot redeclare exported variable 'Avatar'.
+packages/ui/src/components/ui/Avatar.tsx(33,10): error TS2484: Export declaration conflicts with exported declaration of 'Avatar'.
+packages/ui/src/components/ui/Dialog.tsx(2,63): error TS2305: Module '"@radix-ui/react-dialog"' has no exported member 'DialogHeader'.
+packages/ui/src/components/ui/Dialog.tsx(2,109): error TS2305: Module '"@radix-ui/react-dialog"' has no exported member 'DialogFooter'.
+packages/ui/src/components/ui/Dialog.tsx(5,14): error TS2323: Cannot redeclare exported variable 'Dialog'.
+packages/ui/src/components/ui/Dialog.tsx(11,25): error TS2322: Type '{ children: ReactNode; id?: string | undefined; role?: AriaRole | undefined; className?: string | undefined; defaultChecked?: boolean | undefined; defaultValue?: string | ... 2 more ... | undefined; ... 259 more ...; ref: ForwardedRef<...>; }' is not assignable to type 'IntrinsicAttributes & DialogProps'.
+  Property 'ref' does not exist on type 'IntrinsicAttributes & DialogProps'.
+packages/ui/src/components/ui/Dialog.tsx(15,7): error TS2322: Type '{ children: Element[]; id?: string | undefined; role?: AriaRole | undefined; className: string; defaultChecked?: boolean | undefined; defaultValue?: string | number | readonly string[] | undefined; ... 259 more ...; ref: ForwardedRef<...>; }' is not assignable to type 'IntrinsicAttributes & DialogProps'.
+  Property 'ref' does not exist on type 'IntrinsicAttributes & DialogProps'.
+packages/ui/src/components/ui/Dialog.tsx(28,37): error TS2339: Property 'description' does not exist on type 'Omit<DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>, "ref"> & { asChild?: boolean | undefined; }'.
+packages/ui/src/components/ui/Dialog.tsx(32,18): error TS2339: Property 'cancelButton' does not exist on type 'Omit<DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>, "ref"> & { asChild?: boolean | undefined; }'.
+packages/ui/src/components/ui/Dialog.tsx(33,54): error TS2339: Property 'cancelButton' does not exist on type 'Omit<DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>, "ref"> & { asChild?: boolean | undefined; }'.
+packages/ui/src/components/ui/Dialog.tsx(35,18): error TS2339: Property 'confirmButton' does not exist on type 'Omit<DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>, "ref"> & { asChild?: boolean | undefined; }'.
+packages/ui/src/components/ui/Dialog.tsx(36,56): error TS2339: Property 'confirmButton' does not exist on type 'Omit<DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>, "ref"> & { asChild?: boolean | undefined; }'.
+packages/ui/src/components/ui/Dialog.tsx(45,10): error TS2323: Cannot redeclare exported variable 'Dialog'.
+packages/ui/src/components/ui/Dialog.tsx(45,10): error TS2484: Export declaration conflicts with exported declaration of 'Dialog'.
+packages/ui/src/components/ui/Dropdown.tsx(5,14): error TS2323: Cannot redeclare exported variable 'Dropdown'.
+packages/ui/src/components/ui/Dropdown.tsx(11,26): error TS2322: Type '{ children: ReactNode; id?: string | undefined; role?: AriaRole | undefined; className?: string | undefined; defaultChecked?: boolean | undefined; defaultValue?: string | ... 2 more ... | undefined; ... 259 more ...; ref: ForwardedRef<...>; }' is not assignable to type 'IntrinsicAttributes & DropdownMenuProps'.
+  Property 'ref' does not exist on type 'IntrinsicAttributes & DropdownMenuProps'.
+packages/ui/src/components/ui/Dropdown.tsx(15,7): error TS2322: Type '{ children: Element[]; id?: string | undefined; role?: AriaRole | undefined; className: string; defaultChecked?: boolean | undefined; defaultValue?: string | number | readonly string[] | undefined; ... 259 more ...; ref: ForwardedRef<...>; }' is not assignable to type 'IntrinsicAttributes & DropdownMenuProps'.
+  Property 'ref' does not exist on type 'IntrinsicAttributes & DropdownMenuProps'.
+packages/ui/src/components/ui/Dropdown.tsx(32,16): error TS2339: Property 'items' does not exist on type 'Omit<DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>, "ref"> & { asChild?: boolean | undefined; }'.
+packages/ui/src/components/ui/Dropdown.tsx(32,28): error TS7006: Parameter 'item' implicitly has an 'any' type.
+packages/ui/src/components/ui/Dropdown.tsx(32,34): error TS7006: Parameter 'index' implicitly has an 'any' type.
+packages/ui/src/components/ui/Dropdown.tsx(41,16): error TS2339: Property 'separator' does not exist on type 'Omit<DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>, "ref"> & { asChild?: boolean | undefined; }'.
+packages/ui/src/components/ui/Dropdown.tsx(48,10): error TS2323: Cannot redeclare exported variable 'Dropdown'.
+packages/ui/src/components/ui/Dropdown.tsx(48,10): error TS2484: Export declaration conflicts with exported declaration of 'Dropdown'.
+packages/ui/src/components/ui/Progress.tsx(5,14): error TS2323: Cannot redeclare exported variable 'Progress'.
+packages/ui/src/components/ui/Progress.tsx(11,13): error TS2322: Type '{ children: ReactNode; max?: string | number | undefined; value?: string | number | readonly string[] | undefined; defaultChecked?: boolean | undefined; defaultValue?: string | number | readonly string[] | undefined; ... 261 more ...; className: string; }' is not assignable to type 'ProgressProps'.
+  Types of property 'value' are incompatible.
+    Type 'string | number | readonly string[] | undefined' is not assignable to type 'number | null | undefined'.
+      Type 'string' is not assignable to type 'number'.
+packages/ui/src/components/ui/Progress.tsx(14,6): error TS2322: Type '{ children: ReactNode; max?: string | number | undefined; value?: string | number | readonly string[] | undefined; defaultChecked?: boolean | undefined; defaultValue?: string | number | readonly string[] | undefined; ... 261 more ...; className: string; }' is not assignable to type 'ProgressProps'.
+  Types of property 'value' are incompatible.
+    Type 'string | number | readonly string[] | undefined' is not assignable to type 'number | null | undefined'.
+      Type 'string' is not assignable to type 'number'.
+packages/ui/src/components/ui/Progress.tsx(30,10): error TS2323: Cannot redeclare exported variable 'Progress'.
+packages/ui/src/components/ui/Progress.tsx(30,10): error TS2484: Export declaration conflicts with exported declaration of 'Progress'.
+packages/ui/src/components/ui/Select.tsx(2,76): error TS6133: 'SelectItem' is declared but its value is never read.
+packages/ui/src/components/ui/Select.tsx(2,88): error TS6133: 'SelectSeparator' is declared but its value is never read.
+packages/ui/src/components/ui/Select.tsx(5,14): error TS2323: Cannot redeclare exported variable 'Select'.
+packages/ui/src/components/ui/Select.tsx(8,25): error TS2322: Type '{ children: ReactNode; value?: string | number | readonly string[] | undefined; id?: string | undefined; role?: AriaRole | undefined; name?: string | undefined; required?: boolean | undefined; ... 267 more ...; ref: ForwardedRef<...>; }' is not assignable to type 'IntrinsicAttributes & SelectSharedProps & { value?: string | undefined; defaultValue?: string | undefined; onValueChange?: ((value: string) => void) | undefined; }'.
+  Property 'ref' does not exist on type 'IntrinsicAttributes & SelectSharedProps & { value?: string | undefined; defaultValue?: string | undefined; onValueChange?: ((value: string) => void) | undefined; }'.
+packages/ui/src/components/ui/Select.tsx(12,7): error TS2322: Type '{ children: Element; value?: string | number | readonly string[] | undefined; id?: string | undefined; role?: AriaRole | undefined; name?: string | undefined; required?: boolean | undefined; ... 267 more ...; ref: ForwardedRef<...>; }' is not assignable to type 'IntrinsicAttributes & SelectSharedProps & { value?: string | undefined; defaultValue?: string | undefined; onValueChange?: ((value: string) => void) | undefined; }'.
+  Property 'ref' does not exist on type 'IntrinsicAttributes & SelectSharedProps & { value?: string | undefined; defaultValue?: string | undefined; onValueChange?: ((value: string) => void) | undefined; }'.
+packages/ui/src/components/ui/Select.tsx(30,10): error TS2323: Cannot redeclare exported variable 'Select'.
+packages/ui/src/components/ui/Select.tsx(30,10): error TS2484: Export declaration conflicts with exported declaration of 'Select'.
+packages/ui/src/components/ui/Tabs.tsx(2,10): error TS2395: Individual declarations in merged declaration 'Tabs' must be all exported or all local.
+packages/ui/src/components/ui/Tabs.tsx(2,10): error TS2440: Import declaration conflicts with local declaration of 'Tabs'.
+packages/ui/src/components/ui/Tabs.tsx(5,14): error TS2323: Cannot redeclare exported variable 'Tabs'.
+packages/ui/src/components/ui/Tabs.tsx(5,14): error TS2395: Individual declarations in merged declaration 'Tabs' must be all exported or all local.
+packages/ui/src/components/ui/Tabs.tsx(21,33): error TS2339: Property 'PropsOf' does not exist on type 'typeof React'.
+packages/ui/src/components/ui/Tabs.tsx(21,41): error TS2749: 'TabsTrigger' refers to a value, but is being used as a type here. Did you mean 'typeof TabsTrigger'?
+packages/ui/src/components/ui/Tabs.tsx(21,60): error TS2339: Property 'props' does not exist on type 'string | number | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal'.
+  Property 'props' does not exist on type 'string'.
+packages/ui/src/components/ui/Tabs.tsx(23,14): error TS2741: Property 'value' is missing in type '{ children: any; key: number; className: string; }' but required in type 'TabsTriggerProps'.
+packages/ui/src/components/ui/Tabs.tsx(30,22): error TS2339: Property 'props' does not exist on type 'string | number | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal'.
+  Property 'props' does not exist on type 'string'.
+packages/ui/src/components/ui/Tabs.tsx(36,31): error TS2339: Property 'PropsOf' does not exist on type 'typeof React'.
+packages/ui/src/components/ui/Tabs.tsx(36,39): error TS2749: 'TabsContent' refers to a value, but is being used as a type here. Did you mean 'typeof TabsContent'?
+packages/ui/src/components/ui/Tabs.tsx(36,58): error TS2339: Property 'props' does not exist on type 'string | number | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal'.
+  Property 'props' does not exist on type 'string'.
+packages/ui/src/components/ui/Tabs.tsx(38,12): error TS2741: Property 'value' is missing in type '{ children: any; key: number; className: string; }' but required in type 'TabsContentProps'.
+packages/ui/src/components/ui/Tabs.tsx(42,20): error TS2339: Property 'props' does not exist on type 'string | number | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal'.
+  Property 'props' does not exist on type 'string'.
+packages/ui/src/components/ui/Tabs.tsx(51,10): error TS2323: Cannot redeclare exported variable 'Tabs'.
+packages/ui/src/components/ui/Tabs.tsx(51,10): error TS2484: Export declaration conflicts with exported declaration of 'Tabs'.

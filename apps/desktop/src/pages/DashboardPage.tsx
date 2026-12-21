@@ -1,5 +1,5 @@
 import React from 'react';
-import { Card, CardContent } from '@/components/ui/Card';
+import { Card, CardContent } from '@techquest/ui';
 
 export const DashboardPage: React.FC = () => {
   return (
@@ -79,3 +79,4 @@ export const DashboardPage: React.FC = () => {
 };
 
 export default DashboardPage;
+

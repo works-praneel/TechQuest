@@ -1,5 +1,5 @@
 import React from 'react';
-import { Card, CardContent } from '@/components/ui/Card';
+import { Card, CardContent } from '@techquest/ui';
 
 export const PrivacyPage: React.FC = () => (
   <div className="min-h-screen bg-slate-950 text-slate-200 py-12 px-4">
@@ -19,3 +19,5 @@ export const PrivacyPage: React.FC = () => (
 );
 
 export default PrivacyPage;
+
+

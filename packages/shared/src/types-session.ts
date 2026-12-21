@@ -1,4 +1,5 @@
 // Shared TypeScript types for TechQuest - Part 3: Session & Sync
+// ============================================================================
 
 // ============================================================================
 // Session Types
@@ -25,22 +26,6 @@ export interface AutoSaveConfig {
   keep_save_history: boolean;
 }
 
-export interface GameSession {
-  id: string;
-  user_id: string;
-  subject_id: string;
-  created_at: string;
-  updated_at: string;
-  version: number;
-  progression_state: string;
-  lives_state: string;
-  hints_state: string;
-  current_node_id: string | null;
-  total_time_seconds: number;
-  is_active: boolean;
-  last_save_reason: SaveReason;
-}
-
 // ============================================================================
 // Sync Types
 // ============================================================================
@@ -63,4 +48,36 @@ export interface SyncConflict {
   remote_data: unknown;
   resolved_data?: unknown;
   resolution_strategy?: 'server_wins' | 'client_wins' | 'merge' | 'manual';
+}
+
+// ============================================================================
+// Sync Service Types
+// ============================================================================
+
+export interface SyncConfig {
+  userId: string;
+  subjectId?: string;
+  onStatusChange?: (status: SyncState) => void;
+  onConflict?: (local: any, remote: any) => Promise<any>;
+}
+
+export interface SyncOptions {
+  userId: string;
+  subjectId?: string;
+  onStatusChange?: (status: SyncState) => void;
+  onConflict?: (local: any, remote: any) => Promise<any>;
+}
+
+export interface OfflineProgressItem {
+  data: any;
+  version: number;
+  last_updated: string;
+  synced: boolean;
+}
+
+export interface SyncState {
+  status: 'offline' | 'syncing' | 'synced' | 'conflict' | 'error';
+  lastSyncedAt: Date | null;
+  pendingChanges: number;
+  error: string | null;
 }

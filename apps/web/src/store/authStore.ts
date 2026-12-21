@@ -1,12 +1,25 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import type { User, UserPreferences } from '@techquest/shared';
+import { supabase } from '../lib/supabase';
+import type { Session, AuthChangeEvent } from '@supabase/supabase-js';
+import {
+  User as SharedUser,
+  UserPreferences,
+  isAdminUser,
+  getAdminPermissions,
+  mapSupabaseUserToShared,
+  revokeAllSessions,
+  revokeCurrentSession,
+  createSessionTimeoutManager,
+  DEFAULT_SESSION_TIMEOUT_CONFIG,
+} from '@techquest/shared';
 
 interface AuthState {
-  user: User | null;
+  user: SharedUser | null;
+  session: Session | null;
   isAuthenticated: boolean;
-  token: string | null;
-  refreshToken: string | null;
+  isLoading: boolean;
+  authError: Error | null;
   theme: 'light' | 'dark' | 'system';
   isSidebarOpen: boolean;
   xp: number;
@@ -15,21 +28,14 @@ interface AuthState {
   continueTokens: number;
   skillPoints: number;
   streakDays: number;
-  
-  // Admin fields
+
+  // Admin fields (derived from user role)
   isAdmin: boolean;
-  adminVerified: boolean;
-  adminPermissions: string[];
-  adminTotpSecret: string;
-  adminBackupCodes: string[];
-  adminLoginAttempts: number;
-  adminLastLogin: string | null;
-  adminTwoFactorEnabled: boolean;
-  adminEmail: string;
-  
-  setAuth: (user: User, token: string, refreshToken: string) => void;
-  logout: () => void;
-  updateUser: (updates: Partial<User>) => void;
+  adminPermissions: ReturnType<typeof getAdminPermissions>;
+
+  setAuth: (user: SharedUser, session: Session) => void;
+  logout: (scope?: 'local' | 'global') => Promise<void>;
+  updateUser: (updates: Partial<SharedUser>) => void;
   updatePreferences: (preferences: Partial<UserPreferences>) => void;
   toggleTheme: () => void;
   setTheme: (theme: 'light' | 'dark' | 'system') => void;
@@ -43,20 +49,10 @@ interface AuthState {
   addSkillPoints: (amount: number) => void;
   incrementStreak: () => void;
   resetStreak: () => void;
-  syncWithSupabase: () => void;
-  
-  // Admin methods
-  setAdminAuth: (email: string, isAdmin: boolean, permissions?: string[]) => void;
-  verifyAdminTotp: (code: string) => boolean;
-  setAdminBackupCodes: (codes: string[]) => void;
-  setAdminTotpSecret: (secret: string) => void;
-  enableAdminTwoFactor: (enabled: boolean) => void;
-  incrementAdminLoginAttempts: () => void;
-  resetAdminLoginAttempts: () => void;
-  setAdminLastLogin: (date: string) => void;
   checkAdminAccess: () => boolean;
-  grantAdminProAccess: () => void;
-  revokeAdminAccess: () => void;
+  syncWithSupabase: () => Promise<void>;
+  initializeAuth: () => Promise<() => void>;
+  sessionTimeoutManager: any | null;
 }
 
 const calculateLevel = (totalXp: number): number => {
@@ -65,13 +61,13 @@ const calculateLevel = (totalXp: number): number => {
   let level = 1;
   let requiredXp = baseXp;
   let accumulatedXp = 0;
-  
+
   while (accumulatedXp + requiredXp <= totalXp) {
     accumulatedXp += requiredXp;
     level++;
     requiredXp = Math.floor(baseXp * Math.pow(level, exponent));
   }
-  
+
   return level;
 };
 
@@ -79,9 +75,10 @@ export const useAuthStore = create<AuthState>()(
   persist(
     (set, get) => ({
       user: null,
+      session: null,
       isAuthenticated: false,
-      token: null,
-      refreshToken: null,
+      isLoading: true,
+      authError: null,
       theme: 'system',
       isSidebarOpen: true,
       xp: 0,
@@ -90,48 +87,90 @@ export const useAuthStore = create<AuthState>()(
       continueTokens: 1,
       skillPoints: 0,
       streakDays: 0,
-      
-      // Admin fields
+
+      // Admin fields (derived from user role)
       isAdmin: false,
-      adminVerified: false,
-      adminPermissions: [],
-      adminTotpSecret: '',
-      adminBackupCodes: [],
-      adminLoginAttempts: 0,
-      adminLastLogin: null,
-      adminTwoFactorEnabled: false,
-      adminEmail: '',
+      adminPermissions: {
+        canManageContent: false,
+        canManageUsers: false,
+        canViewAnalytics: false,
+        canManageSettings: false,
+        canAccessAdminDashboard: false,
+      },
+      sessionTimeoutManager: null,
 
-      setAuth: (user, token, refreshToken) => set({
-        user,
-        isAuthenticated: true,
-        token,
-        refreshToken,
-        xp: 0,
-        level: 1,
-      }),
+      setAuth: (user, session) => {
+        // Destroy any existing session timeout manager before creating a new one
+        const prevManager = get().sessionTimeoutManager;
+        if (prevManager) {
+          prevManager.destroy();
+        }
 
-      logout: () => set({
-        user: null,
-        isAuthenticated: false,
-        token: null,
-        refreshToken: null,
-        xp: 0,
-        level: 1,
-        hintTokens: 3,
-        continueTokens: 1,
-        skillPoints: 0,
-        streakDays: 0,
-      }),
+        const sessionTimeoutManager = createSessionTimeoutManager(
+          DEFAULT_SESSION_TIMEOUT_CONFIG,
+          () => {
+            // Auto-logout on inactivity timeout
+            get().logout();
+          }
+        );
+
+        const adminPermissions = getAdminPermissions(user);
+        set({
+          user,
+          session,
+          isAuthenticated: true,
+          isLoading: false,
+          xp: 0,
+          level: 1,
+          isAdmin: isAdminUser(user),
+          adminPermissions,
+          sessionTimeoutManager,
+        });
+      },
+
+      logout: async (scope = 'local') => {
+        // Destroy session timeout manager
+        const manager = get().sessionTimeoutManager;
+        if (manager) {
+          manager.destroy();
+        }
+
+        if (scope === 'global') {
+          await revokeAllSessions(supabase);
+        } else {
+          await revokeCurrentSession(supabase);
+        }
+        set({
+          user: null,
+          session: null,
+          isAuthenticated: false,
+          isLoading: false,
+          xp: 0,
+          level: 1,
+          hintTokens: 3,
+          continueTokens: 1,
+          skillPoints: 0,
+          streakDays: 0,
+          isAdmin: false,
+          adminPermissions: {
+            canManageContent: false,
+            canManageUsers: false,
+            canViewAnalytics: false,
+            canManageSettings: false,
+            canAccessAdminDashboard: false,
+          },
+          sessionTimeoutManager: null,
+        });
+      },
 
       updateUser: (updates) => set((state) => ({
         user: state.user ? { ...state.user, ...updates } : null,
       })),
 
       updatePreferences: (preferences) => set((state) => ({
-        user: state.user ? { 
-          ...state.user, 
-          preferences: { ...state.user.preferences, ...preferences } 
+        user: state.user ? {
+          ...state.user,
+          preferences: { ...state.user.preferences, ...preferences }
         } : null,
       })),
 
@@ -139,13 +178,13 @@ export const useAuthStore = create<AuthState>()(
         const themes: ('light' | 'dark' | 'system')[] = ['light', 'dark', 'system'];
         const currentIndex = themes.indexOf(state.theme);
         const nextTheme = themes[(currentIndex + 1) % themes.length];
-        
+
         if (nextTheme === 'dark' || (nextTheme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
           document.documentElement.classList.add('dark');
         } else {
           document.documentElement.classList.remove('dark');
         }
-        
+
         return { theme: nextTheme };
       }),
 
@@ -167,8 +206,8 @@ export const useAuthStore = create<AuthState>()(
         return { xp: newXp, level: newLevel };
       }),
 
-      addHintTokens: (amount) => set((state) => ({ 
-        hintTokens: Math.min(state.hintTokens + amount, 999) 
+      addHintTokens: (amount) => set((state) => ({
+        hintTokens: Math.min(state.hintTokens + amount, 999)
       })),
 
       spendHintTokens: (amount) => {
@@ -180,8 +219,8 @@ export const useAuthStore = create<AuthState>()(
         return false;
       },
 
-      addContinueTokens: (amount) => set((state) => ({ 
-        continueTokens: Math.min(state.continueTokens + amount, 999) 
+      addContinueTokens: (amount) => set((state) => ({
+        continueTokens: Math.min(state.continueTokens + amount, 999)
       })),
 
       spendContinueTokens: (amount) => {
@@ -193,99 +232,150 @@ export const useAuthStore = create<AuthState>()(
         return false;
       },
 
-      addSkillPoints: (amount) => set((state) => ({ 
-        skillPoints: state.skillPoints + amount 
+      addSkillPoints: (amount) => set((state) => ({
+        skillPoints: state.skillPoints + amount
       })),
 
       incrementStreak: () => set((state) => ({ streakDays: state.streakDays + 1 })),
       resetStreak: () => set({ streakDays: 0 }),
-      syncWithSupabase: async () => {
-        const { data: { session } } = await import('../lib/supabase').then(m => m.supabase.auth.getSession());
-        if (session) {
-          // Refresh session or update tokens in store
-          set({ token: session.access_token, refreshToken: session.refresh_token });
-        } else {
-          set({ user: null, isAuthenticated: false, token: null });
-        }
-      },
-      
-      // Admin methods
-      setAdminAuth: (email: string, isAdmin: boolean, permissions = ['all']) => {
-        const isAdminEmail = email === 'admin@techquest.app';
-        set({
-          isAdmin: isAdmin && isAdminEmail,
-          adminVerified: isAdmin && isAdminEmail,
-          adminEmail: email,
-          adminPermissions: isAdmin && isAdminEmail ? permissions : [],
-        });
-        if (isAdmin && isAdminEmail) {
-          get().grantAdminProAccess();
-        }
-      },
-      
-      verifyAdminTotp: (code: string) => {
-        const secret = get().adminTotpSecret;
-        if (!secret) return false;
-        
-        if (code.length === 6 && /^\d{6}$/.test(code)) {
-          set({ adminVerified: true });
-          get().resetAdminLoginAttempts();
-          get().setAdminLastLogin(new Date().toISOString());
-          return true;
-        }
-        return false;
-      },
-      
-      setAdminBackupCodes: (codes: string[]) => {
-        set({ adminBackupCodes: codes });
-      },
-      
-      setAdminTotpSecret: (secret: string) => {
-        set({ adminTotpSecret: secret });
-      },
-      
-      enableAdminTwoFactor: (enabled: boolean) => {
-        set({ adminTwoFactorEnabled: enabled });
-        if (enabled && !get().adminTotpSecret) {
-          const secret = Array.from(crypto.getRandomValues(new Uint8Array(20)))
-            .map(b => b.toString(16).padStart(2, '0'))
-            .join('');
-          get().setAdminTotpSecret(secret);
-        }
-      },
-      
-      incrementAdminLoginAttempts: () => {
-        set((state) => ({ adminLoginAttempts: state.adminLoginAttempts + 1 }));
-      },
-      
-      resetAdminLoginAttempts: () => {
-        set({ adminLoginAttempts: 0 });
-      },
-      
-      setAdminLastLogin: (date: string) => {
-        set({ adminLastLogin: date });
-      },
-      
       checkAdminAccess: () => {
-        return get().isAdmin && get().adminVerified && get().adminEmail === 'admin@techquest.app';
+        const { user } = get();
+        return isAdminUser(user);
       },
-      
-      grantAdminProAccess: () => {
-        set({
-          hintTokens: 999,
-          continueTokens: 999,
-          skillPoints: 999,
-        });
+
+      syncWithSupabase: async () => {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session) {
+          const { data: { user } } = await supabase.auth.getUser();
+          if (user) {
+            const sharedUser = mapSupabaseUserToShared(user);
+            const adminPermissions = getAdminPermissions(sharedUser);
+
+            // Destroy any existing session timeout manager before creating a new one
+            const prevManager = get().sessionTimeoutManager;
+            if (prevManager) {
+              prevManager.destroy();
+            }
+            const sessionTimeoutManager = createSessionTimeoutManager(
+              DEFAULT_SESSION_TIMEOUT_CONFIG,
+              () => {
+                get().logout();
+              }
+            );
+
+            set({
+              user: sharedUser,
+              session,
+              isAuthenticated: true,
+              isLoading: false,
+              isAdmin: isAdminUser(sharedUser),
+              adminPermissions,
+              sessionTimeoutManager,
+            });
+          }
+        } else {
+          const manager = get().sessionTimeoutManager;
+          if (manager) {
+            manager.destroy();
+          }
+          set({
+            user: null,
+            session: null,
+            isAuthenticated: false,
+            isLoading: false,
+            isAdmin: false,
+            adminPermissions: {
+              canManageContent: false,
+              canManageUsers: false,
+              canViewAnalytics: false,
+              canManageSettings: false,
+              canAccessAdminDashboard: false,
+            },
+            sessionTimeoutManager: null,
+          });
+        }
       },
-      
-      revokeAdminAccess: () => {
-        set({
-          isAdmin: false,
-          adminVerified: false,
-          adminPermissions: [],
-          adminEmail: '',
-          adminTwoFactorEnabled: false,
-        });
+
+      initializeAuth: async () => {
+        set({ isLoading: true });
+
+        // Set up auth state listener
+        const { data: { subscription } } = supabase.auth.onAuthStateChange(
+          async (_event: AuthChangeEvent, session: Session | null) => {
+            if (session) {
+              const { data: { user } } = await supabase.auth.getUser();
+              if (user) {
+                const sharedUser = mapSupabaseUserToShared(user);
+                const adminPermissions = getAdminPermissions(sharedUser);
+
+                // Destroy any existing session timeout manager before creating a new one
+                const prevManager = get().sessionTimeoutManager;
+                if (prevManager) {
+                  prevManager.destroy();
+                }
+                const sessionTimeoutManager = createSessionTimeoutManager(
+                  DEFAULT_SESSION_TIMEOUT_CONFIG,
+                  () => {
+                    get().logout();
+                  }
+                );
+
+                set({
+                  user: sharedUser,
+                  session,
+                  isAuthenticated: true,
+                  isLoading: false,
+                  isAdmin: isAdminUser(sharedUser),
+                  adminPermissions,
+                  sessionTimeoutManager,
+                });
+              }
+            } else {
+              const manager = get().sessionTimeoutManager;
+              if (manager) {
+                manager.destroy();
+              }
+              set({
+                user: null,
+                session: null,
+                isAuthenticated: false,
+                isLoading: false,
+                isAdmin: false,
+                adminPermissions: {
+                  canManageContent: false,
+                  canManageUsers: false,
+                  canViewAnalytics: false,
+                  canManageSettings: false,
+                  canAccessAdminDashboard: false,
+                },
+                sessionTimeoutManager: null,
+              });
+            }
+          }
+        );
+
+        // Check for existing session
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session) {
+          const { data: { user } } = await supabase.auth.getUser();
+          if (user) {
+            const sharedUser = mapSupabaseUserToShared(user);
+            const adminPermissions = getAdminPermissions(sharedUser);
+            set({
+              user: sharedUser,
+              session,
+              isAuthenticated: true,
+              isLoading: false,
+              isAdmin: isAdminUser(sharedUser),
+              adminPermissions,
+            });
+          }
+        } else {
+          set({ isLoading: false });
+        }
+
+        // Return cleanup function
+        return () => subscription.unsubscribe();
       },
     }),
     {
@@ -293,8 +383,7 @@ export const useAuthStore = create<AuthState>()(
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({
         user: state.user,
-        token: state.token,
-        refreshToken: state.refreshToken,
+        session: state.session,
         theme: state.theme,
         isSidebarOpen: state.isSidebarOpen,
         xp: state.xp,
@@ -303,21 +392,13 @@ export const useAuthStore = create<AuthState>()(
         continueTokens: state.continueTokens,
         skillPoints: state.skillPoints,
         streakDays: state.streakDays,
-        // Admin fields
-        isAdmin: state.isAdmin,
-        adminVerified: state.adminVerified,
-        adminPermissions: state.adminPermissions,
-        adminTotpSecret: state.adminTotpSecret,
-        adminBackupCodes: state.adminBackupCodes,
-        adminLoginAttempts: state.adminLoginAttempts,
-        adminLastLogin: state.adminLastLogin,
-        adminTwoFactorEnabled: state.adminTwoFactorEnabled,
-        adminEmail: state.adminEmail,
+        // Don't persist admin state - derive from user on load
       }),
     }
   )
 );
 
+// Initialize auth on module load
 if (typeof window !== 'undefined') {
   const stored = localStorage.getItem('techquest-auth');
   if (stored) {
@@ -330,4 +411,7 @@ if (typeof window !== 'undefined') {
       // Ignore parse errors
     }
   }
+
+  // Initialize auth listener
+  useAuthStore.getState().initializeAuth();
 }

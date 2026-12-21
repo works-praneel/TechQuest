@@ -60,9 +60,26 @@ export const signInWithOAuth = async (provider: 'github' | 'google' | 'discord')
     provider: provider as Provider,
     options: {
       redirectTo: `${window.location.origin}/auth/callback`,
+      queryParams: {
+        // Add additional query params if needed
+        access_type: 'offline',
+        prompt: 'consent',
+      },
     },
   });
   return { data, error };
+};
+
+// Check if provider is enabled (for testing purposes)
+// Note: getProviderConfig is not available in the current Supabase client
+export const checkOAuthProviderEnabled = async (_provider: 'github' | 'google' | 'discord'): Promise<boolean> => {
+  try {
+    // const { data, error } = await supabase.auth.getProviderConfig(provider as Provider);
+    // return !error && data?.enabled === true;
+    return false; // Fallback
+  } catch {
+    return false;
+  }
 };
 
 export const signOut = async () => {

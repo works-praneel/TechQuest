@@ -14,6 +14,18 @@ export * from './types-session';
 
 export * from './sync';
 
+// Auth utilities
+export * from './auth';
+
+// Security utilities (rate limiting, session timeout)
+export * from './security';
+
+// Payment utilities (subscriptions, Stripe)
+export * from './payment';
+
+// About page
+export * from './about';
+
 // Content types
 export * from './types-content';
 
@@ -25,6 +37,15 @@ export * from './types-database';
 
 // Re-export Database type explicitly
 export type { Database } from './types-database';
+
+// ============================================================================
+// Additional exports for storage and app packages
+// ============================================================================
+
+// Type aliases for storage package convenience
+export { AuthProvider } from './types-user-auth';
+export type { User, UserPreferences } from './types-user-auth';
+export { mapSupabaseUserToShared, isAdminUser, getAdminPermissions, createAuthTokens, revokeAllSessions, revokeCurrentSession } from './auth';
 
 // ============================================================================
 // Validation

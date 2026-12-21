@@ -1,0 +1,49 @@
+﻿src/pages/BossBattlePage.tsx(3,24): error TS2307: Cannot find module '@techquest/ui/Button' or its corresponding type declarations.
+src/pages/BossBattlePage.tsx(4,58): error TS2307: Cannot find module '@techquest/ui/Card' or its corresponding type declarations.
+src/pages/BossBattlePage.tsx(6,23): error TS2307: Cannot find module '@techquest/ui/Badge' or its corresponding type declarations.
+src/pages/ChallengePage.tsx(3,24): error TS2307: Cannot find module '@techquest/ui/Button' or its corresponding type declarations.
+src/pages/ChallengePage.tsx(4,58): error TS2307: Cannot find module '@techquest/ui/Card' or its corresponding type declarations.
+src/pages/ChallengePage.tsx(6,23): error TS2307: Cannot find module '@techquest/ui/Badge' or its corresponding type declarations.
+src/pages/DashboardPage.tsx(2,35): error TS2307: Cannot find module '@techquest/ui/Card' or its corresponding type declarations.
+src/pages/LandingPage.tsx(3,24): error TS2307: Cannot find module '@techquest/ui/Button' or its corresponding type declarations.
+src/pages/LessonPage.tsx(3,24): error TS2307: Cannot find module '@techquest/ui/Button' or its corresponding type declarations.
+src/pages/LessonPage.tsx(4,58): error TS2307: Cannot find module '@techquest/ui/Card' or its corresponding type declarations.
+src/pages/LessonPage.tsx(6,23): error TS2307: Cannot find module '@techquest/ui/Input' or its corresponding type declarations.
+src/pages/LoginPage.tsx(3,24): error TS2307: Cannot find module '@techquest/ui/Button' or its corresponding type declarations.
+src/pages/LoginPage.tsx(4,23): error TS2307: Cannot find module '@techquest/ui/Input' or its corresponding type declarations.
+src/pages/LoginPage.tsx(5,58): error TS2307: Cannot find module '@techquest/ui/Card' or its corresponding type declarations.
+src/pages/ProfilePage.tsx(2,24): error TS2307: Cannot find module '@techquest/ui/Button' or its corresponding type declarations.
+src/pages/ProfilePage.tsx(3,58): error TS2307: Cannot find module '@techquest/ui/Card' or its corresponding type declarations.
+src/pages/ProfilePage.tsx(4,23): error TS2307: Cannot find module '@techquest/ui/Badge' or its corresponding type declarations.
+src/pages/ProjectPage.tsx(3,24): error TS2307: Cannot find module '@techquest/ui/Button' or its corresponding type declarations.
+src/pages/ProjectPage.tsx(4,58): error TS2307: Cannot find module '@techquest/ui/Card' or its corresponding type declarations.
+src/pages/ProjectPage.tsx(6,23): error TS2307: Cannot find module '@techquest/ui/Badge' or its corresponding type declarations.
+src/pages/QuizPage.tsx(4,23): error TS2307: Cannot find module '@techquest/ui/Badge' or its corresponding type declarations.
+src/pages/RegisterPage.tsx(3,24): error TS2307: Cannot find module '@techquest/ui/Button' or its corresponding type declarations.
+src/pages/RegisterPage.tsx(4,23): error TS2307: Cannot find module '@techquest/ui/Input' or its corresponding type declarations.
+src/pages/RegisterPage.tsx(5,58): error TS2307: Cannot find module '@techquest/ui/Card' or its corresponding type declarations.
+src/pages/SettingsPage.tsx(2,24): error TS2307: Cannot find module '@techquest/ui/Button' or its corresponding type declarations.
+src/pages/SettingsPage.tsx(3,58): error TS2307: Cannot find module '@techquest/ui/Card' or its corresponding type declarations.
+src/pages/SkillTreePage.tsx(3,24): error TS2307: Cannot find module '@techquest/ui/Button' or its corresponding type declarations.
+src/pages/SkillTreePage.tsx(4,35): error TS2307: Cannot find module '@techquest/ui/Card' or its corresponding type declarations.
+src/pages/SubjectPage.tsx(3,24): error TS2307: Cannot find module '@techquest/ui/Button' or its corresponding type declarations.
+src/pages/SubjectPage.tsx(4,23): error TS2307: Cannot find module '@techquest/ui/Badge' or its corresponding type declarations.
+src/store/authStore.ts(4,15): error TS6196: 'User' is declared but never used.
+src/store/authStore.ts(97,15): error TS6133: 'tokens' is declared but its value is never read.
+src/store/authStore.ts(97,24): error TS1361: 'createAuthTokens' cannot be used as a value because it was imported using 'import type'.
+src/store/authStore.ts(98,34): error TS1361: 'getAdminPermissions' cannot be used as a value because it was imported using 'import type'.
+src/store/authStore.ts(106,20): error TS1361: 'isAdminUser' cannot be used as a value because it was imported using 'import type'.
+src/store/authStore.ts(113,17): error TS1361: 'revokeAllSessions' cannot be used as a value because it was imported using 'import type'.
+src/store/authStore.ts(115,17): error TS1361: 'revokeCurrentSession' cannot be used as a value because it was imported using 'import type'.
+src/store/authStore.ts(220,32): error TS1361: 'mapSupabaseUserToShared' cannot be used as a value because it was imported using 'import type'.
+src/store/authStore.ts(221,19): error TS6133: 'tokens' is declared but its value is never read.
+src/store/authStore.ts(221,28): error TS1361: 'createAuthTokens' cannot be used as a value because it was imported using 'import type'.
+src/store/authStore.ts(222,38): error TS1361: 'getAdminPermissions' cannot be used as a value because it was imported using 'import type'.
+src/store/authStore.ts(228,24): error TS1361: 'isAdminUser' cannot be used as a value because it was imported using 'import type'.
+src/store/authStore.ts(255,18): error TS6133: 'event' is declared but its value is never read.
+src/store/authStore.ts(259,36): error TS1361: 'mapSupabaseUserToShared' cannot be used as a value because it was imported using 'import type'.
+src/store/authStore.ts(260,42): error TS1361: 'getAdminPermissions' cannot be used as a value because it was imported using 'import type'.
+src/store/authStore.ts(266,28): error TS1361: 'isAdminUser' cannot be used as a value because it was imported using 'import type'.
+src/store/authStore.ts(294,32): error TS1361: 'mapSupabaseUserToShared' cannot be used as a value because it was imported using 'import type'.
+src/store/authStore.ts(295,38): error TS1361: 'getAdminPermissions' cannot be used as a value because it was imported using 'import type'.
+src/store/authStore.ts(301,24): error TS1361: 'isAdminUser' cannot be used as a value because it was imported using 'import type'.

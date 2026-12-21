@@ -1,5 +1,5 @@
 import React from 'react';
-import { Card, CardContent } from '@/components/ui/Card';
+import { Card, CardContent } from '@techquest/ui';
 
 export const TermsPage: React.FC = () => (
   <div className="min-h-screen bg-slate-950 text-slate-200 py-12 px-4">
@@ -22,3 +22,5 @@ export const TermsPage: React.FC = () => (
 );
 
 export default TermsPage;
+
+

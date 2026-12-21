@@ -1,0 +1,50 @@
+﻿src/conflict-resolution.ts(6,1): error TS6133: 'VersionedData' is declared but its value is never read.
+src/db-schema.ts(24,3): error TS2411: Property 'users' of type '{ key: string; value: VersionedData<User>; indexes: { 'by-synced': boolean; 'by-device': string; }; }' is not assignable to 'string' index type 'DBSchemaValue'.
+src/db-schema.ts(29,3): error TS2411: Property 'userProgressions' of type '{ key: string; value: VersionedData<UserProgression>; indexes: { 'by-user': string; 'by-subject': string; 'by-synced': boolean; }; }' is not assignable to 'string' index type 'DBSchemaValue'.
+src/db-schema.ts(34,3): error TS2411: Property 'nodeProgress' of type '{ key: string; value: VersionedData<NodeProgress>; indexes: { 'by-user': string; 'by-subject': string; 'by-node': string; 'by-synced': boolean; }; }' is not assignable to 'string' index type 'DBSchemaValue'.
+src/db-schema.ts(39,3): error TS2411: Property 'wallets' of type '{ key: string; value: VersionedData<Wallet>; indexes: { 'by-user': string; 'by-subject': string; 'by-synced': boolean; }; }' is not assignable to 'string' index type 'DBSchemaValue'.
+src/db-schema.ts(44,3): error TS2411: Property 'lives' of type '{ key: string; value: VersionedData<UserLives>; indexes: { 'by-user': string; 'by-subject': string; 'by-synced': boolean; }; }' is not assignable to 'string' index type 'DBSchemaValue'.
+src/db-schema.ts(49,3): error TS2411: Property 'hints' of type '{ key: string; value: VersionedData<UserHint>; indexes: { 'by-user': string; 'by-subject': string; 'by-node': string; 'by-synced': boolean; }; }' is not assignable to 'string' index type 'DBSchemaValue'.
+src/db-schema.ts(54,3): error TS2411: Property 'sessions' of type '{ key: string; value: VersionedData<GameSession>; indexes: { 'by-user': string; 'by-subject': string; 'by-synced': boolean; }; }' is not assignable to 'string' index type 'DBSchemaValue'.
+src/db-schema.ts(59,3): error TS2411: Property 'achievements' of type '{ key: string; value: VersionedData<UserAchievement>; indexes: { 'by-user': string; 'by-synced': boolean; }; }' is not assignable to 'string' index type 'DBSchemaValue'.
+src/db-schema.ts(68,3): error TS2411: Property 'conflicts' of type '{ key: string; value: ConflictRecord<any>; indexes: { 'by-table': string; 'by-resolved': boolean; }; }' is not assignable to 'string' index type 'DBSchemaValue'.
+src/db-schema.ts(93,11): error TS2552: Cannot find name 'oldVersion'. Did you mean '_oldVersion'?
+src/domain-resolvers.ts(7,15): error TS6196: 'MergeRule' is declared but never used.
+src/domain-resolvers.ts(7,26): error TS6196: 'ResolutionStrategy' is declared but never used.
+src/domain-resolvers.ts(9,75): error TS6196: 'UserAchievement' is declared but never used.
+src/domain-resolvers.ts(123,39): error TS2322: Type 'Promise<ResolutionResult<object>>' is not assignable to type 'Promise<ResolutionResult<T>>'.
+  Type 'ResolutionResult<object>' is not assignable to type 'ResolutionResult<T>'.
+    Type 'object' is not assignable to type 'T'.
+      'object' is assignable to the constraint of type 'T', but 'T' could be instantiated with a different subtype of constraint 'object'.
+src/index.ts(8,10): error TS2724: '"./operations"' has no exported member named 'getOfflineDB'. Did you mean 'OfflineDB'?
+src/offline-db.ts(7,1): error TS6192: All imports in import declaration are unused.
+src/offline-db.ts(8,1): error TS6192: All imports in import declaration are unused.
+src/operations.ts(43,24): error TS2345: Argument of type 'keyof OfflineDBSchema' is not assignable to parameter of type '"conflicts" | "users" | "userProgressions" | "nodeProgress" | "wallets" | "lives" | "hints" | "sessions" | "achievements" | "syncMetadata" | "pendingOps"'.
+  Type 'string' is not assignable to type '"conflicts" | "users" | "userProgressions" | "nodeProgress" | "wallets" | "lives" | "hints" | "sessions" | "achievements" | "syncMetadata" | "pendingOps"'.
+src/operations.ts(47,27): error TS2345: Argument of type 'keyof OfflineDBSchema' is not assignable to parameter of type '"conflicts" | "users" | "userProgressions" | "nodeProgress" | "wallets" | "lives" | "hints" | "sessions" | "achievements" | "syncMetadata" | "pendingOps"'.
+  Type 'string' is not assignable to type '"conflicts" | "users" | "userProgressions" | "nodeProgress" | "wallets" | "lives" | "hints" | "sessions" | "achievements" | "syncMetadata" | "pendingOps"'.
+src/operations.ts(51,26): error TS2345: Argument of type 'keyof OfflineDBSchema' is not assignable to parameter of type '"conflicts" | "users" | "userProgressions" | "nodeProgress" | "wallets" | "lives" | "hints" | "sessions" | "achievements" | "syncMetadata" | "pendingOps"'.
+  Type 'string' is not assignable to type '"conflicts" | "users" | "userProgressions" | "nodeProgress" | "wallets" | "lives" | "hints" | "sessions" | "achievements" | "syncMetadata" | "pendingOps"'.
+src/operations.ts(52,31): error TS2345: Argument of type 'keyof OfflineDBSchema' is not assignable to parameter of type 'string'.
+  Type 'number' is not assignable to type 'string'.
+src/operations.ts(56,36): error TS2345: Argument of type 'keyof OfflineDBSchema' is not assignable to parameter of type '"conflicts" | "users" | "userProgressions" | "nodeProgress" | "wallets" | "lives" | "hints" | "sessions" | "achievements" | "syncMetadata" | "pendingOps"'.
+  Type 'string' is not assignable to type '"conflicts" | "users" | "userProgressions" | "nodeProgress" | "wallets" | "lives" | "hints" | "sessions" | "achievements" | "syncMetadata" | "pendingOps"'.
+src/operations.ts(106,9): error TS2322: Type 'SyncMetadata | { id: string; lastFullSync: number; lastIncrementalSync: number; pendingChanges: number; syncErrors: never[]; deviceId: string; }' is not assignable to type 'SyncMetadata'.
+  Object literal may only specify known properties, and 'id' does not exist in type 'SyncMetadata'.
+src/operations.ts(184,36): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(storeNames: "conflicts" | "users" | "userProgressions" | "nodeProgress" | "wallets" | "lives" | "hints" | "sessions" | "achievements" | "syncMetadata" | "pendingOps", mode?: "readwrite" | undefined, options?: IDBTransactionOptions | undefined): IDBPTransaction<...>', gave the following error.
+    Argument of type 'keyof OfflineDBSchema' is not assignable to parameter of type '"conflicts" | "users" | "userProgressions" | "nodeProgress" | "wallets" | "lives" | "hints" | "sessions" | "achievements" | "syncMetadata" | "pendingOps"'.
+      Type 'string' is not assignable to type '"conflicts" | "users" | "userProgressions" | "nodeProgress" | "wallets" | "lives" | "hints" | "sessions" | "achievements" | "syncMetadata" | "pendingOps"'.
+  Overload 2 of 2, '(storeNames: ArrayLike<"conflicts" | "users" | "userProgressions" | "nodeProgress" | "wallets" | "lives" | "hints" | "sessions" | "achievements" | "syncMetadata" | "pendingOps">, mode?: "readwrite" | undefined, options?: IDBTransactionOptions | undefined): IDBPTransaction<...>', gave the following error.
+    Argument of type 'keyof OfflineDBSchema' is not assignable to parameter of type 'ArrayLike<"conflicts" | "users" | "userProgressions" | "nodeProgress" | "wallets" | "lives" | "hints" | "sessions" | "achievements" | "syncMetadata" | "pendingOps">'.
+      Type 'string' is not assignable to type 'ArrayLike<"conflicts" | "users" | "userProgressions" | "nodeProgress" | "wallets" | "lives" | "hints" | "sessions" | "achievements" | "syncMetadata" | "pendingOps">'.
+src/operations.ts(185,34): error TS2345: Argument of type 'keyof OfflineDBSchema' is not assignable to parameter of type '"conflicts" | "users" | "userProgressions" | "nodeProgress" | "wallets" | "lives" | "hints" | "sessions" | "achievements" | "syncMetadata" | "pendingOps"'.
+  Type 'string' is not assignable to type '"conflicts" | "users" | "userProgressions" | "nodeProgress" | "wallets" | "lives" | "hints" | "sessions" | "achievements" | "syncMetadata" | "pendingOps"'.
+src/operations.ts(201,33): error TS2345: Argument of type 'keyof OfflineDBSchema' is not assignable to parameter of type 'string'.
+  Type 'number' is not assignable to type 'string'.
+src/operations.ts(221,23): error TS2345: Argument of type 'keyof OfflineDBSchema' is not assignable to parameter of type '"conflicts" | "users" | "userProgressions" | "nodeProgress" | "wallets" | "lives" | "hints" | "sessions" | "achievements" | "syncMetadata" | "pendingOps"'.
+  Type 'string' is not assignable to type '"conflicts" | "users" | "userProgressions" | "nodeProgress" | "wallets" | "lives" | "hints" | "sessions" | "achievements" | "syncMetadata" | "pendingOps"'.
+src/operations.ts(222,31): error TS2345: Argument of type 'keyof OfflineDBSchema' is not assignable to parameter of type 'string'.
+  Type 'number' is not assignable to type 'string'.
+../../shared/src/auth.ts(6,63): error TS6196: 'Provider' is declared but never used.
+../../shared/src/auth.ts(7,35): error TS6196: 'UserPreferences' is declared but never used.

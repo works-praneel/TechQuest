@@ -1,8 +1,8 @@
 import React from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Button } from '@/components/ui/Button';
-import { Card } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
+import { Button } from '@techquest/ui';
+import { Card } from '@techquest/ui';
+import { Badge } from '@techquest/ui';
 import subjectsData from '../data/subjects.json';
 
 export const SkillTreePage: React.FC = () => {
@@ -46,4 +46,6 @@ export const SkillTreePage: React.FC = () => {
 };
 
 export default SkillTreePage;
+
+
 

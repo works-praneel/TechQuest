@@ -62,6 +62,11 @@ export const signInWithOAuth = async (provider: 'github' | 'google' | 'discord')
     provider: provider as Provider,
     options: {
       redirectTo: `${window.location.origin}/auth/callback`,
+      queryParams: {
+        // Add additional query params for refresh tokens
+        access_type: 'offline',
+        prompt: 'consent',
+      },
     },
   });
   return { data, error };

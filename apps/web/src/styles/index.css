@@ -125,3 +125,29 @@ code, pre, kbd, samp {
 .animate-liquid-splash { animation: liquid-splash 0.5s ease-out; }
 .animate-checkmark-draw { animation: checkmark-draw 0.3s ease-in-out; }
 .animate-circle-draw { animation: circle-draw 0.5s ease-in-out; }
+/* Animation enhancements for one-of-a-kind experience */
+ 
+ .animation-delay-1 { animation-delay: 0.1s; }
+ .animation-delay-2 { animation-delay: 0.2s; }
+ 
+ .xp-gain {
+   animation: xpGain 0.5s ease-out;
+ }
+ 
+ @keyframes xpGain {
+   0% { transform: scale(1); opacity: 1; }
+   50% { transform: scale(1.1); }
+   100% { transform: scale(1); opacity: 1; }
+ }
+ 
+ .level-up {
+   animation: levelUp 1s ease-out;
+ }
+ 
+ @keyframes levelUp {
+   0% { transform: scale(1); }
+   25% { transform: scale(1.2) rotate(5deg); }
+   50% { transform: scale(1.1) rotate(-5deg); }
+   75% { transform: scale(1.05) rotate(3deg); }
+   100% { transform: scale(1); }
+ }

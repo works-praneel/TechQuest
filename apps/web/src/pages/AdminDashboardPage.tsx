@@ -23,9 +23,15 @@ export const AdminDashboardPage: React.FC = () => {
 
   useEffect(() => {
     if (!checkAdminAccess()) {
-      navigate('/admin/login');
+      navigate('/admin/login', { replace: true });
+      return;
     }
-  }, [checkAdminAccess, navigate]);
+    // Redirect to overview tab after successful login
+    const from = (location.state as any)?.from?.pathname;
+    if (from) {
+      navigate(from, { replace: true });
+    }
+  }, [checkAdminAccess, navigate, location]);
 
   const handleTabChange = (tab: string) => {
     setActiveTab(tab);

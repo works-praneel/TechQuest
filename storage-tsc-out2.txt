@@ -1,0 +1,4 @@
+packages/shared/src/auth.ts(134,54): error TS1361: 'UserRole' cannot be used as a value because it was imported using 'import type'.
+packages/shared/src/auth.ts(164,25): error TS1361: 'UserRole' cannot be used as a value because it was imported using 'import type'.
+packages/shared/src/auth.ts(168,25): error TS1361: 'UserRole' cannot be used as a value because it was imported using 'import type'.
+packages/shared/src/auth.ts(168,62): error TS1361: 'UserRole' cannot be used as a value because it was imported using 'import type'.

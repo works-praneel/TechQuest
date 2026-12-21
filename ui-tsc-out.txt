@@ -1,0 +1,54 @@
+packages/shared/src/auth.ts(134,54): error TS2304: Cannot find name 'UserRole'.
+packages/shared/src/auth.ts(134,72): error TS2304: Cannot find name 'UserRole'.
+packages/shared/src/auth.ts(164,25): error TS2304: Cannot find name 'UserRole'.
+packages/shared/src/auth.ts(168,25): error TS2304: Cannot find name 'UserRole'.
+packages/shared/src/auth.ts(168,62): error TS2304: Cannot find name 'UserRole'.
+packages/ui/src/components/ui/Avatar.tsx(2,68): error TS2307: Cannot find module '@radix-ui/react-avatar' or its corresponding type declarations.
+packages/ui/src/components/ui/Avatar.tsx(5,14): error TS2323: Cannot redeclare exported variable 'Avatar'.
+packages/ui/src/components/ui/Avatar.tsx(23,14): error TS2339: Property 'src' does not exist on type 'HTMLAttributes<HTMLDivElement> & { asChild?: boolean | undefined; }'.
+packages/ui/src/components/ui/Avatar.tsx(24,33): error TS2339: Property 'src' does not exist on type 'HTMLAttributes<HTMLDivElement> & { asChild?: boolean | undefined; }'.
+packages/ui/src/components/ui/Avatar.tsx(24,49): error TS2339: Property 'alt' does not exist on type 'HTMLAttributes<HTMLDivElement> & { asChild?: boolean | undefined; }'.
+packages/ui/src/components/ui/Avatar.tsx(33,10): error TS2323: Cannot redeclare exported variable 'Avatar'.
+packages/ui/src/components/ui/Avatar.tsx(33,10): error TS2484: Export declaration conflicts with exported declaration of 'Avatar'.
+packages/ui/src/components/ui/Dialog.tsx(2,129): error TS2307: Cannot find module '@radix-ui/react-dialog' or its corresponding type declarations.
+packages/ui/src/components/ui/Dialog.tsx(5,14): error TS2323: Cannot redeclare exported variable 'Dialog'.
+packages/ui/src/components/ui/Dialog.tsx(28,37): error TS2339: Property 'description' does not exist on type 'Omit<DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>, "ref"> & { asChild?: boolean | undefined; }'.
+packages/ui/src/components/ui/Dialog.tsx(32,18): error TS2339: Property 'cancelButton' does not exist on type 'Omit<DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>, "ref"> & { asChild?: boolean | undefined; }'.
+packages/ui/src/components/ui/Dialog.tsx(33,54): error TS2339: Property 'cancelButton' does not exist on type 'Omit<DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>, "ref"> & { asChild?: boolean | undefined; }'.
+packages/ui/src/components/ui/Dialog.tsx(35,18): error TS2339: Property 'confirmButton' does not exist on type 'Omit<DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>, "ref"> & { asChild?: boolean | undefined; }'.
+packages/ui/src/components/ui/Dialog.tsx(36,56): error TS2339: Property 'confirmButton' does not exist on type 'Omit<DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>, "ref"> & { asChild?: boolean | undefined; }'.
+packages/ui/src/components/ui/Dialog.tsx(45,10): error TS2323: Cannot redeclare exported variable 'Dialog'.
+packages/ui/src/components/ui/Dialog.tsx(45,10): error TS2484: Export declaration conflicts with exported declaration of 'Dialog'.
+packages/ui/src/components/ui/Dropdown.tsx(2,132): error TS2307: Cannot find module '@radix-ui/react-dropdown-menu' or its corresponding type declarations.
+packages/ui/src/components/ui/Dropdown.tsx(5,14): error TS2323: Cannot redeclare exported variable 'Dropdown'.
+packages/ui/src/components/ui/Dropdown.tsx(32,16): error TS2339: Property 'items' does not exist on type 'Omit<DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>, "ref"> & { asChild?: boolean | undefined; }'.
+packages/ui/src/components/ui/Dropdown.tsx(32,28): error TS7006: Parameter 'item' implicitly has an 'any' type.
+packages/ui/src/components/ui/Dropdown.tsx(32,34): error TS7006: Parameter 'index' implicitly has an 'any' type.
+packages/ui/src/components/ui/Dropdown.tsx(41,16): error TS2339: Property 'separator' does not exist on type 'Omit<DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>, "ref"> & { asChild?: boolean | undefined; }'.
+packages/ui/src/components/ui/Dropdown.tsx(48,10): error TS2323: Cannot redeclare exported variable 'Dropdown'.
+packages/ui/src/components/ui/Dropdown.tsx(48,10): error TS2484: Export declaration conflicts with exported declaration of 'Dropdown'.
+packages/ui/src/components/ui/Progress.tsx(2,43): error TS2307: Cannot find module '@radix-ui/react-progress' or its corresponding type declarations.
+packages/ui/src/components/ui/Progress.tsx(5,14): error TS2323: Cannot redeclare exported variable 'Progress'.
+packages/ui/src/components/ui/Progress.tsx(30,10): error TS2323: Cannot redeclare exported variable 'Progress'.
+packages/ui/src/components/ui/Progress.tsx(30,10): error TS2484: Export declaration conflicts with exported declaration of 'Progress'.
+packages/ui/src/components/ui/Select.tsx(2,76): error TS6133: 'SelectItem' is declared but its value is never read.
+packages/ui/src/components/ui/Select.tsx(2,88): error TS6133: 'SelectSeparator' is declared but its value is never read.
+packages/ui/src/components/ui/Select.tsx(2,111): error TS2307: Cannot find module '@radix-ui/react-select' or its corresponding type declarations.
+packages/ui/src/components/ui/Select.tsx(5,14): error TS2323: Cannot redeclare exported variable 'Select'.
+packages/ui/src/components/ui/Select.tsx(30,10): error TS2323: Cannot redeclare exported variable 'Select'.
+packages/ui/src/components/ui/Select.tsx(30,10): error TS2484: Export declaration conflicts with exported declaration of 'Select'.
+packages/ui/src/components/ui/Tabs.tsx(2,10): error TS2395: Individual declarations in merged declaration 'Tabs' must be all exported or all local.
+packages/ui/src/components/ui/Tabs.tsx(2,58): error TS2307: Cannot find module '@radix-ui/react-tabs' or its corresponding type declarations.
+packages/ui/src/components/ui/Tabs.tsx(5,14): error TS2323: Cannot redeclare exported variable 'Tabs'.
+packages/ui/src/components/ui/Tabs.tsx(5,14): error TS2395: Individual declarations in merged declaration 'Tabs' must be all exported or all local.
+packages/ui/src/components/ui/Tabs.tsx(21,33): error TS2339: Property 'PropsOf' does not exist on type 'typeof React'.
+packages/ui/src/components/ui/Tabs.tsx(21,60): error TS2339: Property 'props' does not exist on type 'string | number | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal'.
+  Property 'props' does not exist on type 'string'.
+packages/ui/src/components/ui/Tabs.tsx(30,22): error TS2339: Property 'props' does not exist on type 'string | number | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal'.
+  Property 'props' does not exist on type 'string'.
+packages/ui/src/components/ui/Tabs.tsx(36,31): error TS2339: Property 'PropsOf' does not exist on type 'typeof React'.
+packages/ui/src/components/ui/Tabs.tsx(36,58): error TS2339: Property 'props' does not exist on type 'string | number | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal'.
+  Property 'props' does not exist on type 'string'.
+packages/ui/src/components/ui/Tabs.tsx(42,20): error TS2339: Property 'props' does not exist on type 'string | number | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal'.
+  Property 'props' does not exist on type 'string'.
+packages/ui/src/components/ui/Tabs.tsx(51,10): error TS2323: Cannot redeclare exported variable 'Tabs'.

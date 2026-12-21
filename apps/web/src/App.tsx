@@ -4,6 +4,7 @@ import { Layout } from './components/Layout';
 import { LoadingScreen } from './components/LoadingScreen';
 import { useAuthStore } from './store/authStore';
 import { supabase } from './lib/supabase';
+import { useInitSync } from './hooks/useOfflineSync';
 import { Badge, Button } from '@techquest/ui';
 import { Shield } from 'lucide-react';
 
@@ -12,6 +13,7 @@ const LandingPage = lazy(() => import('./pages/LandingPage'));
 const LoginPage = lazy(() => import('./pages/LoginPage'));
 const RegisterPage = lazy(() => import('./pages/RegisterPage'));
 const PricingPage = lazy(() => import('./pages/PricingPage'));
+const SubjectsListPage = lazy(() => import('./pages/SubjectsListPage'));
 const TermsPage = lazy(() => import('./pages/TermsPage'));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const DashboardPage = lazy(() => import('./pages/DashboardPage'));
@@ -27,6 +29,7 @@ const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 const ProgressPage = lazy(() => import('./pages/ProgressPage'));
 const AdminLoginPage = lazy(() => import('./pages/AdminLoginPage'));
 const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage'));
+const AuthCallbackPage = lazy(() => import('./pages/AuthCallbackPage'));
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const isAuthenticated = useAuthStore(state => state.isAuthenticated);
@@ -110,6 +113,7 @@ function AdminNavLink({ to, children }: { to: string; children: React.ReactNode 
 
 function App() {
   const syncWithSupabase = useAuthStore(state => state.syncWithSupabase);
+  useInitSync();
 
   useEffect(() => {
     // Initialize session and listen for changes
@@ -133,7 +137,9 @@ function App() {
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
+        <Route path="/auth/callback" element={<AuthCallbackPage />} />
         <Route path="/pricing" element={<PricingPage />} />
+        <Route path="/subjects" element={<SubjectsListPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/admin/login" element={<AdminLoginPage />} />

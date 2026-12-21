@@ -1,0 +1,5 @@
+packages/shared/src/auth.ts(134,54): error TS2304: Cannot find name 'UserRole'.
+packages/shared/src/auth.ts(134,72): error TS2304: Cannot find name 'UserRole'.
+packages/shared/src/auth.ts(164,25): error TS2304: Cannot find name 'UserRole'.
+packages/shared/src/auth.ts(168,25): error TS2304: Cannot find name 'UserRole'.
+packages/shared/src/auth.ts(168,62): error TS2304: Cannot find name 'UserRole'.

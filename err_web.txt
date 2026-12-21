@@ -1,0 +1,47 @@
+﻿src/App.tsx(45,28): error TS2339: Property 'checkAdminAccess' does not exist on type 'AuthState'.
+src/App.tsx(60,11): error TS2339: Property 'checkAdminAccess' does not exist on type 'AuthState'.
+src/hooks/index.ts(2,44): error TS2307: Cannot find module '../lib/sync-service' or its corresponding type declarations.
+src/hooks/useOfflineSync.ts(8,52): error TS2307: Cannot find module '../lib/sync-service' or its corresponding type declarations.
+src/hooks/useOfflineSync.ts(127,5): error TS6133: 'conflictId' is declared but its value is never read.
+src/hooks/useOfflineSync.ts(128,5): error TS6133: 'resolution' is declared but its value is never read.
+src/hooks/useOfflineSync.ts(129,5): error TS6133: 'mergedData' is declared but its value is never read.
+src/hooks/useOfflineSync.ts(169,44): error TS2307: Cannot find module '../lib/sync-service' or its corresponding type declarations.
+src/lib/offline-db2.ts(6,58): error TS2307: Cannot find module './offline-db' or its corresponding type declarations.
+src/lib/offline-db2.ts(38,41): error TS2345: Argument of type 'IDBValidKey' is not assignable to parameter of type 'void | PromiseLike<void>'.
+  Type 'string' is not assignable to type 'void | PromiseLike<void>'.
+src/lib/offline-db2.ts(43,12): error TS6133: 'T' is declared but its value is never read.
+src/lib/supabase-index.ts(6,15): error TS2307: Cannot find module './conflict-resolution' or its corresponding type declarations.
+src/lib/supabase-index.ts(7,15): error TS2307: Cannot find module './sync-service-v2' or its corresponding type declarations.
+src/lib/supabase-index.ts(8,15): error TS2307: Cannot find module './offline-db' or its corresponding type declarations.
+src/lib/supabase-index.ts(9,15): error TS2307: Cannot find module './sync-service-v2' or its corresponding type declarations.
+src/lib/supabase-index.ts(10,15): error TS2307: Cannot find module './conflict-resolution' or its corresponding type declarations.
+src/lib/supabase-index.ts(11,15): error TS2307: Cannot find module './sync-service-v2' or its corresponding type declarations.
+src/lib/supabase-index.ts(12,15): error TS2307: Cannot find module './offline-db' or its corresponding type declarations.
+src/lib/supabase-index.ts(13,15): error TS2307: Cannot find module './sync-service-v2' or its corresponding type declarations.
+src/lib/supabase-index.ts(14,15): error TS2307: Cannot find module './offline-db' or its corresponding type declarations.
+src/lib/supabase-index.ts(15,15): error TS2307: Cannot find module './conflict-resolution' or its corresponding type declarations.
+src/lib/supabase-index.ts(16,15): error TS2307: Cannot find module './sync-service-v2' or its corresponding type declarations.
+src/pages/AdminDashboardPage.tsx(18,11): error TS2339: Property 'checkAdminAccess' does not exist on type 'AuthState'.
+src/pages/AdminLoginPage.tsx(11,11): error TS2339: Property 'adminTwoFactorEnabled' does not exist on type 'AuthState'.
+src/pages/AdminLoginPage.tsx(11,34): error TS2339: Property 'adminTotpSecret' does not exist on type 'AuthState'.
+src/pages/AdminLoginPage.tsx(32,13): error TS2339: Property 'setAdminAuth' does not exist on type 'AuthState'.
+src/pages/AdminLoginPage.tsx(45,13): error TS2339: Property 'verifyAdminTotp' does not exist on type 'AuthState'.
+src/pages/LoginPage.tsx(47,52): error TS2554: Expected 2 arguments, but got 3.
+src/pages/RegisterPage.tsx(34,39): error TS2554: Expected 2 arguments, but got 3.
+src/store/authStore.ts(4,15): error TS6196: 'User' is declared but never used.
+src/store/authStore.ts(99,15): error TS6133: 'tokens' is declared but its value is never read.
+src/store/authStore.ts(99,24): error TS1361: 'createAuthTokens' cannot be used as a value because it was imported using 'import type'.
+src/store/authStore.ts(100,34): error TS1361: 'getAdminPermissions' cannot be used as a value because it was imported using 'import type'.
+src/store/authStore.ts(108,20): error TS1361: 'isAdminUser' cannot be used as a value because it was imported using 'import type'.
+src/store/authStore.ts(115,17): error TS1361: 'revokeAllSessions' cannot be used as a value because it was imported using 'import type'.
+src/store/authStore.ts(117,17): error TS1361: 'revokeCurrentSession' cannot be used as a value because it was imported using 'import type'.
+src/store/authStore.ts(222,32): error TS1361: 'mapSupabaseUserToShared' cannot be used as a value because it was imported using 'import type'.
+src/store/authStore.ts(223,38): error TS1361: 'getAdminPermissions' cannot be used as a value because it was imported using 'import type'.
+src/store/authStore.ts(229,24): error TS1361: 'isAdminUser' cannot be used as a value because it was imported using 'import type'.
+src/store/authStore.ts(256,18): error TS6133: 'event' is declared but its value is never read.
+src/store/authStore.ts(260,36): error TS1361: 'mapSupabaseUserToShared' cannot be used as a value because it was imported using 'import type'.
+src/store/authStore.ts(261,42): error TS1361: 'getAdminPermissions' cannot be used as a value because it was imported using 'import type'.
+src/store/authStore.ts(267,28): error TS1361: 'isAdminUser' cannot be used as a value because it was imported using 'import type'.
+src/store/authStore.ts(295,32): error TS1361: 'mapSupabaseUserToShared' cannot be used as a value because it was imported using 'import type'.
+src/store/authStore.ts(296,38): error TS1361: 'getAdminPermissions' cannot be used as a value because it was imported using 'import type'.
+src/store/authStore.ts(302,24): error TS1361: 'isAdminUser' cannot be used as a value because it was imported using 'import type'.

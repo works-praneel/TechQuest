@@ -1,9 +1,8 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
-import { Button } from '@/components/ui/Button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
+import { Button, Badge } from '@techquest/ui';
+import { Card, CardContent, CardHeader, CardTitle } from '@techquest/ui';
 import { LifeHearts } from '@/components/LifeHearts';
-import { Badge } from '@/components/ui/Badge';
 
 export const BossBattlePage: React.FC = () => {
   const { subjectId, bossId } = useParams<{ subjectId: string; bossId: string }>();
@@ -64,3 +63,4 @@ export const BossBattlePage: React.FC = () => {
 };
 
 export default BossBattlePage;
+

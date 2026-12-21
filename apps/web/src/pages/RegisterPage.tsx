@@ -1,12 +1,11 @@
-import { AuthProvider } from '@techquest/shared';
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
+import { Button, Input } from '@techquest/ui';
+import { Card, CardContent, CardHeader, CardTitle } from '@techquest/ui';
 import { useAuthStore } from '../store/authStore';
-import { signInWithOAuth } from '../lib/supabase';
+import { signUp, signInWithOAuth } from '../lib/supabase';
 import { Github, Chrome } from 'lucide-react';
+import { mapSupabaseUserToShared, validatePassword, isRateLimited, recordFailedAttempt, recordSuccessfulAuth } from '@techquest/shared';
 
 export const RegisterPage: React.FC = () => {
   const navigate = useNavigate();
@@ -14,27 +13,74 @@ export const RegisterPage: React.FC = () => {
   const [email, setEmail] = useState('');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleRegister = (e: React.FormEvent) => {
+  const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError(null);
     setIsLoading(true);
-    setTimeout(() => {
-      const mockUser = {
-        id: 'usr_' + Math.random().toString(36).substring(2, 9),
-        email,
-        username,
-        preferences: { theme: 'system' as const, language: 'en', sound_enabled: true, music_enabled: true, auto_save_enabled: true, hint_tokens_notifications: true, streak_reminders: true, analytics_opt_in: false },
-        auth_provider: AuthProvider.Email,
-        mfa_enabled: false,
-        created_at: new Date().toISOString(),
-        last_login_at: new Date().toISOString(),
-      };
-      setAuth(mockUser, 'mock_token', 'mock_refresh');
+
+    // Password strength validation using shared validatePassword (min 8, max 64, upper/lower/number/special)
+    const passwordValidation = validatePassword(password);
+    if (!passwordValidation.valid) {
+      setError(passwordValidation.errors[0]);
       setIsLoading(false);
-      navigate('/dashboard');
-    }, 500);
+      return;
+    }
+
+    // Rate limiting: check if email is blocked before attempting registration
+    const rateLimit = isRateLimited(email);
+    if (rateLimit.limited) {
+      const minutes = Math.ceil(rateLimit.remainingLockoutMs / 60000);
+      setError(`Too many registration attempts. Try again in ${minutes} minute(s).`);
+      setIsLoading(false);
+      return;
+    }
+
+    try {
+      const { data, error: signUpError } = await signUp(email, password, username);
+
+      if (signUpError) {
+        // Record failed attempt for rate limiting
+        const result = recordFailedAttempt(email);
+        if (!result.allowed) {
+          const minutes = Math.ceil(result.remainingLockoutMs / 60000);
+          setError(`Too many registration attempts. Try again in ${minutes} minute(s).`);
+        } else {
+          setError(signUpError.message || 'Registration failed. Please try again.');
+        }
+        setIsLoading(false);
+        return;
+      }
+
+      const user = data.user;
+      const session = data.session;
+
+      if (!user) {
+        setError('No user returned. Please check your email for confirmation.');
+        setIsLoading(false);
+        return;
+      }
+
+      // Successful auth — clear rate limit counter
+      recordSuccessfulAuth(email);
+
+      // If email confirmation is required, session may be null
+      if (session) {
+        const sharedUser = mapSupabaseUserToShared(user);
+        setAuth(sharedUser, session);
+        navigate('/dashboard', { replace: true });
+      } else {
+        setError('Account created! Please check your email to confirm your account before logging in.');
+        setIsLoading(false);
+        navigate('/login');
+      }
+    } catch (err: any) {
+      setError(err.message || 'An unexpected error occurred.');
+      setIsLoading(false);
+    }
   };
 
   const handleOAuthSignIn = async (provider: 'github' | 'google') => {
@@ -54,6 +100,7 @@ export const RegisterPage: React.FC = () => {
             <Input value={username} onChange={e => setUsername(e.target.value)} placeholder="Username" required className="bg-slate-800 border-slate-700" />
             <Input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Email" required className="bg-slate-800 border-slate-700" />
             <Input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Password" required className="bg-slate-800 border-slate-700" />
+            <Input type="password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} placeholder="Confirm Password" required className="bg-slate-800 border-slate-700" />
             <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-500" disabled={isLoading}>
               {isLoading ? 'Creating account...' : 'Create Account'}
             </Button>
@@ -83,4 +130,5 @@ export const RegisterPage: React.FC = () => {
 };
 
 export default RegisterPage;
+
 
