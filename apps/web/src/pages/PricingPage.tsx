@@ -1,15 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@techquest/ui';
 import { Badge } from '@techquest/ui';
 import { useAuthStore } from '../store/authStore';
 import { supabase } from '../lib/supabase';
+import { recordSuccessfulAuth } from '@techquest/shared/src/security';
 
 export const PricingPage: React.FC = () => {
   const navigate = useNavigate();
   const user = useAuthStore((state) => state.user);
   const subscriptionTier = (user as any)?.subscription_tier || null;
-  const [isLoading, setIsLoading] = useState(true);
   const [checkoutLoading, setCheckoutLoading] = useState<string | null>(null);
   const locale = navigator.language || 'en-US';
 
@@ -116,9 +116,6 @@ export const PricingPage: React.FC = () => {
     }
   };
 
-  useEffect(() => {
-    setIsLoading(false);
-  }, []);
   return (
     <div className="min-h-screen bg-slate-950 text-white pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -172,8 +169,6 @@ export const PricingPage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
           {plans.map((plan) => {
             const isSubscribed = subscriptionTier === plan.tier;
-            const currentPlanPrice =
-              plan.tier === 'free' ? 0 : plan.priceMonthly / 100;
             const isAlreadyPro =
               subscriptionTier === 'pro' || subscriptionTier === 'team';
             const isAlreadyTeam = subscriptionTier === 'team';
@@ -275,7 +270,7 @@ export const PricingPage: React.FC = () => {
                       'Current Plan'
                     ) : plan.tier === 'free' ? (
                       'Get Started Free'
-                    : (
+                    ) : (
                       `Start $19/mo Trial`
                     )}
                   </Button>

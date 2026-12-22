@@ -6,6 +6,7 @@ import { Card, CardContent } from '@techquest/ui';
 import { useProgressionStore } from '../store/progressionStore';
 import { useAuthStore } from '../store/authStore';
 import subjectsData from '../data/subjects.json';
+import { NodeStatus, MasteryLevel } from '@techquest/shared';
 
 export const SubjectPage: React.FC = () => {
   const { subjectId } = useParams<{ subjectId: string }>();
@@ -24,7 +25,7 @@ export const SubjectPage: React.FC = () => {
     if (skillTreeState && user) {
       const nodeProgress = skillTreeState.node_progress || {};
       const completedNodes = Object.values(nodeProgress).filter(
-        (np: any) => np.status === 'completed' || np.status === 'mastered'
+        (np: any) => np.status === NodeStatus.Completed || np.status === NodeStatus.Mastered
       );
       const xpEarned = completedNodes.reduce((sum: number, np: any) => {
         const node = subject.nodes.find((n: any) => n.id === np.node_id);
@@ -48,10 +49,6 @@ export const SubjectPage: React.FC = () => {
 
   const bossNodes = subject.nodes.filter((n: any) => n.type === 'boss');
   const regularNodes = subject.nodes.filter((n: any) => n.type !== 'boss');
-
-  // Calculate streak and last active
-  const lastActive = skillTreeState?.last_active ? new Date(skillTreeState.last_active).toLocaleDateString() : 'Never';
-  const streakDays = skillTreeState?.streak_days || 0;
 
   return (
     <div className="min-h-screen bg-slate-950 text-white pb-16">
@@ -140,8 +137,8 @@ export const SubjectPage: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {regularNodes.map((node: any) => {
           const nodeProgress = skillTreeState?.node_progress?.[node.id];
-          const isCompleted = nodeProgress?.status === 'completed' || nodeProgress?.status === 'mastered';
-          const isLocked = nodeProgress?.status === 'locked';
+          const isCompleted = nodeProgress?.status === NodeStatus.Completed || nodeProgress?.status === NodeStatus.Mastered;
+          const isLocked = nodeProgress?.status === NodeStatus.Locked;
 
           return (
             <Card key={node.id} className={`bg-slate-900 border-slate-800 hover:border-slate-700 transition-colors flex flex-col justify-between ${isCompleted ? 'border-green-500/30 bg-green-500/5' : ''}`}>
@@ -160,7 +157,7 @@ export const SubjectPage: React.FC = () => {
                       </svg>
                       Completed
                     </span>
-                    {nodeProgress?.mastery_level === 'mastered' && (
+                    {nodeProgress?.mastery_level === MasteryLevel.Mastered && (
                       <Badge variant="default" className="bg-yellow-500 text-white">Mastered</Badge>
                     )}
                   </div>

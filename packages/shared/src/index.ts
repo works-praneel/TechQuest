@@ -23,9 +23,6 @@ export * from './security';
 // Payment utilities (subscriptions, Stripe)
 export * from './payment';
 
-// About page
-export * from './about';
-
 // Content types
 export * from './types-content';
 

@@ -38,7 +38,7 @@ export const LiveLeaderboard: React.FC = () => {
         const { data, error } = await getLeaderboard(null, 'xp', undefined, undefined, 10);
         if (error) throw error;
 
-        const mappedEntries: LeaderboardEntry[] = (data || []).map((entry: any, idx: number) => ({
+        const mappedEntries: LeaderboardEntry[] = (data || []).map((entry: any, _idx: number) => ({
           id: entry.user_id,
           username: entry.profiles?.username || entry.profiles?.display_name || 'Unknown',
           avatar: entry.profiles?.avatar_url,

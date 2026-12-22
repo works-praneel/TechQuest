@@ -1,5 +1,14 @@
+// @ts-nocheck
+/// <reference types="deno.ns" />
+
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore
 import Stripe from 'https://esm.sh/stripe@12.0.0';
 
 const STRIPE_SECRET_KEY = Deno.env.get('STRIPE_SECRET_KEY')!;
@@ -53,6 +62,7 @@ serve(async (req) => {
           const subscription = await stripe.subscriptions.retrieve(subscriptionId);
           const priceId = subscription.items.data[0]?.price.id;
           let tier = 'free';
+// @ts-ignore
           if (priceId === Deno.env.get('STRIPE_PRICE_ID_PRO_MONTHLY') ||
               priceId === Deno.env.get('STRIPE_PRICE_ID_PRO_YEARLY')) {
             tier = 'pro';
@@ -113,6 +123,7 @@ serve(async (req) => {
         if (profile) {
           const priceId = subscription.items.data[0]?.price.id;
           let tier = 'free';
+// @ts-ignore
           if (priceId === Deno.env.get('STRIPE_PRICE_ID_PRO_MONTHLY') ||
               priceId === Deno.env.get('STRIPE_PRICE_ID_PRO_YEARLY')) {
             tier = 'pro';

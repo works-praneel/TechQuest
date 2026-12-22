@@ -3,8 +3,8 @@ export type SubscriptionTier = 'free' | 'pro' | 'team';
 export type SubscriptionStatus = 'inactive' | 'active' | 'trialing' | 'canceled' | 'past_due' | 'unpaid' | 'cancelled';
 
 export function canAccessFeature(tier: SubscriptionTier, feature: string): boolean {
-  const freeFeatures = new Set(['core_subjects', 'basic_lessons', 'limited_saves']);
-  const proFeatures = new Set(['all_subjects', 'all_game_modes', 'unlimited_saves', 'boss_battles', 'progress_tracking', ...Array.from(freeFeatures)]);
+
+  
   
   if (feature === 'all_subjects' && tier === 'free') return false;
   if (feature === 'all_subjects' && ['pro', 'team'].includes(tier)) return true;
