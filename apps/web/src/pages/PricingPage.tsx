@@ -4,7 +4,7 @@ import { Button } from '@techquest/ui';
 import { Badge } from '@techquest/ui';
 import { useAuthStore } from '../store/authStore';
 import { supabase } from '../lib/supabase';
-import { recordSuccessfulAuth } from '@techquest/shared/src/security';
+import { recordSuccessfulAuth } from '@techquest/shared';
 
 export const PricingPage: React.FC = () => {
   const navigate = useNavigate();
