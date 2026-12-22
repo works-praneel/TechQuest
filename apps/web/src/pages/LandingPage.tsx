@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@techquest/ui';
+import { motion } from 'framer-motion';
+
 import { useAuthStore } from '../store/authStore';
 import { Sun, Moon } from 'lucide-react';
 
