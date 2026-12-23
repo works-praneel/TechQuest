@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Badge, Card, CardContent } from '@techquest/ui';
-import { Shield, Globe, Server, GitBranch, Terminal, Code, Brain, Bot, Zap, TestTube, Bug, ClipboardList, ChevronRight } from 'lucide-react';
+import { Shield, Globe, Server, GitBranch, Terminal, Code, Brain, Bot, Zap, TestTube, Bug, ClipboardList, ChevronRight, Moon, Sun, LayoutDashboard, ArrowLeft } from 'lucide-react';
 import subjectsData from '../data/subjects.json';
+import { useAuthStore } from '../store/authStore';
 
 const subjectIcons: Record<string, React.ElementType> = {
   blockchain: Shield,
@@ -42,10 +43,49 @@ const subjectColors: Record<string, string> = {
 
 export const SubjectsListPage: React.FC = () => {
   const location = useLocation();
-  // const userHasAccess = true; // Add proper auth check
+  const { isAuthenticated, theme, toggleTheme } = useAuthStore();
 
   return (
     <div className="min-h-screen bg-slate-950 text-white pb-16">
+      {/* Top Navbar for Public/Authenticated access */}
+      <header className="h-16 border-b border-slate-800 flex items-center justify-between px-6 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50">
+        <div className="flex items-center gap-4">
+          <Link to="/" className="flex items-center gap-2 text-slate-400 hover:text-white transition-colors">
+            <ArrowLeft className="w-5 h-5" />
+            <span className="text-sm font-medium">Home</span>
+          </Link>
+          <div className="h-4 w-px bg-slate-800" />
+          <Link to="/" className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+              <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+            <span className="text-xl font-bold text-white">TechQuest</span>
+          </Link>
+        </div>
+        <div className="flex items-center gap-4">
+          <button
+            onClick={toggleTheme}
+            className="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
+            aria-label="Toggle theme"
+          >
+            {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+          </button>
+          {isAuthenticated ? (
+            <Link to="/dashboard" className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg font-medium transition-colors">
+              <LayoutDashboard className="w-4 h-4" />
+              Dashboard
+            </Link>
+          ) : (
+            <div className="flex items-center gap-3">
+              <Link to="/login" className="text-slate-300 hover:text-white font-medium text-sm transition-colors">Log in</Link>
+              <Link to="/register" className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg font-medium text-sm transition-colors">Get Started</Link>
+            </div>
+          )}
+        </div>
+      </header>
+
       {/* Header */}
       <div className="bg-gradient-to-r from-slate-900/50 via-slate-800/30 to-slate-900/50 border-b border-slate-800 py-12 px-6">
         <div className="max-w-7xl mx-auto">
