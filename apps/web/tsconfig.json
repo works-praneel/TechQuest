@@ -15,12 +15,11 @@
     "noEmit": true,
 
     /* Path aliases */
-    "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"],
       "@techquest/shared": ["../../packages/shared/src/index.ts"],
       "@techquest/ui": ["../../packages/ui/src/index.ts"],
-      "@techquest/storage": ["../../packages/core/storage/src"]
+      "@techquest/storage": ["../../packages/core/storage/src/index.ts"],
+      "@/*": ["./src/*"]
     },
 
     /* Linting */
