@@ -150,22 +150,7 @@ export function useConflictResolution() {
  * Hook to initialize sync on auth
  */
 export function useInitSync() {
-  const { user } = useAuthStore();
-  const { service } = useSyncStatus();
-  
-  useEffect(() => {
-    if (service && user?.id && typeof service.start === 'function') {
-      service.start(user.id);
-    }
-  }, [service, user?.id]);
-  
-  useEffect(() => {
-    return () => {
-      if (service && typeof service.stop === 'function') {
-        service.stop();
-      }
-    };
-  }, [service]);
+  // Safe stub - offline sync disabled until service is implemented
 }
 
 export type { SyncState } from '@techquest/shared';
