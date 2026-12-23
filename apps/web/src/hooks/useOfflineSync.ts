@@ -154,14 +154,14 @@ export function useInitSync() {
   const { service } = useSyncStatus();
   
   useEffect(() => {
-    if (service && user?.id) {
+    if (service && user?.id && typeof service.start === 'function') {
       service.start(user.id);
     }
   }, [service, user?.id]);
   
   useEffect(() => {
     return () => {
-      if (service) {
+      if (service && typeof service.stop === 'function') {
         service.stop();
       }
     };
