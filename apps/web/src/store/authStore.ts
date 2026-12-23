@@ -246,54 +246,69 @@ export const useAuthStore = create<AuthState>()(
       },
 
       syncWithSupabase: async () => {
-        const { data: { session } } = await supabase.auth.getSession();
-        if (session) {
-          const { data: { user } } = await supabase.auth.getUser();
-          if (user) {
-            const sharedUser = mapSupabaseUserToShared(user);
-            const adminPermissions = getAdminPermissions(sharedUser);
+        try {
+          const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+          if (sessionError) throw sessionError;
 
-            // Destroy any existing session timeout manager before creating a new one
-            const prevManager = get().sessionTimeoutManager;
-            if (prevManager) {
-              prevManager.destroy();
-            }
-            const sessionTimeoutManager = createSessionTimeoutManager(
-              DEFAULT_SESSION_TIMEOUT_CONFIG,
-              () => {
-                get().logout();
+          if (session) {
+            const { data: { user }, error: userError } = await supabase.auth.getUser();
+            if (userError) throw userError;
+
+            if (user) {
+              const sharedUser = mapSupabaseUserToShared(user);
+              const adminPermissions = getAdminPermissions(sharedUser);
+
+              // Destroy any existing session timeout manager before creating a new one
+              const prevManager = get().sessionTimeoutManager;
+              if (prevManager) {
+                prevManager.destroy();
               }
-            );
+              const sessionTimeoutManager = createSessionTimeoutManager(
+                DEFAULT_SESSION_TIMEOUT_CONFIG,
+                () => {
+                  get().logout();
+                }
+              );
 
+              set({
+                user: sharedUser,
+                session,
+                isAuthenticated: true,
+                isLoading: false,
+                isAdmin: isAdminUser(sharedUser),
+                adminPermissions,
+                sessionTimeoutManager,
+              });
+            }
+          } else {
+            const manager = get().sessionTimeoutManager;
+            if (manager) {
+              manager.destroy();
+            }
             set({
-              user: sharedUser,
-              session,
-              isAuthenticated: true,
+              user: null,
+              session: null,
+              isAuthenticated: false,
               isLoading: false,
-              isAdmin: isAdminUser(sharedUser),
-              adminPermissions,
-              sessionTimeoutManager,
+              isAdmin: false,
+              adminPermissions: {
+                canManageContent: false,
+                canManageUsers: false,
+                canViewAnalytics: false,
+                canManageSettings: false,
+                canAccessAdminDashboard: false,
+              },
+              sessionTimeoutManager: null,
             });
           }
-        } else {
-          const manager = get().sessionTimeoutManager;
-          if (manager) {
-            manager.destroy();
-          }
-          set({
-            user: null,
-            session: null,
-            isAuthenticated: false,
+        } catch (error) {
+          console.error('Sync with Supabase failed:', error);
+          // If 403 or other auth error, clear local state
+          set({ 
+            isAuthenticated: false, 
             isLoading: false,
-            isAdmin: false,
-            adminPermissions: {
-              canManageContent: false,
-              canManageUsers: false,
-              canViewAnalytics: false,
-              canManageSettings: false,
-              canAccessAdminDashboard: false,
-            },
-            sessionTimeoutManager: null,
+            user: null,
+            session: null 
           });
         }
       },
