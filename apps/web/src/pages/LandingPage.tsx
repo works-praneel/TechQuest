@@ -147,26 +147,26 @@ export const LandingPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
             <div>
-              <h3 className="text-lg font-bold text-white mb-4">TechQuest</h3>
-              <p className="text-slate-400 text-sm">Master tech skills through interactive learning. No boring tutorials. Just pure gameplay.</p>
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4">TechQuest</h3>
+              <p className="text-slate-600 dark:text-slate-400 text-sm">Master tech skills through interactive learning. No boring tutorials. Just pure gameplay.</p>
             </div>
             <div>
-              <h3 className="text-lg font-bold text-white mb-4">Product</h3>
-              <ul className="space-y-2 text-slate-400 text-sm">
-                <li><Link to="/subjects" className="hover:text-white transition-colors">Subjects</Link></li>
-                <li><Link to="/pricing" className="hover:text-white transition-colors">Pricing</Link></li>
-                <li><Link to="/about" className="hover:text-white transition-colors">About</Link></li>
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4">Product</h3>
+              <ul className="space-y-2 text-slate-600 dark:text-slate-400 text-sm">
+                <li><Link to="/subjects" className="hover:text-blue-600 dark:hover:text-white transition-colors">Subjects</Link></li>
+                <li><Link to="/pricing" className="hover:text-blue-600 dark:hover:text-white transition-colors">Pricing</Link></li>
+                <li><Link to="/about" className="hover:text-blue-600 dark:hover:text-white transition-colors">About</Link></li>
               </ul>
             </div>
             <div>
-              <h3 className="text-lg font-bold text-white mb-4">Legal</h3>
-              <ul className="space-y-2 text-slate-400 text-sm">
-                <li><Link to="/terms" className="hover:text-white transition-colors">Terms of Service</Link></li>
-                <li><Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4">Legal</h3>
+              <ul className="space-y-2 text-slate-600 dark:text-slate-400 text-sm">
+                <li><Link to="/terms" className="hover:text-blue-600 dark:hover:text-white transition-colors">Terms of Service</Link></li>
+                <li><Link to="/privacy" className="hover:text-blue-600 dark:hover:text-white transition-colors">Privacy Policy</Link></li>
               </ul>
             </div>
             <div>
-              <h3 className="text-lg font-bold text-white mb-4">Connect</h3>
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4">Connect</h3>
               <div className="flex gap-4">
                 <a href="https://github.com/techquest" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-white transition-colors flex items-center gap-2">
                   <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C-4.422 18.07-3.633 17.7-3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02-.005 2.047.138 3.006.404 1.617-1.552 3.247-1.23 3.247-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.623-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>

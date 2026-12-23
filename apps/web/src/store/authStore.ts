@@ -175,13 +175,10 @@ export const useAuthStore = create<AuthState>()(
       })),
 
       toggleTheme: () => set((state) => {
-        const themes: ('light' | 'dark' | 'system')[] = ['light', 'dark', 'system'];
-        const currentIndex = themes.indexOf(state.theme);
-        const nextTheme = themes[(currentIndex + 1) % themes.length];
+        // Simplify to a direct Light/Dark toggle for better UX
+        const nextTheme = state.theme === 'dark' ? 'light' : 'dark';
 
-        const isDark = nextTheme === 'dark' || (nextTheme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-
-        if (isDark) {
+        if (nextTheme === 'dark') {
           document.documentElement.classList.add('dark');
         } else {
           document.documentElement.classList.remove('dark');
