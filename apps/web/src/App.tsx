@@ -33,7 +33,16 @@ const AuthCallbackPage = lazy(() => import('./pages/AuthCallbackPage'));
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const isAuthenticated = useAuthStore(state => state.isAuthenticated);
+  const isLoading = useAuthStore(state => state.isLoading);
   const location = useLocation();
+
+  // During initial load, isAuthenticated may be undefined while Supabase session
+  // is being verified. Only redirect to login if NOT loading AND not authenticated.
+  if (isLoading) {
+    // Still loading - render children (will be protected route or loading state)
+    // The actual auth check happens in useEffect after initializeAuth completes
+    return <>{children}</>;
+  }
 
   if (!isAuthenticated) {
     return <Navigate to="/login" state={{ from: location }} replace />;
@@ -43,8 +52,13 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
 }
 
 function AdminProtectedRoute({ children }: { children: React.ReactNode }) {
-  const { isAuthenticated, checkAdminAccess } = useAuthStore();
+  const { isAuthenticated, checkAdminAccess, isLoading } = useAuthStore();
   const location = useLocation();
+
+  // During initial load, don't redirect - let auth initialize first
+  if (isLoading) {
+    return <>{children}</>;
+  }
 
   if (!isAuthenticated) {
     return <Navigate to="/admin/login" state={{ from: location }} replace />;

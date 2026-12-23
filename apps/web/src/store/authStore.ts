@@ -17,7 +17,7 @@ import {
 interface AuthState {
   user: SharedUser | null;
   session: Session | null;
-  isAuthenticated: boolean;
+  isAuthenticated: boolean | undefined;
   isLoading: boolean;
   authError: Error | null;
   theme: 'light' | 'dark' | 'system';
@@ -52,7 +52,7 @@ interface AuthState {
   checkAdminAccess: () => boolean;
   syncWithSupabase: () => Promise<void>;
   initializeAuth: () => Promise<() => void>;
-  sessionTimeoutManager: any | null;
+  sessionTimeoutManager: { destroy: () => void } | null;
 }
 
 const calculateLevel = (totalXp: number): number => {
@@ -76,7 +76,7 @@ export const useAuthStore = create<AuthState>()(
     (set, get) => ({
       user: null,
       session: null,
-      isAuthenticated: false,
+      isAuthenticated: undefined,
       isLoading: true,
       authError: null,
       theme: 'system',
