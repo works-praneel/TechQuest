@@ -52,10 +52,12 @@ export function useSyncStatus() {
         setService(svc);
         
         // Subscribe to status changes
-        unsubscribe = svc.onStatusChange(setStatus);
+        if (typeof svc.onStatusChange === 'function') {
+          unsubscribe = svc.onStatusChange(setStatus);
+        }
         
         // Start sync if user is authenticated
-        if (user?.id) {
+        if (user?.id && typeof svc.start === 'function') {
           await svc.start(user.id);
         }
       };
@@ -66,7 +68,7 @@ export function useSyncStatus() {
     return () => {
       mounted = false;
       if (unsubscribe) unsubscribe();
-      if (svc) svc.stop();
+      if (svc && typeof svc.stop === 'function') svc.stop();
     };
   }, [user?.id]);
   
