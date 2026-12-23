@@ -179,7 +179,9 @@ export const useAuthStore = create<AuthState>()(
         const currentIndex = themes.indexOf(state.theme);
         const nextTheme = themes[(currentIndex + 1) % themes.length];
 
-        if (nextTheme === 'dark' || (nextTheme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        const isDark = nextTheme === 'dark' || (nextTheme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+        if (isDark) {
           document.documentElement.classList.add('dark');
         } else {
           document.documentElement.classList.remove('dark');
