@@ -1,9 +1,14 @@
 import React from 'react';
 import { Card, CardContent } from '@techquest/ui';
 import { useAuthStore } from '../store/authStore';
+import { useProgress } from '../lib/progress';
 
 export const DashboardPage: React.FC = () => {
-  const { user, xp, level, streakDays } = useAuthStore();
+  const { user } = useAuthStore();
+  const { data, error } = useProgress();
+  const xp = data?.totalXp ?? 0;
+  const level = data?.level ?? 1;
+  const streakDays = data?.streakDays ?? 0;
   
   return (
     <div className="min-h-screen bg-slate-950 text-white">
@@ -11,6 +16,8 @@ export const DashboardPage: React.FC = () => {
         <div className="mb-8">
           <h1 className="text-3xl font-bold">Welcome back, {user?.username || 'Explorer'}!</h1>
           <p className="text-slate-400 mt-2">Level {level} • {xp.toLocaleString()} XP • {streakDays} day streak</p>
+          {!data && !error && <p className="text-slate-500 text-sm mt-1">Loading your progress...</p>}
+          {error && <p role="alert" className="text-red-400 text-sm mt-1">Could not load progress: {error}</p>}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">

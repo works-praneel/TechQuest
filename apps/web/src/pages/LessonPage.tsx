@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -6,15 +6,9 @@ import { Button, Card, CardContent, Badge } from '@techquest/ui';
 import subjectsData from '../data/subjects.json';
 import lessonsData from '../data/lessons.json';
 import { LifeHearts } from '@/components/LifeHearts';
+import { LessonQuiz } from '@/components/LessonQuiz';
 
 type InteractiveTab = 'learn' | 'practice' | 'quiz' | 'simulator';
-
-interface QuizQuestion {
-  id: number;
-  question: string;
-  options: string[];
-  answer: number;
-}
 
 interface LessonNode {
   id: string;
@@ -42,50 +36,11 @@ const getSubjectDomain = (subjectId?: string): string => {
   return 'general';
 };
 
-const getDomainSpecificQuiz = (_node: LessonNode, subjectDomain: string): QuizQuestion[] => {
-  switch (subjectDomain) {
-    case 'blockchain':
-      return [
-        { id: 0, question: 'What gas token is used for ETH transactions?', options: ['Ether (ETH)', 'Gasoline', 'Tokens'], answer: 0 },
-        { id: 1, question: 'Which consensus mechanism secures Ethereum?', options: ['Proof of Work', 'Proof of Stake', 'Centralized Authority'], answer: 1 },
-        { id: 2, question: 'What ensures immutability in a blockchain?', options: ['Cryptographic hashing', 'Plain text', 'Mutable records'], answer: 0 },
-      ];
-    case 'agentic-ai':
-      return [
-        { id: 0, question: 'What is the primary component of an AI agent?', options: ['Neural Network', 'Decision Engine', 'Learning Model'], answer: 0 },
-        { id: 1, question: 'Which framework enables multi-agent communication?', options: ['LangGraph', 'React', 'Vue'], answer: 0 },
-        { id: 2, question: 'What determines agent decision-making?', options: ['LLM reasoning', 'Static rules', 'Random choice'], answer: 0 },
-      ];
-    case 'iot':
-      return [
-        { id: 0, question: 'Which sensor measures environmental temperature?', options: ['Temperature Sensor', 'Motion Sensor', 'Light Sensor'], answer: 0 },
-        { id: 1, question: 'What protocol connects IoT devices?', options: ['MQTT', 'HTTP', 'SMTP'], answer: 0 },
-        { id: 2, question: 'How is data transmitted in IoT?', options: ['Wireless networks', 'Physical cables', 'Manual entry'], answer: 0 },
-      ];
-    case 'cybersecurity':
-      return [
-        { id: 0, question: 'What is the most common web vulnerability?', options: ['SQL Injection', 'CSS', 'HTML'], answer: 0 },
-        { id: 1, question: 'Which tool scans for network threats?', options: ['Nmap', 'Chrome', 'Excel'], answer: 0 },
-        { id: 2, question: 'What ensures data confidentiality?', options: ['Encryption', 'Compression', 'Hashing'], answer: 0 },
-      ];
-    case 'system-design':
-      return [
-        { id: 0, question: 'How do you scale a database horizontally?', options: ['Sharding', 'Vertical scaling', 'Caching'], answer: 0 },
-        { id: 1, question: 'What is a CDN used for?', options: ['Content Delivery', 'Database', 'Caching'], answer: 0 },
-        { id: 2, question: 'How do you handle high traffic?', options: ['Load Balancing', 'Single server', 'Manual routing'], answer: 0 },
-      ];
-  }
-};
-
 export const LessonPage: React.FC = () => {
   const { subjectId, nodeId } = useParams<{ subjectId: string; nodeId: string }>();
   const navigate = useNavigate();
-  const redirectTimerRef = useRef<number | null>(null);
 
-  const [completed, setCompleted] = useState(false);
   const [activeTab, setActiveTab] = useState<InteractiveTab>('learn');
-  const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
-  const [quizChecked, setQuizChecked] = useState(false);
   const [userCode, setUserCode] = useState(
     '// Write code for this lesson\nfunction verifyState() {\n  return true;\n}'
   );
@@ -103,34 +58,12 @@ export const LessonPage: React.FC = () => {
     };
 
   const subjectDomain = getSubjectDomain(subject?.id ?? subjectId);
-  const questions = getDomainSpecificQuiz(node, subjectDomain);
-  const allAnswered = questions.every((q) => selectedAnswers[q.id] !== undefined);
-
   const rawMarkdown =
     (lessonsData as Record<string, string>)[node.id] ??
     `# ${node.title}\n\n${node.description ?? ''}`;
   const markdownContent = rawMarkdown.replace(/^---[\s\S]*?---\n*/, '');
 
-  useEffect(() => {
-    return () => {
-      if (redirectTimerRef.current !== null) {
-        window.clearTimeout(redirectTimerRef.current);
-      }
-    };
-  }, []);
-
   const backPath = subject?.id ? `/subject/${subject.id}` : '/subjects';
-
-  const handleComplete = () => {
-    setCompleted(true);
-    redirectTimerRef.current = window.setTimeout(() => {
-      navigate(backPath);
-    }, 1200);
-  };
-
-  const handleCheckQuiz = () => {
-    setQuizChecked(true);
-  };
 
   const handleRunCode = () => {
     try {
@@ -142,11 +75,6 @@ export const LessonPage: React.FC = () => {
       setCodeOutput(`Error: ${message}`);
     }
   };
-
-  const score = questions.reduce(
-    (acc, q) => acc + (selectedAnswers[q.id] === q.answer ? 1 : 0),
-    0
-  );
 
   return (
     <div className="min-h-screen bg-slate-950 text-white py-8 px-4 font-sans">
@@ -244,63 +172,7 @@ export const LessonPage: React.FC = () => {
         )}
 
         {activeTab === 'quiz' && (
-          <Card className="bg-slate-900 border-slate-800 mb-8 p-6 shadow-xl">
-            <h3 className="text-lg font-semibold mb-3">Module Assessment</h3>
-            <div className="space-y-4 mb-6">
-              {questions.map((question) => {
-                const chosen = selectedAnswers[question.id];
-                return (
-                  <div
-                    key={question.id}
-                    className="p-3 rounded-lg border border-slate-700 text-slate-300 space-y-2"
-                  >
-                    <p className="font-medium text-slate-200">{question.question}</p>
-                    {question.options.map((opt, optIdx) => {
-                      const isSelected = chosen === optIdx;
-                      const isRightAnswer = quizChecked && optIdx === question.answer;
-                      const isWrongSelection = quizChecked && isSelected && optIdx !== question.answer;
-
-                      const optionStyle = isRightAnswer
-                        ? 'border-green-500 bg-green-500/10 text-green-200'
-                        : isWrongSelection
-                        ? 'border-red-500 bg-red-500/10 text-red-200'
-                        : isSelected
-                        ? 'border-blue-500 bg-blue-500/10 text-white'
-                        : 'border-slate-800 hover:border-slate-700 text-slate-300';
-
-                      return (
-                        <button
-                          key={optIdx}
-                          type="button"
-                          onClick={() => {
-                            setSelectedAnswers((prev) => ({ ...prev, [question.id]: optIdx }));
-                            setQuizChecked(false);
-                          }}
-                          className={`w-full text-left p-2 rounded-lg border text-sm transition-all ${optionStyle}`}
-                        >
-                          {opt}
-                        </button>
-                      );
-                    })}
-                  </div>
-                );
-              })}
-            </div>
-            <div className="flex items-center gap-4">
-              <Button
-                onClick={handleCheckQuiz}
-                disabled={!allAnswered}
-                className="bg-blue-600 hover:bg-blue-500 text-white"
-              >
-                Submit Answer
-              </Button>
-              {quizChecked && (
-                <span className="text-sm text-slate-300">
-                  Score: {score} / {questions.length}
-                </span>
-              )}
-            </div>
-          </Card>
+          <LessonQuiz key={`${subject.id}/${node.id}`} slug={subject.id} nodeId={node.id} />
         )}
 
         {activeTab === 'simulator' && (
@@ -313,28 +185,16 @@ export const LessonPage: React.FC = () => {
           </Card>
         )}
 
-        {completed ? (
-          <div className="p-6 rounded-xl bg-green-500/10 border border-green-500/30 text-center text-green-400 font-bold text-lg animate-pulse">
-            🎉 Module Completed! +{node.xp_reward ?? 0} XP Claimed! Redirecting...
-          </div>
-        ) : (
-          <div className="flex justify-between items-center bg-slate-900/50 p-4 rounded-xl border border-slate-800">
-            <Button
-              variant="outline"
-              onClick={() => navigate(backPath)}
-              className="border-slate-700 text-slate-300"
-            >
-              Back to Curriculum
-            </Button>
-            <Button
-              size="lg"
-              className="bg-blue-600 hover:bg-blue-500 text-white font-bold px-8"
-              onClick={handleComplete}
-            >
-              Complete Lesson & Claim XP ✓
-            </Button>
-          </div>
-        )}
+        <div className="flex justify-between items-center bg-slate-900/50 p-4 rounded-xl border border-slate-800">
+          <Button
+            variant="outline"
+            onClick={() => navigate(backPath)}
+            className="border-slate-700 text-slate-300"
+          >
+            Back to Curriculum
+          </Button>
+          <p className="text-sm text-slate-400">Pass the Knowledge Check to earn XP.</p>
+        </div>
       </div>
     </div>
   );

@@ -4,7 +4,7 @@ import { useAuthStore } from '../store/authStore';
 
 export function LifeHearts({ compact = false, showContinue = true }: { compact?: boolean; showContinue?: boolean }) {
   const { currentLives, continueSession } = useLivesStore();
-  const { hintTokens, spendHintTokens, addXp } = useAuthStore();
+  const { hintTokens, spendHintTokens } = useAuthStore();
   
   if (!currentLives) return null;
   
@@ -18,7 +18,6 @@ export function LifeHearts({ compact = false, showContinue = true }: { compact?:
     const result = continueSession(hintTokens);
     if (result.success) {
       spendHintTokens(result.hintTokens);
-      addXp(50);
     }
   };
   

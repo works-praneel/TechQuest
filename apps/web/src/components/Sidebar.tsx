@@ -7,6 +7,7 @@ import {
   ChevronLeft, User as UserIcon, Settings, Code
 } from 'lucide-react';
 import { useAuthStore } from '../store/authStore';
+import { useProgress, levelPercent } from '../lib/progress';
 import type { User } from '@techquest/shared';
 
 const navigation = [
@@ -36,8 +37,9 @@ const subjects = [
 export function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const location = useLocation();
   const user = useAuthStore(state => state.user);
-  const xp = useAuthStore(state => state.xp);
-  const level = useAuthStore(state => state.level);
+  const { data } = useProgress();
+  const xp = data?.totalXp ?? 0;
+  const level = data?.level ?? 1;
 
   return (
     <aside
@@ -76,6 +78,7 @@ function SidebarHeader({ onClose }: { onClose: () => void }) {
 }
 
 function SidebarUserProfile({ user, xp, level }: { user: User | null; xp: number; level: number }) {
+  const percent = levelPercent(xp);
   return (
     <div className="p-4 border-b border-slate-700/50">
       <div className="flex items-center gap-3">
@@ -93,10 +96,10 @@ function SidebarUserProfile({ user, xp, level }: { user: User | null; xp: number
       <div className="mt-3 h-1.5 bg-slate-700 rounded-full overflow-hidden">
         <div 
           className="h-full bg-gradient-to-r from-blue-500 to-purple-500 rounded-full transition-all duration-500"
-          style={{ width: '45%' }}
+          style={{ width: `${percent}%` }}
         />
       </div>
-      <p className="text-xs text-slate-500 mt-1 text-right">55% to Level {level + 1}</p>
+      <p className="text-xs text-slate-500 mt-1 text-right">{100 - percent}% to Level {level + 1}</p>
     </div>
   );
 }

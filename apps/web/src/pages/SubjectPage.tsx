@@ -1,51 +1,24 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Button } from '@techquest/ui';
 import { Badge } from '@techquest/ui';
 import { Card, CardContent } from '@techquest/ui';
-import { useProgressionStore } from '../store/progressionStore';
-import { useAuthStore } from '../store/authStore';
+import { useProgress } from '../lib/progress';
 import subjectsData from '../data/subjects.json';
-import { NodeStatus, MasteryLevel } from '@techquest/shared';
 
 export const SubjectPage: React.FC = () => {
   const { subjectId } = useParams<{ subjectId: string }>();
   const subject = (subjectsData as any[]).find((s: any) => s.id === subjectId) || subjectsData[0];
-  const { user } = useAuthStore();
-  const { skillTreeState } = useProgressionStore();
-
-  const [progress, setProgress] = useState<{ completed: number; total: number; xpEarned: number; totalXp: number }>({
-    completed: 0,
+  const { data, error } = useProgress();
+  const current = data?.subjects.find((s) => s.slug === subject.id);
+  const completedIds = new Set(current?.completed ?? []);
+  const done = subject.nodes.filter((n: any) => completedIds.has(n.id));
+  const progress = {
+    completed: done.length,
     total: subject.nodes.length,
-    xpEarned: 0,
-    totalXp: 0,
-  });
-
-  useEffect(() => {
-    if (skillTreeState && user) {
-      const nodeProgress = skillTreeState.node_progress || {};
-      const completedNodes = Object.values(nodeProgress).filter(
-        (np: any) => np.status === NodeStatus.Completed || np.status === NodeStatus.Mastered
-      );
-      const xpEarned = completedNodes.reduce((sum: number, np: any) => {
-        const node = subject.nodes.find((n: any) => n.id === np.node_id);
-        return sum + (node?.xp_reward || 0);
-      }, 0);
-      setProgress({
-        completed: completedNodes.length,
-        total: subject.nodes.length,
-        xpEarned,
-        totalXp: skillTreeState.total_xp || 0,
-      });
-    } else {
-      setProgress({
-        completed: 0,
-        total: subject.nodes.length,
-        xpEarned: 0,
-        totalXp: 0,
-      });
-    }
-  }, [skillTreeState, user, subject]);
+    xpEarned: done.reduce((sum: number, n: any) => sum + (n.xp_reward || 0), 0),
+    totalXp: data?.totalXp ?? 0,
+  };
 
   const bossNodes = subject.nodes.filter((n: any) => n.type === 'boss');
   const regularNodes = subject.nodes.filter((n: any) => n.type !== 'boss');
@@ -73,6 +46,10 @@ export const SubjectPage: React.FC = () => {
           </Link>
         </div>
       </div>
+
+      {error && (
+        <p role="alert" className="max-w-7xl mx-auto px-6 py-2 text-red-400">Could not load progress: {error}</p>
+      )}
 
       {/* Progress Overview */}
       <div className="max-w-7xl mx-auto px-6 mb-8">
@@ -136,9 +113,7 @@ export const SubjectPage: React.FC = () => {
       <h2 className="text-2xl font-bold mb-6">Curriculum Modules</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {regularNodes.map((node: any) => {
-          const nodeProgress = skillTreeState?.node_progress?.[node.id];
-          const isCompleted = nodeProgress?.status === NodeStatus.Completed || nodeProgress?.status === NodeStatus.Mastered;
-          const isLocked = nodeProgress?.status === NodeStatus.Locked;
+          const isCompleted = completedIds.has(node.id);
 
           return (
             <Card key={node.id} className={`bg-slate-900 border-slate-800 hover:border-slate-700 transition-colors flex flex-col justify-between ${isCompleted ? 'border-green-500/30 bg-green-500/5' : ''}`}>
@@ -149,25 +124,12 @@ export const SubjectPage: React.FC = () => {
                 </div>
                 <h3 className={`font-semibold text-lg mb-1 text-white ${isCompleted ? 'text-green-400' : ''}`}>{node.title}</h3>
                 <p className="text-sm text-slate-400 line-clamp-2 mb-4">{node.description}</p>
-                {isCompleted ? (
-                  <div className="flex items-center gap-2 mt-3">
-                    <span className="text-xs text-green-400 flex items-center gap-1">
-                      <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                      Completed
-                    </span>
-                    {nodeProgress?.mastery_level === MasteryLevel.Mastered && (
-                      <Badge variant="default" className="bg-yellow-500 text-white">Mastered</Badge>
-                    )}
-                  </div>
-                ) : (
-                  <Link to={`/subject/${subject.id}/lesson/${node.id}`}>
-                    <Button size="sm" className={`w-full ${isLocked ? 'bg-slate-700 text-slate-400 cursor-not-allowed' : 'bg-slate-800 hover:bg-slate-700 text-slate-200'}`} disabled={isLocked}>
-                      {isLocked ? 'Locked' : 'Start Module →'}
-                    </Button>
-                  </Link>
-                )}
+                {isCompleted && <span className="text-xs text-green-400 mb-2">✓ Completed</span>}
+                <Link to={`/subject/${subject.id}/lesson/${node.id}`}>
+                  <Button size="sm" className="w-full bg-slate-800 hover:bg-slate-700 text-slate-200">
+                    {isCompleted ? 'Review Module →' : 'Start Module →'}
+                  </Button>
+                </Link>
               </CardContent>
             </Card>
           );
