@@ -35,6 +35,9 @@ grant execute on function public.admin_has_access() to authenticated, service_ro
 -- ---------------------------------------------------------------------------
 -- Helpers (private schema; not exposed through PostgREST).
 -- ---------------------------------------------------------------------------
+create schema if not exists private;
+revoke all on schema private from public, anon, authenticated;
+
 create or replace function private.level_for_xp(p_total_xp bigint)
 returns integer
 language plpgsql
@@ -332,7 +335,7 @@ begin
       v_key := v_reward.key;
       v_amount := (v_reward.value)::integer;
 
-      if v_key in ('xp', 'hint_tokens', 'continue_tokens', 'skill_points') then
+      if v_key in ('hint_tokens', 'continue_tokens', 'skill_points') then
         v_new_wallet := v_new_wallet || jsonb_build_object(
           v_key,
           coalesce((v_new_wallet ->> v_key)::integer, 0) + v_amount
@@ -774,7 +777,7 @@ begin
       raise exception 'each node progress entry needs node_id and status' using errcode = '22023';
     end if;
 
-    if v_status not in ('locked', 'available', 'in_progress', 'completed', 'mastered') then
+    if v_status not in ('locked', 'available', 'in_progress') then
       raise exception 'invalid node status: %', v_status using errcode = '22023';
     end if;
 
@@ -800,12 +803,11 @@ begin
     insert into public.node_progress
       (user_id, subject_id, node_id, status, attempts, best_score, lives_lost, hints_used, time_spent_seconds, version, last_active_at)
     values
-      (v_user, p_subject_id, v_node_id, v_status, v_attempts, v_best, v_lives_lost, v_hints_used, v_time, v_version, now())
+      (v_user, p_subject_id, v_node_id, v_status, v_attempts, 0, v_lives_lost, v_hints_used, v_time, v_version, now())
     on conflict (user_id, subject_id, node_id)
     do update set
-      status = excluded.status,
+      status = case when node_progress.completed_at is null then excluded.status else node_progress.status end,
       attempts = greatest(node_progress.attempts, excluded.attempts),
-      best_score = greatest(node_progress.best_score, excluded.best_score),
       lives_lost = greatest(node_progress.lives_lost, excluded.lives_lost),
       hints_used = greatest(node_progress.hints_used, excluded.hints_used),
       time_spent_seconds = greatest(node_progress.time_spent_seconds, excluded.time_spent_seconds),

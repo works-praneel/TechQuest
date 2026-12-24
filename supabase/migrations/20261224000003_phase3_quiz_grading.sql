@@ -1,152 +1,125 @@
---------------------------------------------------------------------------------
--- node_quizzes : questions only (clients may read)
---------------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS public.node_quizzes (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-  subject_id UUID NOT NULL REFERENCES public.subjects(id) ON DELETE CASCADE,
-  node_id TEXT NOT NULL,
-  question TEXT NOT NULL,
-  options JSONB NOT NULL DEFAULT '[]'::jsonb,
-  points INTEGER NOT NULL DEFAULT 1,
-  order_index INTEGER NOT NULL DEFAULT 0,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-CREATE INDEX IF NOT EXISTS idx_node_quizzes_node ON public.node_quizzes(node_id);
---------------------------------------------------------------------------------
--- node_quiz_answers : correct answers (NO client access)
---------------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS public.node_quiz_answers (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-  node_quiz_id UUID NOT NULL REFERENCES public.node_quizzes(id) ON DELETE CASCADE,
-  correct_answer INTEGER NOT NULL,
-  explanation TEXT,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-CREATE UNIQUE INDEX IF NOT EXISTS uq_node_quiz_answers_quiz ON public.node_quiz_answers(node_quiz_id);
+-- Phase 3: server-side quiz grading.
+-- Questions are PLACEHOLDERS copied from the old LessonPage.tsx: the same three
+-- per subject on every lesson node. Replace them when real content is written.
 
---------------------------------------------------------------------------------
--- RLS: questions public; answers hidden from clients
---------------------------------------------------------------------------------
-ALTER TABLE public.node_quizzes ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.node_quiz_answers ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "node_quizzes are publicly readable" ON public.node_quizzes;
-CREATE POLICY "node_quizzes are publicly readable" ON public.node_quizzes FOR SELECT TO anon, authenticated USING (true);
-REVOKE SELECT, INSERT, UPDATE, DELETE ON public.node_quiz_answers FROM anon, authenticated;
-REVOKE INSERT, UPDATE, DELETE ON public.node_quizzes FROM anon, authenticated;
+create table public.node_quizzes (
+  id uuid primary key default uuid_generate_v4(),
+  subject_id uuid not null references public.subjects(id) on delete cascade,
+  node_id text not null,
+  order_index integer not null,
+  question text not null,
+  options jsonb not null,
+  unique (subject_id, node_id, order_index)
+);
 
---------------------------------------------------------------------------------
--- submit_quiz : grade answers server-side, award XP once per node, update streak
---------------------------------------------------------------------------------
-CREATE OR REPLACE FUNCTION public.submit_quiz(
-  p_node_id TEXT,
-  p_answers JSONB
+create table public.node_quiz_answers (
+  node_quiz_id uuid primary key references public.node_quizzes(id) on delete cascade,
+  correct_answer integer not null
+);
+
+alter table public.node_quizzes enable row level security;
+alter table public.node_quiz_answers enable row level security;
+
+create policy "node_quizzes are publicly readable" on public.node_quizzes
+  for select to anon, authenticated using (true);
+revoke insert, update, delete on public.node_quizzes from anon, authenticated;
+revoke all on public.node_quiz_answers from anon, authenticated;
+
+with q (slug, order_index, question, options, correct_answer) as (
+  values
+    ('blockchain', 0, 'What gas token is used for ETH transactions?', '["Ether (ETH)", "Gasoline", "Tokens"]'::jsonb, 0),
+    ('blockchain', 1, 'Which consensus mechanism secures Ethereum?', '["Proof of Work", "Proof of Stake", "Centralized Authority"]'::jsonb, 1),
+    ('blockchain', 2, 'What ensures immutability in a blockchain?', '["Cryptographic hashing", "Plain text", "Mutable records"]'::jsonb, 0),
+    ('agentic-ai', 0, 'What is the primary component of an AI agent?', '["Neural Network", "Decision Engine", "Learning Model"]'::jsonb, 0),
+    ('agentic-ai', 1, 'Which framework enables multi-agent communication?', '["LangGraph", "React", "Vue"]'::jsonb, 0),
+    ('agentic-ai', 2, 'What determines agent decision-making?', '["LLM reasoning", "Static rules", "Random choice"]'::jsonb, 0),
+    ('iot', 0, 'Which sensor measures environmental temperature?', '["Temperature Sensor", "Motion Sensor", "Light Sensor"]'::jsonb, 0),
+    ('iot', 1, 'What protocol connects IoT devices?', '["MQTT", "HTTP", "SMTP"]'::jsonb, 0),
+    ('iot', 2, 'How is data transmitted in IoT?', '["Wireless networks", "Physical cables", "Manual entry"]'::jsonb, 0),
+    ('cybersecurity', 0, 'What is the most common web vulnerability?', '["SQL Injection", "CSS", "HTML"]'::jsonb, 0),
+    ('cybersecurity', 1, 'Which tool scans for network threats?', '["Nmap", "Chrome", "Excel"]'::jsonb, 0),
+    ('cybersecurity', 2, 'What ensures data confidentiality?', '["Encryption", "Compression", "Hashing"]'::jsonb, 0),
+    ('system-design', 0, 'How do you scale a database horizontally?', '["Sharding", "Vertical scaling", "Caching"]'::jsonb, 0),
+    ('system-design', 1, 'What is a CDN used for?', '["Content Delivery", "Database", "Caching"]'::jsonb, 0),
+    ('system-design', 2, 'How do you handle high traffic?', '["Load Balancing", "Single server", "Manual routing"]'::jsonb, 0)
+), inserted as (
+  insert into public.node_quizzes (subject_id, node_id, order_index, question, options)
+  select s.id, n.node_id, q.order_index, q.question, q.options
+  from q
+  join public.subjects s on s.slug = q.slug
+  join public.skill_nodes n on n.subject_id = s.id and n.content_type = 'lesson'
+  returning id, subject_id, order_index
 )
-RETURNS JSONB
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = ''
-AS $$
-DECLARE
-  v_user UUID := auth.uid();
-  v_subject_id UUID;
-  v_node_record PUBLIC.skill_nodes%ROWTYPE;
-  v_total INTEGER := 0;
-  v_correct INTEGER := 0;
-  v_score INTEGER := 0;
-  v_passed BOOLEAN := false;
-  v_xp_result jsonb := '{}'::jsonb;
-BEGIN
-  IF v_user IS NULL THEN
-    RAISE EXCEPTION 'authentication required' USING ERRCOD
-E = '42501';
-  END IF;
+insert into public.node_quiz_answers (node_quiz_id, correct_answer)
+select i.id, q.correct_answer
+from inserted i
+join public.subjects s on s.id = i.subject_id
+join q on q.slug = s.slug and q.order_index = i.order_index;
 
-  IF p_node_id IS NULL THEN
-    RAISE EXCEPTION 'node_id is required' USING ERRCODE = '22023';
-  END IF;
+-- p_answers is {"<node_quizzes.id>": <option index>, ...}
+create or replace function public.submit_quiz(p_subject_id uuid, p_node_id text, p_answers jsonb)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_user uuid := auth.uid();
+  v_total integer;
+  v_correct integer;
+  v_score integer;
+  v_today date := (now() at time zone 'Asia/Kolkata')::date;
+  v_result jsonb := '{}'::jsonb;
+  v_streak integer;
+begin
+  if v_user is null then
+    raise exception 'authentication required' using errcode = '42501';
+  end if;
+  if p_answers is null or jsonb_typeof(p_answers) <> 'object' then
+    raise exception 'answers must be a JSON object' using errcode = '22023';
+  end if;
 
-  SELECT s.id, n.* INTO v_subject_id, v_node_record
-  FROM public.skill_nodes n
-  JOIN public.subjects s ON s.id = n.subject_id
-  WHERE n.node_id = p_node_id
-    AND n.is_published = true;
+  select count(*), count(*) filter (where p_answers ->> q.id::text = a.correct_answer::text)
+    into v_total, v_correct
+  from public.node_quizzes q
+  join public.node_quiz_answers a on a.node_quiz_id = q.id
+  where q.subject_id = p_subject_id and q.node_id = p_node_id;
 
-  IF NOT FOUND THEN
-    RAISE EXCEPTION 'skill node not found or not published' USING ERRCODE = 'P0002';
-  END IF;
+  if v_total = 0 then
+    raise exception 'no quiz for this node' using errcode = 'P0002';
+  end if;
 
-  FOR v_quiz_id IN
-    SELECT nq.id FROM public.node_quizzes nq WHERE nq.node_id = p_node_id ORDER BY nq.order_index
-  LOOP
-    v_total := v_total + 1;
-    DECLARE
-      v_correct_ans INTEGER;
-      v_submitted INTEGER;
-    BEGIN
-      SELECT a.correct_answer INTO v_correct_ans
-      FROM public.node_quiz_answers a
-      WHERE a.node_quiz_id = v_quiz_id;
+  v_score := (v_correct * 100) / v_total;
 
-      v_submitted := (p_answers ->> v_quiz_id::TEXT)::INTEGER;
+  if v_score >= 70 then
+    -- also checks prerequisites and awards XP only once
+    v_result := public.complete_node(p_subject_id, p_node_id, v_score);
 
-      IF v_submitted IS NOT NULL AND v_submitted = v_correct_ans THEN
-        v_correct := v_correct + 1;
-      END IF;
-    END;
-  END LOOP;
+    update public.user_progressions
+    set streak_days = case
+          when last_streak_at = v_today then streak_days
+          when last_streak_at = v_today - 1 then streak_days + 1
+          else 1
+        end,
+        last_streak_at = v_today
+    where user_id = v_user and subject_id = p_subject_id
+    returning streak_days into v_streak;
+  end if;
 
-  v_score := v_total > 0 ? floor((v_correct::NUMERIC / v_total) * 100) : 0;
-  v_passed := v_score >= 70;
-
-  IF v_passed THEN
-    v_xp_result := public.complete_node(v_subject_id, p_node_id, v_score::INTEGER, 0, 0, 0);
-    v_xp_awarded := (v_xp_result ->> 'xp_awarded')::INTEGER;
-  END IF;
-
-  SELECT (NOW() AT TIME ZONE 'Asia/Kolkata')::DATE INTO v_today;
-  SELECT streak_days, last_streak_at INTO v_new_streak, v_last_streak
-  FROM public.user_progressions
-  WHERE user_id = v_user AND subject_id = v_subject_id;
-
-  IF v_last_streak IS NULL THEN
-    v_new_streak := 1;
-  ELSIF v_last_streak = v_today THEN
-    -- same day: no change
-  ELSIF v_last_streak = v_today - 1 THEN
-    v_new_streak := v_new_streak + 1;
-  ELSE
-    v_new_streak := 1; -- gap: reset
-  END IF;
-
-  UPDATE public.user_progressions
-  SET streak_days = v_new_streak,
-      last_streak_at = v_today,
-      last_active_at = NOW(),
-      version = version + 1
-  WHERE user_id = v_user AND subject_id = v_subject_id;
-
-  RETURN jsonb_build_object(
-    'ok', true,
-    'node_id', p_node_id,
+  return jsonb_build_object(
     'score', v_score,
-    'passed', v_passed,
-    'xp_awarded', 100,
-    'total_xp', 0,
-    'level', 1,
-    'streak_days', v_new_streak,
-    'completed', v_passed
+    'passed', v_score >= 70,
+    'xp_awarded', coalesce((v_result ->> 'xp_awarded')::integer, 0),
+    'total_xp', v_result -> 'total_xp',
+    'level', v_result -> 'level',
+    'streak_days', v_streak
   );
-END;
+end;
 $$;
 
-REVOKE EXECUTE ON FUNCTION public.submit_quiz(TEXT, JSONB) FROM PUBLIC;
-REVOKE EXECUTE ON FUNCTION public.submit_quiz(TEXT, JSONB) FROM ANON;
-GRANT EXECUTE ON FUNCTION public.submit_quiz(TEXT, JSONB) TO AUTHENTICATED, SERVICE_ROLE;
+revoke all on function public.submit_quiz(uuid, text, jsonb) from public, anon;
+grant execute on function public.submit_quiz(uuid, text, jsonb) to authenticated, service_role;
 
---------------------------------------------------------------------------------
--- complete_node: clients may no longer execute (service_role / submit_quiz only)
---------------------------------------------------------------------------------
-REVOKE EXECUTE ON FUNCTION public.complete_node(UUID, TEXT, INTEGER, INTEGER, INTEGER, INTEGER) FROM AUTHENTICATED;
-REVOKE EXECUTE ON FUNCTION public.complete_node(UUID, TEXT, INTEGER, INTEGER, INTEGER, INTEGER) FROM ANON;
+-- XP can now only be earned through submit_quiz
+revoke all on function public.complete_node(uuid, text, integer, integer, integer, integer)
+  from public, anon, authenticated;
