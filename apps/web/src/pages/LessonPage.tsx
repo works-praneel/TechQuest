@@ -74,12 +74,6 @@ const getDomainSpecificQuiz = (_node: LessonNode, subjectDomain: string): QuizQu
         { id: 1, question: 'What is a CDN used for?', options: ['Content Delivery', 'Database', 'Caching'], answer: 0 },
         { id: 2, question: 'How do you handle high traffic?', options: ['Load Balancing', 'Single server', 'Manual routing'], answer: 0 },
       ];
-    default:
-      return [
-        { id: 0, question: 'What is the primary concept?', options: ['A', 'B', 'C'], answer: 0 },
-        { id: 1, question: 'How does it work?', options: ['A', 'B', 'C'], answer: 1 },
-        { id: 2, question: 'What are use cases?', options: ['A', 'B', 'C'], answer: 2 },
-      ];
   }
 };
 
