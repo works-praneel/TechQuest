@@ -12,7 +12,6 @@ import { AuthProvider, UserRole } from './types-user-auth';
 // ===========================================================================
 
 export const AUTH_STORAGE_KEY = 'techquest-auth';
-export const ADMIN_EMAIL = 'admin@techquest.app';
 export const TOKEN_REFRESH_BUFFER_MS = 5 * 60 * 1000; // 5 minutes before expiry
 
 // ===========================================================================
@@ -131,7 +130,12 @@ export function mapSupabaseUserToShared(supabaseUser: SupabaseUser, profile?: Pa
   const metadata = supabaseUser.user_metadata || {};
   const appMetadata = supabaseUser.app_metadata || {};
 
-  const role = (metadata.role || appMetadata.role || UserRole.User) as UserRole;
+  // SECURITY: role must come from app_metadata only. user_metadata is writable
+  // by the user via supabase.auth.updateUser({ data: ... }) and must never
+  // be trusted for authorization. app_metadata is only writable by the
+  // service role / Admin API. Server-side authorization should also call the
+  // admin_has_access() RPC, which reads auth.users directly.
+  const role = (appMetadata.role || UserRole.User) as UserRole;
 
   return {
     id: supabaseUser.id,

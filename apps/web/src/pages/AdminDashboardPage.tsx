@@ -1,6 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { useAuthStore } from '../store/authStore';
 import { Badge, Card, CardContent, CardHeader, CardTitle } from '@techquest/ui';
 import { Users, BookOpen, Settings, Shield, BarChart3 } from 'lucide-react';
 
@@ -15,23 +14,13 @@ const tabs = [
 export const AdminDashboardPage: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const { checkAdminAccess } = useAuthStore();
   const [activeTab, setActiveTab] = useState(() => {
     const path = location.pathname.replace('/admin', '').replace('/', '') || 'overview';
     return path;
   });
 
-  useEffect(() => {
-    if (!checkAdminAccess()) {
-      navigate('/admin/login', { replace: true });
-      return;
-    }
-    // Redirect to overview tab after successful login
-    const from = (location.state as any)?.from?.pathname;
-    if (from) {
-      navigate(from, { replace: true });
-    }
-  }, [checkAdminAccess, navigate, location]);
+  // Access is enforced by AdminProtectedRoute/useServerAdminAccess against the
+  // server. Do not add client-side-only admin checks here.
 
   const handleTabChange = (tab: string) => {
     setActiveTab(tab);

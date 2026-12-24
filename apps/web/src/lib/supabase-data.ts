@@ -155,15 +155,8 @@ export const getUserProgression = async (userId: string, subjectId: string) => {
   return { data, error };
 };
 
-export const upsertUserProgression = async (progression: UserProgressionInsert | UserProgressionUpdate) => {
-  const insertData: UserProgressionInsert = progression as UserProgressionInsert;
-  const { data, error } = await supabase
-    .from('user_progressions')
-    .upsert([insertData])
-    .select()
-    .single();
-  return { data, error };
-};
+// NOTE: Direct wallet/progression writes are disabled (Phase 1). Use the
+// validated complete_node / save_node_progress RPCs in ./supabase-rpc instead.
 
 export type NodeProgressRow = {
   id: string;
@@ -225,17 +218,12 @@ export const getNodeProgress = async (userId: string, subjectId: string) => {
   return { data, error };
 };
 
-export const upsertNodeProgress = async (progress: NodeProgressInsert | NodeProgressUpdate) => {
-  const insertData: NodeProgressInsert = progress as NodeProgressInsert;
-  const { data, error } = await supabase
-    .from('node_progress')
-    .upsert([insertData])
-    .select()
-    .single();
-  return { data, error };
-}
+// NOTE: Direct node_progress writes are disabled (Phase 1). Use the validated
+// save_node_progress RPC in ./supabase-rpc instead.
 // Re-export helpers from supabase-data2
 export * from './supabase-data2';
 
-// Sync functions
-export { syncProfile, syncProgression, syncNodeProgress, syncLives, syncHints, syncSessions, syncAchievements } from './supabase-data-sync';
+// NOTE: The old direct-write sync module was removed in Phase 1. It wrote
+// wallets/lives/hints/sessions directly from the client. Use ./supabase-rpc
+// (complete_node, spend_hint, restore_lives, consume_lives, save_game_session)
+// for all server-validated writes.

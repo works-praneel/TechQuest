@@ -5,7 +5,13 @@ import { Card, CardContent, CardHeader, CardTitle } from '@techquest/ui';
 import { useAuthStore } from '../store/authStore';
 import { signIn, signInWithOAuth } from '../lib/supabase';
 import { Github, Chrome } from 'lucide-react';
-import { AuthProvider, UserRole, isRateLimited, recordFailedAttempt, recordSuccessfulAuth } from '@techquest/shared';
+import {
+  isRateLimited,
+  recordFailedAttempt,
+  recordSuccessfulAuth,
+  mapSupabaseUserToShared,
+  type UserPreferences,
+} from '@techquest/shared';
 
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
@@ -51,18 +57,14 @@ export const LoginPage: React.FC = () => {
       // Successful auth — clear rate limit counter
       recordSuccessfulAuth(email);
 
-      const authUser = {
-        id: data.user.id,
-        email: data.user.email!,
-        username: data.user.user_metadata.username || data.user.email!.split('@')[0],
-        preferences: data.user.user_metadata.preferences || { theme: 'system', language: 'en', sound_enabled: true, music_enabled: true, auto_save_enabled: true, hint_tokens_notifications: true, streak_reminders: true, analytics_opt_in: false },
-        auth_provider: AuthProvider.Email,
-        role: UserRole.User,
-        mfa_enabled: false,
-        created_at: data.user.created_at,
-        last_login_at: new Date().toISOString(),
-      };
-      
+      const storedPreferences = data.user.user_metadata?.preferences;
+      const preferences =
+        storedPreferences && typeof storedPreferences === 'object'
+          ? (storedPreferences as UserPreferences)
+          : undefined;
+
+      // Role is derived from app_metadata (server-controlled), never user_metadata.
+      const authUser = mapSupabaseUserToShared(data.user, preferences ? { preferences } : undefined);
       setAuth(authUser, data.session);
       navigate(from, { replace: true });
     }

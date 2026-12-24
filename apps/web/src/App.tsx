@@ -5,6 +5,7 @@ import { LoadingScreen } from './components/LoadingScreen';
 import { useAuthStore } from './store/authStore';
 import { supabase } from './lib/supabase';
 import { useInitSync } from './hooks/useOfflineSync';
+import { useServerAdminAccess } from './hooks/useAdminAccess';
 import { Badge, Button } from '@techquest/ui';
 import { Shield } from 'lucide-react';
 
@@ -52,19 +53,17 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
 }
 
 function AdminProtectedRoute({ children }: { children: React.ReactNode }) {
-  const { isAuthenticated, checkAdminAccess, isLoading } = useAuthStore();
+  const { isAuthenticated } = useAuthStore();
+  const { isAdmin, isChecking } = useServerAdminAccess();
   const location = useLocation();
 
-  // During initial load, don't redirect - let auth initialize first
-  if (isLoading) {
-    return <>{children}</>;
+  // Never render admin content before the server-side check completes, and
+  // fail closed if the check errors (the hook reports isAdmin=false).
+  if (isChecking) {
+    return <LoadingScreen />;
   }
 
-  if (!isAuthenticated) {
-    return <Navigate to="/admin/login" state={{ from: location }} replace />;
-  }
-
-  if (!checkAdminAccess()) {
+  if (!isAuthenticated || !isAdmin) {
     return <Navigate to="/admin/login" state={{ from: location }} replace />;
   }
 
@@ -72,12 +71,6 @@ function AdminProtectedRoute({ children }: { children: React.ReactNode }) {
 }
 
 function AdminLayout() {
-  const { checkAdminAccess } = useAuthStore();
-  
-  if (!checkAdminAccess()) {
-    return <Navigate to="/admin/login" replace />;
-  }
-
   return (
     <div className="min-h-screen bg-slate-950">
       <header className="h-16 glass-strong border-b border-slate-700/50 flex items-center justify-between px-4 lg:px-6">
@@ -133,7 +126,7 @@ function App() {
     // Initialize session and listen for changes
     syncWithSupabase();
     
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, _session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
       if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
         syncWithSupabase();
       }

@@ -1,32 +1,7 @@
 import { supabase } from './supabase';
-import type { Json } from '@techquest/shared';
 
-// Lives helpers
-interface UserLivesInsert {
-  user_id: string;
-  subject_id: string;
-  current_lives?: number;
-  max_lives?: number;
-  total_lives_lost?: number;
-  total_lives_earned?: number;
-  continues_used?: number;
-  last_auto_earn_at?: string | null;
-  version?: number;
-  last_updated_at?: string;
-}
-
-interface UserLivesUpdate {
-  user_id?: string;
-  subject_id?: string;
-  current_lives?: number;
-  max_lives?: number;
-  total_lives_lost?: number;
-  total_lives_earned?: number;
-  continues_used?: number;
-  last_auto_earn_at?: string | null;
-  version?: number;
-  last_updated_at?: string;
-}
+// NOTE: Direct user_lives writes are disabled (Phase 1). Use consume_lives /
+// restore_lives RPCs in ./supabase-rpc instead.
 
 export const getUserLives = async (userId: string, subjectId: string) => {
   const { data, error } = await supabase
@@ -38,15 +13,8 @@ export const getUserLives = async (userId: string, subjectId: string) => {
   return { data, error };
 };
 
-export const upsertUserLives = async (lives: UserLivesInsert | UserLivesUpdate) => {
-  const insertData: UserLivesInsert = lives as UserLivesInsert;
-  const { data, error } = await supabase
-    .from('user_lives')
-    .upsert([insertData])
-    .select()
-    .single();
-  return { data, error };
-};
+// NOTE: Direct user_lives upserts are disabled (Phase 1). Use the
+// consume_lives / restore_lives RPCs in ./supabase-rpc instead.
 
 export const getLivesConfig = async (subjectId: string) => {
   const { data, error } = await supabase
@@ -57,24 +25,8 @@ export const getLivesConfig = async (subjectId: string) => {
   return { data, error };
 };
 
-// Hints helpers
-interface UserHintInsert {
-  user_id: string;
-  subject_id: string;
-  node_id: string;
-  tier: number;
-  is_unlocked?: boolean;
-  unlocked_at?: string | null;
-}
-
-interface UserHintUpdate {
-  user_id?: string;
-  subject_id?: string;
-  node_id?: string;
-  tier?: number;
-  is_unlocked?: boolean;
-  unlocked_at?: string | null;
-}
+// NOTE: Direct user_hints writes are disabled (Phase 1). Use the spend_hint
+// RPC in ./supabase-rpc instead.
 
 export const getHintDefinitions = async (subjectId: string, nodeId: string) => {
   const { data, error } = await supabase
@@ -95,46 +47,13 @@ export const getUserHints = async (userId: string, subjectId: string) => {
   return { data, error };
 };
 
-export const upsertUserHint = async (hint: UserHintInsert | UserHintUpdate) => {
-  const insertData: UserHintInsert = hint as UserHintInsert;
-  const { data, error } = await supabase
-    .from('user_hints')
-    .upsert([insertData])
-    .select()
-    .single();
-  return { data, error };
-};
+// NOTE: Direct user_hints upserts are disabled (Phase 1). Use the spend_hint
+// RPC in ./supabase-rpc instead.
 
 // Sessions helpers
-interface GameSessionInsert {
-  user_id: string;
-  subject_id: string;
-  session_data: Json;
-  progression_state: Json;
-  lives_state?: Json | null;
-  hints_state?: Json | null;
-  current_node_id?: string | null;
-  current_node_type?: string | null;
-  time_spent_seconds?: number;
-  save_reason?: string;
-  is_checkpoint?: boolean;
-  parent_session_id?: string | null;
-  version?: number;
-}
-
-interface GameSessionUpdate {
-  session_data?: Json;
-  progression_state?: Json;
-  lives_state?: Json | null;
-  hints_state?: Json | null;
-  current_node_id?: string | null;
-  current_node_type?: string | null;
-  time_spent_seconds?: number;
-  save_reason?: string;
-  is_checkpoint?: boolean;
-  parent_session_id?: string | null;
-  version?: number;
-}
+// NOTE: Direct game_session writes are disabled (Phase 1). Use the save_game_session
+// RPC in ./supabase-rpc instead. game_sessions is a cache; rewards are never
+// derived from it.
 
 export const getGameSessions = async (userId: string, subjectId: string, limit = 10) => {
   const { data, error } = await supabase
@@ -147,24 +66,8 @@ export const getGameSessions = async (userId: string, subjectId: string, limit =
   return { data, error };
 };
 
-export const createGameSession = async (session: GameSessionInsert) => {
-  const { data, error } = await supabase
-    .from('game_sessions')
-    .insert([session])
-    .select()
-    .single();
-  return { data, error };
-};
-
-export const updateGameSession = async (id: string, updates: GameSessionUpdate) => {
-  const { data, error } = await supabase
-    .from('game_sessions')
-    .update(updates)
-    .eq('id', id)
-    .select()
-    .single();
-  return { data, error };
-};
+// NOTE: Direct game_session creates/updates are disabled (Phase 1). Use the
+// save_game_session RPC in ./supabase-rpc instead.
 
 // Achievements helpers
 export const getAchievements = async () => {

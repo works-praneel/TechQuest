@@ -1,44 +1,122 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Button, Input } from '@techquest/ui';
 import { Card, CardContent, CardHeader, CardTitle } from '@techquest/ui';
-import { Shield, Lock, AlertCircle } from 'lucide-react';
+import { Shield, AlertCircle } from 'lucide-react';
+import { supabase } from '../lib/supabase';
+import { useAuthStore } from '../store/authStore';
 
 export const AdminLoginPage: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [totpCode, setTotpCode] = useState('');
-  const [showTotp, setShowTotp] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  
+
   const from = (location.state as any)?.from?.pathname || '/admin';
-  
+
+  const enterAdmin = async () => {
+    // Refresh the client session/store (including app_metadata) before entering.
+    await useAuthStore.getState().syncWithSupabase();
+
+    if (!useAuthStore.getState().isAuthenticated) {
+      setError('Unable to load the admin session. Please try again.');
+      return false;
+    }
+
+    navigate(from, { replace: true });
+    return true;
+  };
+
+  const checkAndEnter = async () => {
+    setError(null);
+    setIsLoading(true);
+
+    const { data, error: adminError } = await supabase.rpc('admin_has_access');
+
+    if (adminError || data !== true) {
+      // Fail closed: never grant access when the check errors or denies.
+      await useAuthStore.getState().logout();
+      setIsLoading(false);
+      setError(
+        adminError
+          ? 'Unable to verify admin access. Please try again.'
+          : 'Access denied.'
+      );
+      return;
+    }
+
+    const entered = await enterAdmin();
+    setIsLoading(false);
+
+    if (!entered) {
+      setError('Unable to load the admin session. Please try again.');
+    }
+  };
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
     setIsLoading(true);
-    await new Promise(resolve => setTimeout(resolve, 500));
-    if (email !== 'admin@techquest.app' || password !== 'admin123') {
-      setError('Invalid admin credentials');
+
+    const { data, error: signInError } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+
+    if (signInError || !data.session) {
+      setError('Invalid email or password.');
       setIsLoading(false);
       return;
     }
-    navigate(from, { replace: true });
-    setIsLoading(false);
+
+    await checkAndEnter();
   };
-  
-  const handleTotpVerify = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError(null);
-    setIsLoading(true);
-    setIsLoading(false);
-    if (totpCode.length === 6) navigate(from, { replace: true });
-    else setError('Invalid 2FA code');
-  };
-  
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const checkExistingSession = async () => {
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+
+      if (cancelled || !session) return;
+
+      setIsLoading(true);
+      const { data, error: adminError } = await supabase.rpc('admin_has_access');
+
+      if (cancelled) return;
+
+      if (adminError || data !== true) {
+        await useAuthStore.getState().logout();
+        setError(
+          adminError
+            ? 'Unable to verify admin access. Please try again.'
+            : 'Access denied.'
+        );
+        setIsLoading(false);
+        return;
+      }
+
+      const entered = await enterAdmin();
+      setIsLoading(false);
+
+      if (!entered) {
+        setError('Unable to load the admin session. Please try again.');
+      }
+    };
+
+    checkExistingSession();
+
+    return () => {
+      cancelled = true;
+    };
+    // enterAdmin is intentionally not a dependency: it only navigates/reads the store.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
     <div className="min-h-screen bg-slate-950 flex items-center justify-center px-4">
       <Card className="w-full max-w-md bg-slate-900 border-slate-800 text-white">
@@ -50,22 +128,45 @@ export const AdminLoginPage: React.FC = () => {
           <p className="text-slate-400 text-sm mt-2">Secure admin panel access</p>
         </CardHeader>
         <CardContent className="space-y-4">
-          {error && <div className="p-3 text-sm text-red-400 bg-red-400/10 border border-red-400/20 rounded-lg flex items-center gap-2"><AlertCircle className="w-4 h-4 flex-shrink-0" />{error}</div>}
-          {!showTotp ? (
-            <form onSubmit={handleLogin} className="space-y-4">
-              <Input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Admin Email" required className="bg-slate-800 border-slate-700" />
-              <Input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Password" required className="bg-slate-800 border-slate-700" />
-              <Button type="submit" className="w-full bg-purple-600 hover:bg-purple-500" disabled={isLoading}>{isLoading ? 'Verifying...' : 'Sign In'}</Button>
-            </form>
-          ) : (
-            <form onSubmit={handleTotpVerify} className="space-y-4">
-              <div className="p-4 bg-slate-800/50 rounded-lg"><Lock className="w-5 h-5 text-purple-400 mx-auto mb-2" /><p className="text-center text-sm text-slate-400">Enter 6-digit code from authenticator app</p></div>
-              <Input type="text" value={totpCode} onChange={e => setTotpCode(e.target.value)} placeholder="000000" maxLength={6} className="bg-slate-800 border-slate-700 text-center text-2xl tracking-widest font-mono" />
-              <Button type="submit" className="w-full bg-purple-600 hover:bg-purple-500" disabled={isLoading}>{isLoading ? 'Verifying...' : 'Verify & Enter'}</Button>
-              <Button variant="ghost" type="button" onClick={() => setShowTotp(false)} className="w-full">Use backup codes instead</Button>
-            </form>
+          {error && (
+            <div className="p-3 text-sm text-red-400 bg-red-400/10 border border-red-400/20 rounded-lg flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 flex-shrink-0" />
+              {error}
+            </div>
           )}
-          <a href="/" className="text-sm text-slate-400 hover:text-slate-300 text-center block pt-4 border-t border-slate-800">? Back to Home</a>
+          <form onSubmit={handleLogin} className="space-y-4">
+            <Input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Admin Email"
+              autoComplete="username"
+              required
+              className="bg-slate-800 border-slate-700"
+            />
+            <Input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Password"
+              autoComplete="current-password"
+              required
+              className="bg-slate-800 border-slate-700"
+            />
+            <Button
+              type="submit"
+              className="w-full bg-purple-600 hover:bg-purple-500"
+              disabled={isLoading}
+            >
+              {isLoading ? 'Verifying...' : 'Sign In'}
+            </Button>
+          </form>
+          <a
+            href="/"
+            className="text-sm text-slate-400 hover:text-slate-300 text-center block pt-4 border-t border-slate-800"
+          >
+            ? Back to Home
+          </a>
         </CardContent>
       </Card>
     </div>
