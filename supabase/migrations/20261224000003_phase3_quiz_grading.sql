@@ -56,6 +56,7 @@ DECLARE
   v_correct INTEGER := 0;
   v_score INTEGER := 0;
   v_passed BOOLEAN := false;
+  v_xp_result jsonb := '{}'::jsonb;
 BEGIN
   IF v_user IS NULL THEN
     RAISE EXCEPTION 'authentication required' USING ERRCOD
@@ -100,7 +101,8 @@ E = '42501';
   v_passed := v_score >= 70;
 
   IF v_passed THEN
-    PERFORM public.complete_node(v_subject_id, p_node_id, v_score::INTEGER, 0, 0, 0);
+    v_xp_result := public.complete_node(v_subject_id, p_node_id, v_score::INTEGER, 0, 0, 0);
+    v_xp_awarded := (v_xp_result ->> 'xp_awarded')::INTEGER;
   END IF;
 
   SELECT (NOW() AT TIME ZONE 'Asia/Kolkata')::DATE INTO v_today;
