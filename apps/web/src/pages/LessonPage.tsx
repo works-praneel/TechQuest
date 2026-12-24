@@ -23,29 +23,11 @@ interface SubjectItem {
   nodes?: LessonNode[];
 }
 
-const getSubjectDomain = (subjectId?: string): string => {
-  if (!subjectId) return 'general';
-  const subject = (subjectsData as SubjectItem[]).find((s) => s.id === subjectId);
-  if (!subject) return 'general';
-  const name = subject.name.toLowerCase();
-  if (name.includes('blockchain') || name.includes('smart contract')) return 'blockchain';
-  if (name.includes('agentic') || name.includes('ai') || name.includes('genai')) return 'agentic-ai';
-  if (name.includes('iot') || name.includes('embedded')) return 'iot';
-  if (name.includes('cybersecurity') || name.includes('security')) return 'cybersecurity';
-  if (name.includes('system design') || name.includes('architecture')) return 'system-design';
-  return 'general';
-};
-
 export const LessonPage: React.FC = () => {
   const { subjectId, nodeId } = useParams<{ subjectId: string; nodeId: string }>();
   const navigate = useNavigate();
 
   const [activeTab, setActiveTab] = useState<InteractiveTab>('learn');
-  const [userCode, setUserCode] = useState(
-    '// Write code for this lesson\nfunction verifyState() {\n  return true;\n}'
-  );
-  const [codeOutput, setCodeOutput] = useState<string | null>(null);
-
   const subjects = subjectsData as SubjectItem[];
   const subject = subjects.find((s) => s.id === subjectId) ?? subjects[0];
   const nodes = subject?.nodes ?? [];
@@ -57,24 +39,12 @@ export const LessonPage: React.FC = () => {
       xp_reward: 50,
     };
 
-  const subjectDomain = getSubjectDomain(subject?.id ?? subjectId);
   const rawMarkdown =
     (lessonsData as Record<string, string>)[node.id] ??
     `# ${node.title}\n\n${node.description ?? ''}`;
   const markdownContent = rawMarkdown.replace(/^---[\s\S]*?---\n*/, '');
 
   const backPath = subject?.id ? `/subject/${subject.id}` : '/subjects';
-
-  const handleRunCode = () => {
-    try {
-      setCodeOutput(
-        'Running tests...\n✓ Syntax check passed\n✓ Input validation passed\n✓ All assertions succeeded! Result: OK'
-      );
-    } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : String(err);
-      setCodeOutput(`Error: ${message}`);
-    }
-  };
 
   return (
     <div className="min-h-screen bg-slate-950 text-white py-8 px-4 font-sans">
@@ -147,42 +117,14 @@ export const LessonPage: React.FC = () => {
           </Card>
         )}
 
-        {activeTab === 'practice' && (
+        {(activeTab === 'practice' || activeTab === 'simulator') && (
           <Card className="bg-slate-900 border-slate-800 mb-8 p-6 shadow-xl">
-            <h3 className="text-lg font-semibold mb-2">Interactive Code Playground</h3>
-            <div className="bg-slate-950 p-4 rounded-lg font-mono text-sm border border-slate-800 mb-4">
-              <textarea
-                value={userCode}
-                onChange={(e) => setUserCode(e.target.value)}
-                rows={8}
-                className="w-full bg-transparent text-green-400 outline-none resize-none"
-              />
-            </div>
-            <div className="flex gap-3 mb-4">
-              <Button onClick={handleRunCode} className="bg-emerald-600 hover:bg-emerald-500 text-white">
-                ▶ Run & Verify
-              </Button>
-            </div>
-            {codeOutput && (
-              <div className="bg-slate-950 border border-slate-800 p-4 rounded-lg font-mono text-xs text-slate-300 whitespace-pre-wrap">
-                {codeOutput}
-              </div>
-            )}
+            <p className="text-slate-400 text-sm">Coming soon.</p>
           </Card>
         )}
 
         {activeTab === 'quiz' && (
           <LessonQuiz key={`${subject.id}/${node.id}`} slug={subject.id} nodeId={node.id} />
-        )}
-
-        {activeTab === 'simulator' && (
-          <Card className="bg-slate-900 border-slate-800 mb-8 p-6 shadow-xl">
-            <h3 className="text-lg font-semibold mb-3">🎮 Simulator Lab</h3>
-            <div className="space-y-4">
-              <p className="text-slate-400 text-sm">Interactive simulator for {subjectDomain}</p>
-              <Button className="bg-emerald-600 hover:bg-emerald-500 text-white">Run Simulation</Button>
-            </div>
-          </Card>
         )}
 
         <div className="flex justify-between items-center bg-slate-900/50 p-4 rounded-xl border border-slate-800">

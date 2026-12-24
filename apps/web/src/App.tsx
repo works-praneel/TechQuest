@@ -4,7 +4,6 @@ import { Layout } from './components/Layout';
 import { LoadingScreen } from './components/LoadingScreen';
 import { useAuthStore } from './store/authStore';
 import { supabase } from './lib/supabase';
-import { useInitSync } from './hooks/useOfflineSync';
 import { useServerAdminAccess } from './hooks/useAdminAccess';
 import { Badge, Button } from '@techquest/ui';
 import { Shield } from 'lucide-react';
@@ -120,7 +119,6 @@ function AdminNavLink({ to, children }: { to: string; children: React.ReactNode 
 
 function App() {
   const syncWithSupabase = useAuthStore(state => state.syncWithSupabase);
-  useInitSync();
 
   useEffect(() => {
     // Initialize session and listen for changes
