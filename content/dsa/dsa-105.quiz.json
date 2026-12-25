@@ -1,0 +1,7 @@
+[
+ {"question": "What does amortised analysis bound?", "options": ["The cost on random inputs only", "The fastest single operation", "The total cost of a sequence of operations", "The memory of the input"], "answer": 2},
+ {"question": "What is the amortised cost of append with capacity doubling?", "options": ["O(1)", "O(log n)", "O(n)", "O(n²)"], "answer": 0},
+ {"question": "What is the worst-case cost of a single append?", "options": ["Θ(1)", "Θ(log n)", "Θ(n²)", "Θ(n)"], "answer": 3},
+ {"question": "Why shrink only below one quarter full?", "options": ["To copy more often", "To avoid repeated resizing at the boundary", "To make pop quadratic", "To keep capacity odd"], "answer": 1},
+ {"question": "In the potential method, what does a resize do?", "options": ["Builds up potential", "Spends stored potential", "Makes potential irrelevant", "Turns the analysis into a probability"], "answer": 1}
+]
