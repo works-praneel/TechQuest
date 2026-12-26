@@ -1,7 +1,7 @@
 [
-  {"question": "What is the average time complexity to build a frequency map for a string of length n?", "options": ["Θ(1)", "Θ(log n)", "Θ(n)", "Θ(n log n)"], "answer": 2},
-  {"question": "Why does comparing set(a) == set(b) fail as an anagram test?", "options": ["Sets only work on numbers", "Sets discard how many times each character appears", "Sets are case-insensitive", "Sets require sorted input"], "answer": 1},
-  {"question": "Which statement about a fixed-size 26-slot frequency array is true?", "options": ["It handles all Unicode characters safely", "It needs Θ(n) extra space", "It only covers lowercase ASCII letters 'a' through 'z' unless guarded or extended", "It cannot detect anagrams"], "answer": 2},
+  {"question": "What is the average time complexity to build a frequency map for a string of length n?", "options": ["Θ(n)", "Θ(log n)", "Θ(1)", "Θ(n log n)"], "answer": 0},
+  {"question": "Why does comparing set(a) == set(b) fail as an anagram test?", "options": ["Sets only work on numbers", "Sets are case-insensitive", "Sets discard how many times each character appears", "Sets require sorted input"], "answer": 2},
+  {"question": "Which statement about a fixed-size 26-slot frequency array is true?", "options": ["It handles all Unicode characters safely", "It needs Θ(n) extra space", "It cannot detect anagrams", "It only covers lowercase ASCII letters 'a' through 'z' unless guarded or extended"], "answer": 3},
   {"question": "Why does first_unique_char scan the string in two passes?", "options": ["Python strings cannot be indexed in one pass", "You must know every character's final total count before picking the first with count 1", "Counter automatically sorts the string", "To avoid using extra space"], "answer": 1},
-  {"question": "What hashable key lets you group general Unicode anagrams in O(N · L) average time without sorting each string?", "options": ["list(Counter(s).items())", "frozenset(Counter(s).items())", "set(s)", "len(s)"], "answer": 1}
+  {"question": "What hashable key lets you group general Unicode anagrams in O(N · L) average time without sorting each string?", "options": ["list(Counter(s).items())", "len(s)", "set(s)", "frozenset(Counter(s).items())"], "answer": 3}
 ]
