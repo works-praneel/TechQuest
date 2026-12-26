@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Button } from '@techquest/ui';
 import { Badge } from '@techquest/ui';
 import { useAuthStore } from '../store/authStore';
 
 export const PricingPage: React.FC = () => {
+  const navigate = useNavigate();
   const user = useAuthStore((state) => state.user);
   const subscriptionTier = (user as any)?.subscription_tier || null;
   const locale = navigator.language || 'en-US';
@@ -45,13 +47,12 @@ export const PricingPage: React.FC = () => {
       badge: 'Popular',
       features: [
         'All 15+ subjects',
-        '14-day free trial',
         'All game modes',
         'Save unlimited sessions',
         'Boss battles',
         'Progress tracking',
       ],
-      buttonText: 'Start Free Trial',
+      buttonText: 'Coming soon',
       buttonVariant: 'success',
       isPopular: true,
       priceMonthlyFormatted: new Intl.NumberFormat(locale, { style: 'currency', currency: 'USD' }).format(19),
@@ -76,6 +77,14 @@ export const PricingPage: React.FC = () => {
     },
   ]);
 
+  const onFreePlan = () => {
+    if (!user) {
+      navigate('/login?checkout=tier=free&interval=monthly');
+      return;
+    }
+    navigate('/dashboard');
+  };
+
   return (
     <div className="min-h-screen bg-slate-950 text-white pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -85,8 +94,7 @@ export const PricingPage: React.FC = () => {
             Choose the plan that works for you
           </p>
           <div className="inline-flex items-center gap-2 bg-blue-500/20 border border-blue-500/30 rounded-full px-4 py-2 mb-8">
-            <span className="text-sm font-medium">🎁</span>
-            <span className="text-sm">14-day free trial - No credit card required</span>
+            <span className="text-sm">Paid plans are coming soon</span>
           </div>
         </div>
 
@@ -108,14 +116,6 @@ export const PricingPage: React.FC = () => {
               <div className="text-slate-400 text-sm">Team</div>
               <small className="text-xs text-slate-500">Best for groups</small>
             </div>
-          </div>
-          <div className="text-center">
-            <p className="text-sm text-slate-400 mb-2">All plans include:</p>
-            <ul className="text-xs text-slate-500 space-y-1">
-              <li>14-day free trial</li>
-              <li>No credit card required</li>
-              <li>Cancel anytime</li>
-            </ul>
           </div>
         </div>
 
@@ -196,23 +196,39 @@ export const PricingPage: React.FC = () => {
                   )}
                 </div>
                 <div className="p-6 flex-1 flex items-center justify-center">
-                  <Button
-                    className={`w-full ${
-                      isSubscribed
-                        ? 'bg-slate-600 text-white opacity-70 cursor-not-allowed'
-                        : 'bg-slate-700 text-slate-400 cursor-not-allowed'
-                    }`}
-                    disabled
-                  >
-                    {isSubscribed ? 'Current Plan' : 'Coming soon'}
-                  </Button>
-                  {plan.tier !== 'free' && !isSubscribed && (
-                    <button
-                      disabled
-                      className="w-full mt-2 text-sm bg-slate-800 text-slate-400 border border-slate-700 rounded-lg py-2 opacity-50 cursor-not-allowed"
+                  {plan.tier === 'free' ? (
+                    <Button
+                      onClick={onFreePlan}
+                      className={`w-full ${
+                        isSubscribed
+                          ? 'bg-slate-600 text-white opacity-70 cursor-not-allowed'
+                          : 'bg-blue-600 hover:bg-blue-500 text-white'
+                      }`}
+                      disabled={isSubscribed}
                     >
-                      Coming soon
-                    </button>
+                      {isSubscribed ? 'Current Plan' : 'Get Started Free'}
+                    </Button>
+                  ) : (
+                    <>
+                      <Button
+                        className={`w-full ${
+                          isSubscribed
+                            ? 'bg-slate-600 text-white opacity-70 cursor-not-allowed'
+                            : 'bg-slate-700 text-slate-400 cursor-not-allowed'
+                        }`}
+                        disabled
+                      >
+                        {isSubscribed ? 'Current Plan' : 'Coming soon'}
+                      </Button>
+                      {!isSubscribed && (
+                        <button
+                          disabled
+                          className="w-full mt-2 text-sm bg-slate-800 text-slate-400 border border-slate-700 rounded-lg py-2 opacity-50 cursor-not-allowed"
+                        >
+                          Coming soon
+                        </button>
+                      )}
+                    </>
                   )}
                 </div>
               </div>
@@ -227,27 +243,15 @@ export const PricingPage: React.FC = () => {
           </h2>
           <div className="space-y-4">
             <div className="bg-slate-900 border border-slate-800 rounded-lg p-6">
-              <h3 className="font-semibold mb-2">Can I cancel anytime?</h3>
+              <h3 className="font-semibold mb-2">When will paid plans be available?</h3>
               <p className="text-slate-400 text-sm">
-                Yes. You can cancel your subscription at any time from your account
-                settings. You'll continue to have access until the end of your billing
-                period.
+                Paid plans are coming soon. Billing and subscription management are not available yet.
               </p>
             </div>
             <div className="bg-slate-900 border border-slate-800 rounded-lg p-6">
-              <h3 className="font-semibold mb-2">
-                What happens after my free trial?
-              </h3>
+              <h3 className="font-semibold mb-2">Is there a Team plan?</h3>
               <p className="text-slate-400 text-sm">
-                Your trial automatically converts to a paid subscription. You'll be
-                notified 3 days before your trial ends.
-              </p>
-            </div>
-            <div className="bg-slate-900 border border-slate-800 rounded-lg p-6">
-              <h3 className="font-semibold mb-2">Is there a Team plan discount?</h3>
-              <p className="text-slate-400 text-sm">
-                Team plans support up to 10 members with centralized billing and a team
-                progress dashboard. Contact us for enterprise pricing.
+                Team plans (up to 10 members with a team progress dashboard) are coming soon.
               </p>
             </div>
           </div>
