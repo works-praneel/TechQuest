@@ -49,7 +49,7 @@ export function LifeHearts({ compact = false, showContinue = true }: { compact?:
       {Array.from({ length: lostLives }).map((_, i) => (
         <Heart
           key={`lost-${i}`}
-          className={`${size} text-slate-700 opacity-30`}
+          className={`${size} text-slate-400 dark:text-slate-700 opacity-50`}
           strokeWidth={1.5}
           aria-hidden="true"
         />
@@ -60,7 +60,7 @@ export function LifeHearts({ compact = false, showContinue = true }: { compact?:
         <button
           onClick={handleContinue}
           disabled={hintTokens < config.continue_token_cost}
-          className="ml-2 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-600/20 text-amber-400 hover:bg-amber-600/30 text-sm font-medium transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="ml-2 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 hover:bg-amber-200 dark:bg-amber-600/20 dark:text-amber-400 dark:hover:bg-amber-600/30 text-sm font-medium transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
           aria-label={`Continue for ${config.continue_token_cost} hint tokens`}
         >
           <RotateCcw className="w-4 h-4" />
@@ -73,7 +73,7 @@ export function LifeHearts({ compact = false, showContinue = true }: { compact?:
       
       {/* Lives count - Odometer style */}
       {!compact && (
-        <span className="ml-2 text-sm text-slate-400 font-mono animate-fade-in">
+        <span className="ml-2 text-sm text-slate-600 dark:text-slate-400 font-mono animate-fade-in">
           {current_lives}/{max_lives}
         </span>
       )}

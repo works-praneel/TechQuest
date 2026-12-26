@@ -41,7 +41,7 @@ export const AuthCallbackPage: React.FC = () => {
   }, [navigate, setAuth]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-900 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 px-4">
       <div className="text-center">
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
           {loading ? 'Processing...' : error ? 'Authentication Failed' : 'Success'}

@@ -32,15 +32,15 @@ export const AdminDashboardPage: React.FC = () => {
     <div className="space-y-8">
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-white">Admin Dashboard</h1>
-          <p className="text-slate-400 mt-1">Full system access enabled</p>
+          <h1 className="text-3xl font-bold text-slate-900 dark:text-white">Admin Dashboard</h1>
+          <p className="text-slate-600 dark:text-slate-400 mt-1">Full system access enabled</p>
         </div>
         <Badge variant="default" className="bg-purple-600 text-white">Super Admin</Badge>
       </div>
 
       <div className="flex flex-col lg:flex-row gap-6">
         <aside className="lg:w-64 flex-shrink-0">
-          <nav className="bg-slate-900/50 border border-slate-800 rounded-xl p-2">
+          <nav className="bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl p-2">
             {tabs.map((tab) => {
               const isActive = activeTab === tab.id;
               return (
@@ -49,8 +49,8 @@ export const AdminDashboardPage: React.FC = () => {
                   onClick={() => handleTabChange(tab.id)}
                   className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${
                     isActive
-                      ? 'bg-purple-600/20 text-purple-300'
-                      : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
+                      ? 'bg-purple-100 text-purple-800 dark:bg-purple-600/20 dark:text-purple-300'
+                      : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/50'
                   }`}
                 >
                   <tab.icon className="w-4 h-4" />
@@ -91,8 +91,8 @@ function OverviewTab() {
     });
   }, []);
 
-  if (error) return <p role="alert" className="text-red-400">Could not load statistics: {error}</p>;
-  if (!stats) return <p className="text-slate-400">Loading...</p>;
+  if (error) return <p role="alert" className="text-red-600 dark:text-red-400">Could not load statistics: {error}</p>;
+  if (!stats) return <p className="text-slate-600 dark:text-slate-400">Loading...</p>;
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -109,10 +109,10 @@ function StatCard({ label, value, icon: Icon }: { label: string; value: number; 
     <Card>
       <CardContent className="p-6 flex items-center justify-between">
         <div>
-          <p className="text-sm text-slate-400">{label}</p>
-          <p className="text-3xl font-bold mt-1">{value.toLocaleString()}</p>
+          <p className="text-sm text-slate-600 dark:text-slate-400">{label}</p>
+          <p className="text-3xl font-bold mt-1 text-slate-900 dark:text-white">{value.toLocaleString()}</p>
         </div>
-        <Icon className="w-6 h-6 text-purple-400" />
+        <Icon className="w-6 h-6 text-purple-700 dark:text-purple-400" />
       </CardContent>
     </Card>
   );

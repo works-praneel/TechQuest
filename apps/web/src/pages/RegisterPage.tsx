@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@techquest/ui';
 import { useAuthStore } from '../store/authStore';
 import { signUp, signInWithOAuth } from '../lib/supabase';
 import { Github, Chrome } from 'lucide-react';
+import { ThemeToggle } from '../components/ThemeToggle';
 import { mapSupabaseUserToShared, validatePassword, isRateLimited, recordFailedAttempt, recordSuccessfulAuth } from '@techquest/shared';
 
 export const RegisterPage: React.FC = () => {
@@ -89,39 +90,42 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-950 px-4">
-      <Card className="w-full max-w-md bg-slate-900 border-slate-800 text-white">
+    <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 px-4 relative">
+      <div className="absolute top-4 right-4">
+        <ThemeToggle />
+      </div>
+      <Card className="w-full max-w-md shadow-lg">
         <CardHeader className="text-center">
-          <CardTitle className="text-2xl font-bold">Join TechQuest</CardTitle>
+          <CardTitle className="text-2xl font-bold text-slate-900 dark:text-white">Join TechQuest</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          {error && <div className="p-3 text-sm text-red-400 bg-red-400/10 border border-red-400/20 rounded-lg">{error}</div>}
+          {error && <div className="p-3 text-sm text-red-700 dark:text-red-400 bg-red-50 dark:bg-red-400/10 border border-red-200 dark:border-red-400/20 rounded-lg">{error}</div>}
           <form onSubmit={handleRegister} className="space-y-4">
-            <Input value={username} onChange={e => setUsername(e.target.value)} placeholder="Username" required className="bg-slate-800 border-slate-700" />
-            <Input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Email" required className="bg-slate-800 border-slate-700" />
-            <Input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Password" required className="bg-slate-800 border-slate-700" />
-            <Input type="password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} placeholder="Confirm Password" required className="bg-slate-800 border-slate-700" />
-            <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-500" disabled={isLoading}>
+            <Input value={username} onChange={e => setUsername(e.target.value)} placeholder="Username" required />
+            <Input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Email" required />
+            <Input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Password" required />
+            <Input type="password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} placeholder="Confirm Password" required />
+            <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white" disabled={isLoading}>
               {isLoading ? 'Creating account...' : 'Create Account'}
             </Button>
           </form>
 
           <div className="relative my-6">
-            <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-slate-800"></div></div>
-            <div className="relative flex justify-center text-xs uppercase"><span className="bg-slate-900 px-2 text-slate-500">Or continue with</span></div>
+            <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-slate-200 dark:border-slate-800"></div></div>
+            <div className="relative flex justify-center text-xs uppercase"><span className="bg-card px-2 text-slate-500 dark:text-slate-400">Or continue with</span></div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-            <Button variant="outline" onClick={() => handleOAuthSignIn('github')} className="border-slate-800 bg-slate-800/50 hover:bg-slate-800">
+            <Button variant="outline" onClick={() => handleOAuthSignIn('github')}>
               <Github className="w-4 h-4 mr-2" /> GitHub
             </Button>
-            <Button variant="outline" onClick={() => handleOAuthSignIn('google')} className="border-slate-800 bg-slate-800/50 hover:bg-slate-800">
+            <Button variant="outline" onClick={() => handleOAuthSignIn('google')}>
               <Chrome className="w-4 h-4 mr-2" /> Google
             </Button>
           </div>
 
-          <p className="text-center text-sm text-slate-400">
-            Already have an account? <Link to="/login" className="text-blue-400 hover:underline">Sign in</Link>
+          <p className="text-center text-sm text-slate-600 dark:text-slate-400">
+            Already have an account? <Link to="/login" className="text-blue-600 dark:text-blue-400 hover:underline font-medium">Sign in</Link>
           </p>
         </CardContent>
       </Card>

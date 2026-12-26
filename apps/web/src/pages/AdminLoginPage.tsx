@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { Button, Input } from '@techquest/ui';
 import { Card, CardContent, CardHeader, CardTitle } from '@techquest/ui';
 import { Shield, AlertCircle } from 'lucide-react';
+import { ThemeToggle } from '../components/ThemeToggle';
 import { supabase } from '../lib/supabase';
 import { useAuthStore } from '../store/authStore';
 
@@ -118,18 +119,21 @@ export const AdminLoginPage: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center px-4">
-      <Card className="w-full max-w-md bg-slate-900 border-slate-800 text-white">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center px-4 relative">
+      <div className="absolute top-4 right-4">
+        <ThemeToggle />
+      </div>
+      <Card className="w-full max-w-md shadow-lg">
         <CardHeader className="text-center">
-          <div className="mx-auto mb-4 w-12 h-12 rounded-xl bg-purple-600/20 flex items-center justify-center">
-            <Shield className="w-6 h-6 text-purple-400" />
+          <div className="mx-auto mb-4 w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-600/20 flex items-center justify-center">
+            <Shield className="w-6 h-6 text-purple-700 dark:text-purple-400" />
           </div>
-          <CardTitle className="text-2xl font-bold">Admin Access</CardTitle>
-          <p className="text-slate-400 text-sm mt-2">Secure admin panel access</p>
+          <CardTitle className="text-2xl font-bold text-slate-900 dark:text-white">Admin Access</CardTitle>
+          <p className="text-slate-600 dark:text-slate-400 text-sm mt-2">Secure admin panel access</p>
         </CardHeader>
         <CardContent className="space-y-4">
           {error && (
-            <div className="p-3 text-sm text-red-400 bg-red-400/10 border border-red-400/20 rounded-lg flex items-center gap-2">
+            <div className="p-3 text-sm text-red-700 dark:text-red-400 bg-red-50 dark:bg-red-400/10 border border-red-200 dark:border-red-400/20 rounded-lg flex items-center gap-2">
               <AlertCircle className="w-4 h-4 flex-shrink-0" />
               {error}
             </div>
@@ -142,7 +146,6 @@ export const AdminLoginPage: React.FC = () => {
               placeholder="Admin Email"
               autoComplete="username"
               required
-              className="bg-slate-800 border-slate-700"
             />
             <Input
               type="password"
@@ -151,11 +154,10 @@ export const AdminLoginPage: React.FC = () => {
               placeholder="Password"
               autoComplete="current-password"
               required
-              className="bg-slate-800 border-slate-700"
             />
             <Button
               type="submit"
-              className="w-full bg-purple-600 hover:bg-purple-500"
+              className="w-full bg-purple-600 hover:bg-purple-700 text-white"
               disabled={isLoading}
             >
               {isLoading ? 'Verifying...' : 'Sign In'}
@@ -163,9 +165,9 @@ export const AdminLoginPage: React.FC = () => {
           </form>
           <a
             href="/"
-            className="text-sm text-slate-400 hover:text-slate-300 text-center block pt-4 border-t border-slate-800"
+            className="text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 text-center block pt-4 border-t border-slate-200 dark:border-slate-800"
           >
-            ? Back to Home
+            ← Back to Home
           </a>
         </CardContent>
       </Card>
