@@ -1,0 +1,7 @@
+[
+  {"question": "In two-pointer pair sum on a sorted array, if arr[left] + arr[right] < target, what should happen next?", "options": ["Increment left to try a larger value", "Decrement right to try a smaller value", "Move both pointers inward", "Return None immediately"], "answer": 0},
+  {"question": "Why does the loop condition use left < right instead of left <= right in pair sum?", "options": ["To skip the first element", "To prevent pairing an element with itself", "To keep the array sorted", "To avoid an IndexError on non-empty lists"], "answer": 1},
+  {"question": "What are the worst-case time and extra space complexities of opposite-end two-pointer pair sum on a sorted array?", "options": ["O(n²) time, O(1) space", "O(n log n) time, O(n) space", "O(n) time, O(1) space", "O(log n) time, O(1) space"], "answer": 2},
+  {"question": "Why can opposite-end two-pointer pair sum fail on an unsorted array?", "options": ["The loop will never terminate", "Moving a pointer can eliminate the only valid pair", "Python cannot index unsorted lists", "It always runs in O(n²) time"], "answer": 1},
+  {"question": "Which problem fits same-direction (slow/fast) two pointers best?", "options": ["Computing a matrix product", "Removing duplicates in place from a sorted list", "Finding the shortest path in a weighted graph", "Sorting arbitrary strings"], "answer": 1}
+]

@@ -1,0 +1,7 @@
+[
+  {"question": "Which operation on a Python list runs in Θ(1) worst-case time?", "options": ["Reading items[i] by index", "Inserting at index 0", "Appending at the end (always)", "Removing index 0 with pop(0)"], "answer": 0},
+  {"question": "What is the time complexity of creating a slice arr[start:stop] containing k elements?", "options": ["Θ(1)", "Θ(k)", "Θ(log k)", "Θ(n²)"], "answer": 1},
+  {"question": "Which statement about Python strings is true?", "options": ["s[0] = 'A' edits the first character in place", "String concatenation returns a new string object", "Slicing modifies the original string", "Repeated concatenation in a loop is guaranteed Θ(1)"], "answer": 1},
+  {"question": "What is the time complexity of list.append(x)?", "options": ["Θ(n) on every call", "Θ(n log n) worst case", "O(1) amortised", "Θ(log n) amortised"], "answer": 2},
+  {"question": "What is the standard linear-time way to build a long string from n pieces in Python?", "options": ["Loop with result = result + piece", "Collect pieces in a list and call ''.join(parts) once", "Insert each piece at index 0 of a list", "Slice the growing string on every step"], "answer": 1}
+]
