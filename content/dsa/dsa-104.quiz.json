@@ -1,0 +1,7 @@
+[
+ {"question": "What is auxiliary space?", "options": ["Memory used by the input only", "Total disk space", "Extra memory used beyond the input", "The number of operations"], "answer": 2},
+ {"question": "What is the auxiliary space of a recursive sum over n elements?", "options": ["Θ(n)", "Θ(1)", "Θ(n²)", "Θ(log n)"], "answer": 0},
+ {"question": "What is quicksort's worst-case stack space without extra care?", "options": ["O(1)", "O(log n)", "O(n log n)", "O(n)"], "answer": 3},
+ {"question": "Which expression builds a new list?", "options": ["items.reverse()", "items[::-1]", "items.append(1)", "items.clear()"], "answer": 1},
+ {"question": "What is the auxiliary space of insertion sort?", "options": ["Θ(n)", "Θ(log n)", "Θ(1)", "Θ(n²)"], "answer": 2}
+]

@@ -1,0 +1,7 @@
+[
+ {"question": "What must every terminating recursive function have?", "options": ["Two recursive calls", "A global variable", "A reachable base case", "A loop"], "answer": 2},
+ {"question": "What does T(n) = T(n/2) + Θ(1) solve to?", "options": ["Θ(log n)", "Θ(n)", "Θ(n log n)", "Θ(1)"], "answer": 0},
+ {"question": "What does T(n) = 2T(n/2) + n solve to?", "options": ["Θ(n)", "Θ(n²)", "Θ(log n)", "Θ(n log n)"], "answer": 3},
+ {"question": "What does T(n) = 4T(n/2) + n solve to?", "options": ["Θ(n log n)", "Θ(n²)", "Θ(n)", "Θ(n⁴)"], "answer": 1},
+ {"question": "Why is caching so effective for Fibonacci?", "options": ["It removes the base case", "The same subproblems repeat many times", "It makes Python optimise tail calls", "It removes the need for any stack"], "answer": 1}
+]

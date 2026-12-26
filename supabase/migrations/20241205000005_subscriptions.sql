@@ -96,6 +96,6 @@ CREATE TRIGGER update_user_subscriptions_updated_at BEFORE UPDATE ON public.user
 -- ============================================================================
 
 INSERT INTO public.subscription_plans (name, tier, price_monthly, price_yearly, features) VALUES
-    ('Free', 'free', 0, 0, '["Core subjects", "Basic interactive lessons", "Limited save sessions"]')::jsonb,
-    ('Pro', 'pro', 1900, 19000, '["All 15+ subjects", "14-day free trial", "All game modes", "Save unlimited sessions", "Boss battles", "Progress tracking"]')::jsonb,
-    ('Team', 'team', 2900, 29000, '["All Pro features", "Team progress dashboard", "Up to 10 team members", "Priority support", "Admin controls"]')::jsonb;
+    ('Free', 'free', 0, 0, '["Core subjects", "Basic interactive lessons", "Limited save sessions"]'::jsonb),
+    ('Pro', 'pro', 1900, 19000, '["All 15+ subjects", "14-day free trial", "All game modes", "Save unlimited sessions", "Boss battles", "Progress tracking"]'::jsonb),
+    ('Team', 'team', 2900, 29000, '["All Pro features", "Team progress dashboard", "Up to 10 team members", "Priority support", "Admin controls"]'::jsonb);

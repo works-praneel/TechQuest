@@ -1,0 +1,27 @@
+[
+  {
+    "question": "The loop invariant for binary search states that if the target is present, it lies within which interval?",
+    "options": ["items[0:left]", "items[left:right]", "items[left:right+1]", "items[0:right]"],
+    "answer": 2
+  },
+  {
+    "question": "Binary search on a sorted array of n elements makes at most how many comparisons?",
+    "options": ["log₂ n", "log₂ n + 1", "n", "n/2"],
+    "answer": 1
+  },
+  {
+    "question": "Which of the following is a correct loop-invariant-maintaining update when `target < items[mid]`?",
+    "options": ["left = mid", "right = mid", "right = mid - 1", "left = mid + 1"],
+    "answer": 2
+  },
+  {
+    "question": "Binary search requires the input to be",
+    "options": ["sorted", "unique", "non-empty", "a list"],
+    "answer": 0
+  },
+  {
+    "question": "In the rotated binary search, if the left half is sorted and the target is NOT in that half, we update",
+    "options": ["left = mid + 1", "right = mid - 1", "left = mid", "right = mid"],
+    "answer": 0
+  }
+]

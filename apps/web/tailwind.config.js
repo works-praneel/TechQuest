@@ -12,7 +12,19 @@ export default {
     ...sharedConfig.theme,
     extend: {
       ...sharedConfig.theme.extend,
-      // Web-specific overrides if needed
+      colors: {
+        ...sharedConfig.theme.extend.colors,
+        secondary: {
+          ...sharedConfig.theme.extend.colors.secondary,
+          DEFAULT: 'hsl(var(--secondary))',
+          foreground: 'hsl(var(--secondary-foreground))',
+        },
+        accent: {
+          ...sharedConfig.theme.extend.colors.accent,
+          DEFAULT: 'hsl(var(--accent))',
+          foreground: 'hsl(var(--accent-foreground))',
+        },
+      },
     },
   },
   plugins: [],

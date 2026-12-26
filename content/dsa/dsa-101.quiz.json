@@ -1,0 +1,7 @@
+[
+ {"question": "What does f(n) = O(g(n)) state?", "options": ["g bounds f from below", "c·g bounds f from above for all large n", "f and g are equal for large n", "f describes only the worst-case input"], "answer": 1},
+ {"question": "Which is true of 3n + 2?", "options": ["It is Ω(n²)", "It is Θ(n²)", "It is O(n²)", "It is O(1)"], "answer": 2},
+ {"question": "What is the Θ class of 5n³ + 3n² + 1?", "options": ["Θ(n³)", "Θ(n²)", "Θ(5n)", "Θ(n⁵)"], "answer": 0},
+ {"question": "Which statement about linear search is correct?", "options": ["Its best case is Θ(n)", "Its worst case is Θ(1)", "Big O can only describe its worst case", "Its best case is Θ(1) and its worst case is Θ(n)"], "answer": 3},
+ {"question": "How many comparisons does checking every pair of n items once make?", "options": ["n", "n(n - 1) / 2", "n log n", "2n"], "answer": 1}
+]

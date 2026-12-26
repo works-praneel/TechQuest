@@ -2,9 +2,10 @@ import { Routes, Route, Navigate, useLocation, Outlet, NavLink } from 'react-rou
 import { Suspense, lazy, useEffect } from 'react';
 import { Layout } from './components/Layout';
 import { LoadingScreen } from './components/LoadingScreen';
+import { ThemeToggle, applyThemeClass } from './components/ThemeToggle';
 import { useAuthStore } from './store/authStore';
 import { supabase } from './lib/supabase';
-import { useInitSync } from './hooks/useOfflineSync';
+import { useServerAdminAccess } from './hooks/useAdminAccess';
 import { Badge, Button } from '@techquest/ui';
 import { Shield } from 'lucide-react';
 
@@ -52,19 +53,17 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
 }
 
 function AdminProtectedRoute({ children }: { children: React.ReactNode }) {
-  const { isAuthenticated, checkAdminAccess, isLoading } = useAuthStore();
+  const { isAuthenticated } = useAuthStore();
+  const { isAdmin, isChecking } = useServerAdminAccess();
   const location = useLocation();
 
-  // During initial load, don't redirect - let auth initialize first
-  if (isLoading) {
-    return <>{children}</>;
+  // Never render admin content before the server-side check completes, and
+  // fail closed if the check errors (the hook reports isAdmin=false).
+  if (isChecking) {
+    return <LoadingScreen />;
   }
 
-  if (!isAuthenticated) {
-    return <Navigate to="/admin/login" state={{ from: location }} replace />;
-  }
-
-  if (!checkAdminAccess()) {
+  if (!isAuthenticated || !isAdmin) {
     return <Navigate to="/admin/login" state={{ from: location }} replace />;
   }
 
@@ -72,21 +71,15 @@ function AdminProtectedRoute({ children }: { children: React.ReactNode }) {
 }
 
 function AdminLayout() {
-  const { checkAdminAccess } = useAuthStore();
-  
-  if (!checkAdminAccess()) {
-    return <Navigate to="/admin/login" replace />;
-  }
-
   return (
-    <div className="min-h-screen bg-slate-950">
-      <header className="h-16 glass-strong border-b border-slate-700/50 flex items-center justify-between px-4 lg:px-6">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+      <header className="h-16 glass-strong border-b border-slate-200 dark:border-slate-700/50 flex items-center justify-between px-4 lg:px-6">
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center">
               <Shield className="w-5 h-5 text-white" />
             </div>
-            <span className="text-xl font-bold text-white">Admin Panel</span>
+            <span className="text-xl font-bold text-slate-900 dark:text-white">Admin Panel</span>
             <Badge variant="default" className="bg-purple-600 text-white text-xs">Full Access</Badge>
           </div>
         </div>
@@ -97,6 +90,7 @@ function AdminLayout() {
           <AdminNavLink to="/admin/content">Content</AdminNavLink>
           <AdminNavLink to="/admin/analytics">Analytics</AdminNavLink>
           <AdminNavLink to="/admin/settings">Settings</AdminNavLink>
+          <ThemeToggle />
           
           <Button variant="ghost" size="sm" onClick={() => useAuthStore.getState().logout()}>
             Logout
@@ -116,8 +110,8 @@ function AdminNavLink({ to, children }: { to: string; children: React.ReactNode 
       to={to}
       className={({ isActive }) => `px-3 py-1.5 text-sm font-medium rounded-lg transition-all ${
         isActive
-          ? 'bg-purple-600/20 text-purple-300'
-          : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
+          ? 'bg-purple-100 text-purple-800 dark:bg-purple-600/20 dark:text-purple-300'
+          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800/50'
       }`}
     >
       {children}
@@ -127,13 +121,22 @@ function AdminNavLink({ to, children }: { to: string; children: React.ReactNode 
 
 function App() {
   const syncWithSupabase = useAuthStore(state => state.syncWithSupabase);
-  useInitSync();
+  const theme = useAuthStore(state => state.theme);
+
+  useEffect(() => {
+    applyThemeClass(theme);
+    if (theme !== 'system') return;
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = () => applyThemeClass('system');
+    media.addEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
+  }, [theme]);
 
   useEffect(() => {
     // Initialize session and listen for changes
     syncWithSupabase();
     
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, _session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
       if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
         syncWithSupabase();
       }
