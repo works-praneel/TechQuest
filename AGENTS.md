@@ -48,22 +48,20 @@ pnpm --filter @techquest/web build
 ```
 
 ## Status
-Done: security hardening, database-graded quizzes, saved progress, real admin stats, DSA lessons 101-108. The web build passes; migrations and security checks passed on local PostgreSQL with Supabase stand-ins. **Not tested on real Supabase or in a browser.**
+Done: security hardening, database-graded quizzes, saved progress, real admin stats, DSA lessons (13 of 51: 101-108 and arr-201 to arr-205). The web build passes; migrations and security checks passed on local PostgreSQL with Supabase stand-ins. **Not tested on real Supabase or in a browser.**
 
 `master` has a later commit (`84d0ae0`, LessonPage and tsconfig). A test merge with this branch had no conflicts, built, and kept the database-graded quiz.
 
 ## Next task: Arrays & Strings lessons
-DSA 101-108 (Foundations & Complexity) are pushed (`aaf033d`). Validator, web build and database checks pass. The facts in 106-108 have not been reviewed. Next: `arr-201` to `arr-205`, following `content/LESSON_GUIDE.md`; agree topics first.
+DSA has 13 of 51 lessons done (101-108 and `arr-201` to `arr-205`). The facts in 106-108 have not been reviewed. Next: `arr-206` onwards, after deployment.
 
-## Remaining to deploy
-1. Create a test Supabase project and run all migrations in filename order (SQL Editor).
-2. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in the host. Remove the empty values under `[environment]` in `apps/web/netlify.toml` if using Netlify.
-3. Pick one host. Root `vercel.json` already builds shared then web; the Netlify config only builds web.
-4. Set Supabase Auth site URL, redirect URLs (`/auth/callback`, `/auth/reset-password`) and any OAuth providers.
-5. Set your admin role in `app_metadata`. Change or delete `admin@techquest.app` if it exists (its old password is public).
-6. Browser test: signup, login, quiz, progress after refresh, admin allowed and denied.
-7. Plan the production database: existing tables may clash with these migrations. Back up first.
-8. Merge the pull request only after the above passes, then apply migrations to production alongside the deploy.
+## Remaining work (in order)
+1. Test on a separate Supabase project (run all migrations in filename order in SQL Editor, set Auth site URL and redirect URLs `/auth/callback` and `/auth/reset-password`, set admin role in `app_metadata`, change or delete `admin@techquest.app` if it exists, and browser test signup, login, quiz, progress after refresh, admin allowed and denied).
+2. Deploy on Vercel and merge (set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`; root `vercel.json` builds shared then web; plan and back up the production database before applying migrations alongside the deploy; merge only after testing passes).
+3. Add coverage tracking.
+4. Finish DSA lessons (`arr-206` onwards).
+5. DSA projects and boss battles.
+6. Other subjects.
 
 ## Not blocking (hide or label before launch)
 - Payments: edge functions are unfixed and untested. Stripe is invite-only in India, so consider Razorpay. Disable the upgrade buttons until then.

@@ -1,16 +1,11 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { Button } from '@techquest/ui';
 import { Badge } from '@techquest/ui';
 import { useAuthStore } from '../store/authStore';
-import { supabase } from '../lib/supabase';
-import { recordSuccessfulAuth } from '@techquest/shared';
 
 export const PricingPage: React.FC = () => {
-  const navigate = useNavigate();
   const user = useAuthStore((state) => state.user);
   const subscriptionTier = (user as any)?.subscription_tier || null;
-  const [checkoutLoading, setCheckoutLoading] = useState<string | null>(null);
   const locale = navigator.language || 'en-US';
 
   const [plans] = useState<Array<{
@@ -81,41 +76,6 @@ export const PricingPage: React.FC = () => {
     },
   ]);
 
-  const onCheckout = async (
-    tier: string,
-    interval: 'monthly' | 'yearly'
-  ) => {
-    if (!user) {
-      navigate(`/login?checkout=tier=${tier}&interval=${interval}`);
-      return;
-    }
-
-    setCheckoutLoading(tier);
-
-    try {
-      const { data, error } = await supabase.functions.invoke(
-        'create-checkout-session',
-        { body: { plan: tier, interval } }
-      );
-
-      if (error) {
-        throw new Error(error.message || 'Failed to create checkout session');
-      }
-
-      if (data?.url) {
-        // Track checkout initiation
-        recordSuccessfulAuth(user.email || '');
-        window.location.href = data.url;
-      } else {
-        throw new Error('No checkout URL returned');
-      }
-    } catch (err: any) {
-      console.error('Checkout error:', err);
-      setCheckoutLoading(null);
-      alert(err.message || 'Failed to start checkout. Please try again.');
-    }
-  };
-
   return (
     <div className="min-h-screen bg-slate-950 text-white pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -169,13 +129,6 @@ export const PricingPage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
           {plans.map((plan) => {
             const isSubscribed = subscriptionTier === plan.tier;
-            const isAlreadyPro =
-              subscriptionTier === 'pro' || subscriptionTier === 'team';
-            const isAlreadyTeam = subscriptionTier === 'team';
-            const isDisabled =
-              (plan.tier === 'pro' && isAlreadyPro) ||
-              (plan.tier === 'team' && isAlreadyTeam) ||
-              !!checkoutLoading;
             return (
               <div
                 key={plan.tier}
@@ -244,44 +197,21 @@ export const PricingPage: React.FC = () => {
                 </div>
                 <div className="p-6 flex-1 flex items-center justify-center">
                   <Button
-                    onClick={() =>
-                      onCheckout(plan.tier as 'pro' | 'team', 'monthly')
-                    }
                     className={`w-full ${
                       isSubscribed
-                        ? 'bg-slate-600 hover:bg-slate-500 text-white opacity-70 cursor-not-allowed'
-                        : isDisabled
-                        ? 'bg-slate-700 text-slate-400 cursor-not-allowed'
-                        : plan.tier === 'free'
-                        ? 'bg-blue-600 hover:bg-blue-500 text-white'
-                        : 'bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white'
+                        ? 'bg-slate-600 text-white opacity-70 cursor-not-allowed'
+                        : 'bg-slate-700 text-slate-400 cursor-not-allowed'
                     }`}
-                    disabled={isSubscribed || isDisabled}
+                    disabled
                   >
-                    {checkoutLoading === plan.tier ? (
-                      <>
-                        <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                        </svg>
-                        Processing...
-                      </>
-                    ) : isSubscribed ? (
-                      'Current Plan'
-                    ) : plan.tier === 'free' ? (
-                      'Get Started Free'
-                    ) : (
-                      `Start $19/mo Trial`
-                    )}
+                    {isSubscribed ? 'Current Plan' : 'Coming soon'}
                   </Button>
-                  {plan.tier !== 'free' && !isSubscribed && !isDisabled && (
+                  {plan.tier !== 'free' && !isSubscribed && (
                     <button
-                      onClick={() =>
-                        onCheckout(plan.tier as 'pro' | 'team', 'yearly')
-                      }
-                      className="w-full mt-2 text-sm bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-lg py-2 transition-colors disabled:opacity-50"
+                      disabled
+                      className="w-full mt-2 text-sm bg-slate-800 text-slate-400 border border-slate-700 rounded-lg py-2 opacity-50 cursor-not-allowed"
                     >
-                      Save 17% yearly
+                      Coming soon
                     </button>
                   )}
                 </div>
