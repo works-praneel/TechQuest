@@ -230,3 +230,12 @@ code, pre, kbd, samp {
   75% { transform: scale(1.05) rotate(3deg); }
   100% { transform: scale(1); }
 }
+
+/* Without this, plain "border" classes fall back to a light grey that glares in dark mode */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: hsl(var(--border));
+  }
+}

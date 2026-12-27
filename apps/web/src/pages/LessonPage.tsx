@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
 import { Button, Card, CardContent, Badge } from '@techquest/ui';
 import subjectsData from '../data/subjects.json';
 import lessonsData from '../data/lessons.json';
 import { LifeHearts } from '@/components/LifeHearts';
 import { LessonQuiz } from '@/components/LessonQuiz';
+import { LessonContent } from '@/components/LessonContent';
+import { ExerciseLab } from '@/components/ExerciseLab';
+import { splitLesson } from '@/lib/exercise';
 
 type InteractiveTab = 'learn' | 'practice' | 'quiz' | 'simulator';
 
@@ -43,6 +44,7 @@ export const LessonPage: React.FC = () => {
     (lessonsData as Record<string, string>)[node.id] ??
     `# ${node.title}\n\n${node.description ?? ''}`;
   const markdownContent = rawMarkdown.replace(/^---[\s\S]*?---\n*/, '');
+  const exercise = splitLesson(markdownContent);
 
   const backPath = subject?.id ? `/subject/${subject.id}` : '/subjects';
 
@@ -110,13 +112,28 @@ export const LessonPage: React.FC = () => {
       {/* Tab Content Rendering */}
       {activeTab === 'learn' && (
         <Card className="mb-8 shadow-sm dark:shadow-xl overflow-hidden">
-          <CardContent className="p-6 sm:p-8 prose dark:prose-invert max-w-none text-slate-800 dark:text-slate-200 leading-relaxed space-y-4 [&_h1]:text-2xl [&_h1]:font-bold [&_h1]:text-slate-900 dark:[&_h1]:text-white [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-slate-900 dark:[&_h2]:text-white [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-slate-900 dark:[&_h3]:text-white [&_pre]:bg-slate-100 dark:[&_pre]:bg-slate-950 [&_pre]:p-4 [&_pre]:rounded-lg [&_pre]:overflow-x-auto [&_code]:bg-slate-100 dark:[&_code]:bg-slate-800 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_pre_code]:bg-transparent [&_pre_code]:p-0">
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>{markdownContent}</ReactMarkdown>
+          <CardContent className="p-5 sm:p-10">
+            <LessonContent markdown={exercise.lesson} />
+            {exercise.prompt && (
+              <div className="mx-auto mt-10 max-w-3xl">
+                <Button onClick={() => setActiveTab('practice')} className="bg-blue-600 hover:bg-blue-700 text-white">
+                  Try the exercise →
+                </Button>
+              </div>
+            )}
           </CardContent>
         </Card>
       )}
 
-      {(activeTab === 'practice' || activeTab === 'simulator') && (
+      {activeTab === 'practice' && exercise.prompt && (
+        <ExerciseLab
+          key={`${subject.id}/${node.id}`}
+          storageKey={`${subject.id}/${node.id}`}
+          exercise={exercise}
+        />
+      )}
+
+      {((activeTab === 'practice' && !exercise.prompt) || activeTab === 'simulator') && (
         <Card className="mb-8 p-6 shadow-sm dark:shadow-xl">
           <p className="text-slate-600 dark:text-slate-400 text-sm">Coming soon.</p>
         </Card>

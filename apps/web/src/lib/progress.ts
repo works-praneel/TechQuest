@@ -34,6 +34,8 @@ export interface QuizResult {
   streak_days: number | null;
 }
 
+const PROGRESS_CHANGED = 'techquest:progress-changed';
+
 // Same curve as private.level_for_xp in the database
 export const levelForXp = (totalXp: number): number => {
   let level = 1;
@@ -130,6 +132,7 @@ export async function submitQuiz(
     p_answers: answers,
   });
   if (error) throw new Error(error.message);
+  window.dispatchEvent(new Event(PROGRESS_CHANGED));
   return data as QuizResult;
 }
 
@@ -138,9 +141,21 @@ export function useProgress() {
   const [data, setData] = useState<ProgressSummary | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  const [version, setVersion] = useState(0);
+
+  // Reload wherever progress is shown (for example the sidebar) after a quiz
+  useEffect(() => {
+    const reload = () => setVersion((v) => v + 1);
+    window.addEventListener(PROGRESS_CHANGED, reload);
+    return () => window.removeEventListener(PROGRESS_CHANGED, reload);
+  }, []);
+
+  useEffect(() => {
+    setData(null);
+  }, [userId]);
+
   useEffect(() => {
     let cancelled = false;
-    setData(null);
     setError(null);
     if (!userId) return;
     fetchProgress()
@@ -149,7 +164,7 @@ export function useProgress() {
     return () => {
       cancelled = true;
     };
-  }, [userId]);
+  }, [userId, version]);
 
   return { data, error };
 }

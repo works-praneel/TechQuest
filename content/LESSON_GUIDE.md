@@ -24,3 +24,10 @@ Fix validator failures without editing the scripts. Commit and push. Say NOT RUN
 - The solution tests itself with `assert`, including edge cases.
 - Quiz: 5 questions, 4 options, exactly one correct, `answer` is the 0-based index.
 - The validator cannot tell whether facts or quiz answers are right. Review them.
+
+Add a ```mermaid diagram wherever one genuinely explains something (a process, structure or comparison), especially in theory subjects. Keep node labels short and in quotes.
+
+## Exercises (all subjects)
+The app shows everything from `## Exercise` on in the Code Lab, not in the lesson. The solution stays locked for 5 minutes or until the tests pass.
+- Coding exercise: name the function in the exercise text. In `### Solution`, the first python block holds the functions or classes followed by the tests (`assert` statements). The app turns the functions into empty starters and runs the tests against the learner's code.
+- Theory exercise: give a scenario or question, and a model answer under `### Solution` with no python block.

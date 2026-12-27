@@ -2,9 +2,25 @@ import { useEffect, useState } from 'react';
 import { Button, Card } from '@techquest/ui';
 import { fetchQuiz, submitQuiz, type QuizQuestion, type QuizResult } from '../lib/progress';
 
+function shuffle<T>(items: T[]): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+// Display order only: each choice keeps its original index, which the server grades
+const shuffleQuiz = (questions: QuizQuestion[]) =>
+  shuffle(questions).map((q) => ({
+    ...q,
+    choices: shuffle(q.options.map((text, index) => ({ text, index }))),
+  }));
+
 export function LessonQuiz({ slug, nodeId }: { slug: string; nodeId: string }) {
   const [subjectId, setSubjectId] = useState<string | null>(null);
-  const [questions, setQuestions] = useState<QuizQuestion[] | null>(null);
+  const [questions, setQuestions] = useState<ReturnType<typeof shuffleQuiz> | null>(null);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [result, setResult] = useState<QuizResult | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -16,7 +32,7 @@ export function LessonQuiz({ slug, nodeId }: { slug: string; nodeId: string }) {
       .then((quiz) => {
         if (cancelled) return;
         setSubjectId(quiz.subjectId);
-        setQuestions(quiz.questions);
+        setQuestions(shuffleQuiz(quiz.questions));
       })
       .catch((err: Error) => !cancelled && setError(err.message));
     return () => {
@@ -55,9 +71,9 @@ export function LessonQuiz({ slug, nodeId }: { slug: string; nodeId: string }) {
             {questions.map((q) => (
               <fieldset key={q.id} className="p-3 rounded-lg border border-slate-200 dark:border-slate-700 space-y-2">
                 <p className="font-medium text-slate-900 dark:text-slate-200">{q.question}</p>
-                {q.options.map((option, index) => (
+                {q.choices.map(({ text, index }) => (
                   <button
-                    key={option}
+                    key={index}
                     type="button"
                     aria-pressed={answers[q.id] === index}
                     onClick={() => {
@@ -70,12 +86,25 @@ export function LessonQuiz({ slug, nodeId }: { slug: string; nodeId: string }) {
                         : 'border-slate-200 hover:border-slate-400 text-slate-800 dark:border-slate-800 dark:hover:border-slate-700 dark:text-slate-300'
                     }`}
                   >
-                    {option}
+                    {text}
                   </button>
                 ))}
               </fieldset>
             ))}
           </div>
+          {result && !result.passed && (
+            <Button
+              variant="outline"
+              className="mr-3"
+              onClick={() => {
+                setQuestions((prev) => prev && shuffleQuiz(prev));
+                setAnswers({});
+                setResult(null);
+              }}
+            >
+              Try again
+            </Button>
+          )}
           <Button
             onClick={handleSubmit}
             disabled={!allAnswered || busy}
