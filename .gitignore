@@ -69,3 +69,16 @@ apps/mobile/ios/
 *.tsbuildinfo
 .eslintcache
 .stylelintcache
+# Local AI & GSD tooling
+.agent/
+.cline/
+.clinerules
+.planning/
+GEMINI.md
+.gsd/
+
+.gsd-profile
+agents/
+get-shit-done/
+gsd-file-manifest.json
+gsd-install-state.json

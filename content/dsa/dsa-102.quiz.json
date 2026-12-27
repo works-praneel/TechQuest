@@ -1,0 +1,7 @@
+[
+ {"question": "A loop over n items is followed by a separate loop over m items. What is the cost?", "options": ["Θ(n·m)", "Θ(n^m)", "Θ(n + m)", "Θ(log(n·m))"], "answer": 2},
+ {"question": "The inner loop runs i times for each i from 0 to n - 1. What is the total?", "options": ["Θ(n²)", "Θ(n)", "Θ(n log n)", "Θ(log n)"], "answer": 0},
+ {"question": "A variable starts at 1 and doubles until it reaches n. How many steps are taken?", "options": ["Θ(n)", "Θ(n²)", "Θ(√n)", "Θ(log n)"], "answer": 3},
+ {"question": "What is 1 + 2 + 4 + ... + n, where n is a power of two?", "options": ["Θ(n log n)", "Θ(n)", "Θ(n²)", "Θ(log n)"], "answer": 1},
+ {"question": "Which change most likely removes a factor of n from repeated membership tests?", "options": ["Sorting the list before every test", "Slicing the list first", "Storing the values in a set", "Using a while loop"], "answer": 2}
+]

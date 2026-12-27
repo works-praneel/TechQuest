@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { supabase } from '../lib/supabase';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { useAuthStore } from '../store/authStore';
 import { Badge, Card, CardContent, CardHeader, CardTitle } from '@techquest/ui';
 import { Users, BookOpen, Settings, Shield, BarChart3 } from 'lucide-react';
 
@@ -15,23 +15,13 @@ const tabs = [
 export const AdminDashboardPage: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const { checkAdminAccess } = useAuthStore();
   const [activeTab, setActiveTab] = useState(() => {
     const path = location.pathname.replace('/admin', '').replace('/', '') || 'overview';
     return path;
   });
 
-  useEffect(() => {
-    if (!checkAdminAccess()) {
-      navigate('/admin/login', { replace: true });
-      return;
-    }
-    // Redirect to overview tab after successful login
-    const from = (location.state as any)?.from?.pathname;
-    if (from) {
-      navigate(from, { replace: true });
-    }
-  }, [checkAdminAccess, navigate, location]);
+  // Access is enforced by AdminProtectedRoute/useServerAdminAccess against the
+  // server. Do not add client-side-only admin checks here.
 
   const handleTabChange = (tab: string) => {
     setActiveTab(tab);
@@ -42,15 +32,15 @@ export const AdminDashboardPage: React.FC = () => {
     <div className="space-y-8">
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-white">Admin Dashboard</h1>
-          <p className="text-slate-400 mt-1">Full system access enabled</p>
+          <h1 className="text-3xl font-bold text-slate-900 dark:text-white">Admin Dashboard</h1>
+          <p className="text-slate-600 dark:text-slate-400 mt-1">Full system access enabled</p>
         </div>
         <Badge variant="default" className="bg-purple-600 text-white">Super Admin</Badge>
       </div>
 
       <div className="flex flex-col lg:flex-row gap-6">
         <aside className="lg:w-64 flex-shrink-0">
-          <nav className="bg-slate-900/50 border border-slate-800 rounded-xl p-2">
+          <nav className="bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl p-2">
             {tabs.map((tab) => {
               const isActive = activeTab === tab.id;
               return (
@@ -59,8 +49,8 @@ export const AdminDashboardPage: React.FC = () => {
                   onClick={() => handleTabChange(tab.id)}
                   className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${
                     isActive
-                      ? 'bg-purple-600/20 text-purple-300'
-                      : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
+                      ? 'bg-purple-100 text-purple-800 dark:bg-purple-600/20 dark:text-purple-300'
+                      : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/50'
                   }`}
                 >
                   <tab.icon className="w-4 h-4" />
@@ -83,37 +73,46 @@ export const AdminDashboardPage: React.FC = () => {
   );
 };
 
+interface AdminStats {
+  total_users: number;
+  active_24h: number;
+  modules_completed: number;
+  paid_subscriptions: number;
+}
+
 function OverviewTab() {
+  const [stats, setStats] = useState<AdminStats | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    supabase.rpc('admin_stats').then(({ data, error: rpcError }) => {
+      if (rpcError) setError(rpcError.message);
+      else setStats(data as AdminStats);
+    });
+  }, []);
+
+  if (error) return <p role="alert" className="text-red-600 dark:text-red-400">Could not load statistics: {error}</p>;
+  if (!stats) return <p className="text-slate-600 dark:text-slate-400">Loading...</p>;
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-      <StatCard label="Total Users" value="12,847" change="+12.5%" icon={Users} color="blue" />
-      <StatCard label="Active Today" value="8,234" change="+8.2%" icon={Shield} color="green" />
-      <StatCard label="Revenue (Month)" value="$24,560" change="+15.3%" icon={BarChart3} color="yellow" />
-      <StatCard label="Trial Conversion" value="67.4%" change="+2.1%" icon={Users} color="purple" />
+      <StatCard label="Total Users" value={stats.total_users} icon={Users} />
+      <StatCard label="Active (24h)" value={stats.active_24h} icon={Shield} />
+      <StatCard label="Modules Completed" value={stats.modules_completed} icon={BookOpen} />
+      <StatCard label="Paid Subscriptions" value={stats.paid_subscriptions} icon={BarChart3} />
     </div>
   );
 }
 
-function StatCard({ label, value, change, icon: Icon, color }: { label: string; value: string; change: string; icon: React.ComponentType<{ className?: string }>; color: string }) {
-  const colors: Record<string, string> = {
-    blue: 'bg-blue-500/20 text-blue-400',
-    green: 'bg-green-500/20 text-green-400',
-    yellow: 'bg-yellow-500/20 text-yellow-400',
-    purple: 'bg-purple-500/20 text-purple-400',
-  };
+function StatCard({ label, value, icon: Icon }: { label: string; value: number; icon: React.ComponentType<{ className?: string }> }) {
   return (
     <Card>
-      <CardContent className="p-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="text-sm text-slate-400">{label}</p>
-            <p className="text-3xl font-bold mt-1">{value}</p>
-            <p className="text-sm text-green-400 mt-1">{change}</p>
-          </div>
-          <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${colors[color] || 'bg-blue-500/20'}`}>
-            <Icon className="w-6 h-6" />
-          </div>
+      <CardContent className="p-6 flex items-center justify-between">
+        <div>
+          <p className="text-sm text-slate-600 dark:text-slate-400">{label}</p>
+          <p className="text-3xl font-bold mt-1 text-slate-900 dark:text-white">{value.toLocaleString()}</p>
         </div>
+        <Icon className="w-6 h-6 text-purple-700 dark:text-purple-400" />
       </CardContent>
     </Card>
   );

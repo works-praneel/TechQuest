@@ -175,23 +175,21 @@ export const useAuthStore = create<AuthState>()(
       })),
 
       toggleTheme: () => set((state) => {
-        // Simplify to a direct Light/Dark toggle for better UX
-        const nextTheme = state.theme === 'dark' ? 'light' : 'dark';
+        const prefersDark = typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const currentlyDark = state.theme === 'dark' || (state.theme === 'system' && prefersDark);
+        const nextTheme = currentlyDark ? 'light' : 'dark';
 
-        if (nextTheme === 'dark') {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
+        if (typeof document !== 'undefined') {
+          document.documentElement.classList.toggle('dark', nextTheme === 'dark');
         }
 
         return { theme: nextTheme };
       }),
 
       setTheme: (theme) => set(() => {
-        if (theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
+        const prefersDark = typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (typeof document !== 'undefined') {
+          document.documentElement.classList.toggle('dark', theme === 'dark' || (theme === 'system' && prefersDark));
         }
         return { theme };
       }),
@@ -414,17 +412,24 @@ export const useAuthStore = create<AuthState>()(
 
 // Initialize auth on module load
 if (typeof window !== 'undefined') {
+  let initialTheme: 'light' | 'dark' | 'system' = 'system';
   const stored = localStorage.getItem('techquest-auth');
   if (stored) {
     try {
-      const { state } = JSON.parse(stored);
-      if (state.theme === 'dark' || (state.theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        document.documentElement.classList.add('dark');
+      const parsed = JSON.parse(stored);
+      const storedTheme = parsed?.state?.theme;
+      if (storedTheme === 'light' || storedTheme === 'dark' || storedTheme === 'system') {
+        initialTheme = storedTheme;
       }
     } catch (e) {
       // Ignore parse errors
     }
   }
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.classList.toggle(
+    'dark',
+    initialTheme === 'dark' || (initialTheme === 'system' && prefersDark)
+  );
 
   // Initialize auth listener
   useAuthStore.getState().initializeAuth();

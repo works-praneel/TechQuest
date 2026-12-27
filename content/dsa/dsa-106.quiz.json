@@ -1,0 +1,27 @@
+[
+  {
+    "question": "Which of the following best describes the best-case number of comparisons for linear search on a list of n items?",
+    "options": ["n", "n/2", "1", "0"],
+    "answer": 2
+  },
+  {
+    "question": "Which of the following best describes the worst-case number of comparisons for linear search on a list of n items?",
+    "options": ["1", "log n", "n", "n log n"],
+    "answer": 2
+  },
+  {
+    "question": "For linear search with a missing target, assuming the target is equally likely to be at any position or missing, the average number of comparisons is",
+    "options": ["Θ(1)", "Θ(log n)", "Θ(n)", "Θ(n²)"],
+    "answer": 2
+  },
+  {
+    "question": "In quickselect, the best case occurs when the pivot is near the median, resulting in a recursion size of approximately",
+    "options": ["n/2", "n", "n/4", "1"],
+    "answer": 0
+  },
+  {
+    "question": "Which of the following is the correct average-case number of partitioning steps for quickselect on distinct elements?",
+    "options": ["Θ(n)", "Θ(log n)", "Θ(n log n)", "Θ(1)"],
+    "answer": 1
+  }
+]

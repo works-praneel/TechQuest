@@ -1,0 +1,49 @@
+name: Verify
+on: [push, pull_request]
+
+jobs:
+  web-and-lessons:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Validate lessons
+        run: |
+          for dir in content/*/; do
+            if ls "$dir"*.md >/dev/null 2>&1 && ls "$dir"*.quiz.json >/dev/null 2>&1; then
+              node scripts/validate-lessons.mjs "$(basename "$dir")"
+            fi
+          done
+      - run: pnpm --filter @techquest/shared build
+      - run: pnpm --filter @techquest/web build
+
+  database:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply migrations and run security checks
+        run: |
+          psql -q -v ON_ERROR_STOP=1 -f supabase/tests/supabase_stub.sql
+          for f in supabase/migrations/*.sql; do
+            echo "== $f"
+            psql -q -v ON_ERROR_STOP=1 -f "$f"
+          done
+          psql -q -v ON_ERROR_STOP=1 -f supabase/tests/security_local.sql
